@@ -50,7 +50,7 @@ export default function NewAssetPage() {
               <option key={k.value} value={k.value}>{k.label}</option>
             ))}
           </select>
-          <p className="mt-1 text-xs text-slate-500">Los inmuebles se crean solos desde Pisos.</p>
+          <p className="mt-1 text-xs text-slate-500">Los inmuebles se crean solos desde Secciones.</p>
         </div>
         <AssetTypeSelect id="as-type" types={types.data ?? []} value={assetTypeId} onChange={setAssetTypeId} />
         <button type="submit" className="w-full rounded-lg bg-emerald-700 px-4 py-3 font-medium text-white">Crear activo</button>

@@ -1,7 +1,8 @@
 import { parseEuros } from "./money";
-import type { Property } from "./types";
+import type { Property, SectionKind } from "./types";
 
 export interface PropertyFormValues {
+  kind: SectionKind;
   name: string;
   address: string;
   purchaseDate: string;
@@ -13,6 +14,16 @@ export interface PropertyFormValues {
   active: boolean;
 }
 
+/** Stored for general sections, where purchase data is not asked for or shown. */
+export const NO_PURCHASE = {
+  address: "",
+  purchaseDate: "2000-01-01",
+  acquisitionPrice: 0,
+  purchaseCosts: 0,
+  cadastralValue: null,
+  constructionPercentage: 100,
+} satisfies Partial<Property>;
+
 export type PropertyFormErrors = Partial<Record<keyof PropertyFormValues, string>>;
 export type PropertyFormResult = { ok: true; value: Omit<Property, "id"> } | { ok: false; errors: PropertyFormErrors };
 
@@ -21,6 +32,9 @@ export function validatePropertyForm(values: PropertyFormValues): PropertyFormRe
   const errors: PropertyFormErrors = {};
   const name = values.name.trim();
   if (!name) errors.name = "Indica un nombre.";
+  if (values.kind === "general") {
+    return name ? { ok: true, value: { kind: "general", name, ...NO_PURCHASE, active: values.active } } : { ok: false, errors };
+  }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(values.purchaseDate)) errors.purchaseDate = "Indica la fecha de compra.";
 
   const price = parseEuros(values.acquisitionPrice);
@@ -39,6 +53,7 @@ export function validatePropertyForm(values: PropertyFormValues): PropertyFormRe
   return {
     ok: true,
     value: {
+      kind: "inmueble",
       name,
       address: values.address.trim(),
       purchaseDate: values.purchaseDate,

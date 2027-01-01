@@ -10,13 +10,14 @@ export default function NewPropertyPage() {
   return (
     <div className="space-y-4">
       <BackLink fallback="/pisos" />
-      <h1 className="text-2xl font-bold">Nuevo piso</h1>
+      <h1 className="text-2xl font-bold">Nueva sección</h1>
       <PropertyForm
         initial={{
-          name: "", address: "", purchaseDate: "", acquisitionPrice: "", purchaseCosts: "",
+          kind: "general", name: "", address: "", purchaseDate: "", acquisitionPrice: "", purchaseCosts: "",
           cadastralValue: "", constructionPercentage: "", active: true,
         }}
-        submitLabel="Crear piso"
+        chooseKind
+        submitLabel="Crear sección"
         onSubmit={async (value) => {
           await getRepository().createProperty(value);
           router.back();

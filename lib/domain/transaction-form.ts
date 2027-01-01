@@ -1,5 +1,5 @@
 import { parseEuros } from "./money";
-import type { Category, Id, Transaction } from "./types";
+import type { Category, Id, Property, Transaction } from "./types";
 
 /** Raw values of the transaction form (strings, as typed). */
 export interface TransactionFormValues {
@@ -17,14 +17,18 @@ export type TransactionFormResult =
   | { ok: true; value: Omit<Transaction, "id" | "recurringId" | "confirmed"> }
   | { ok: false; errors: TransactionFormErrors };
 
-/** Categories allowed for a property ("" = personal). */
-export function categoriesFor(categories: Category[], propertyId: string): Category[] {
+/** Sections, as far as choosing categories needs them. */
+export type Sections = Pick<Property, "id" | "kind">[];
+
+/** Categories allowed for a section ("" = personal). General sections can use any. */
+export function categoriesFor(categories: Category[], propertyId: string, sections: Sections = []): Category[] {
+  if (sections.find((s) => s.id === propertyId)?.kind === "general") return categories;
   const scope = propertyId ? "piso" : "personal";
   return categories.filter((c) => c.scope === scope);
 }
 
 /** Validates the form. The transaction type always comes from the category. Messages are in Spanish (UI). */
-export function validateTransactionForm(values: TransactionFormValues, categories: Category[]): TransactionFormResult {
+export function validateTransactionForm(values: TransactionFormValues, categories: Category[], sections: Sections = []): TransactionFormResult {
   const errors: TransactionFormErrors = {};
 
   if (!/^\d{4}-\d{2}-\d{2}$/.test(values.date)) errors.date = "Indica una fecha.";
@@ -33,7 +37,7 @@ export function validateTransactionForm(values: TransactionFormValues, categorie
   if (amount === null) errors.amount = "Importe no válido. Ejemplo: 950,50";
   else if (amount <= 0) errors.amount = "El importe debe ser mayor que 0.";
 
-  const category = categoriesFor(categories, values.propertyId).find((c) => c.id === values.categoryId);
+  const category = categoriesFor(categories, values.propertyId, sections).find((c) => c.id === values.categoryId);
   if (!category) errors.categoryId = "Elige una categoría.";
 
   if (Object.keys(errors).length > 0 || !category || amount === null) return { ok: false, errors };

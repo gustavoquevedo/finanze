@@ -37,11 +37,14 @@ Ejemplo completo y válido, con datos ficticios: [`public/importacion/ejemplo-co
 
 `format` y `version` son obligatorios; `exportedAt` es opcional (solo se muestra). Cualquier lista de `data` puede faltar (= vacía).
 
-## `properties` — pisos
+## `properties` — secciones (pisos, oficina…)
+
+Una sección `general` solo necesita `id`, `kind` y `name`; los demás campos son para los inmuebles.
 
 | Campo | Obligatorio | Por defecto | Notas |
 |---|---|---|---|
 | `id` | sí | | |
+| `kind` | no | `"inmueble"` | `"inmueble"` o `"general"` |
 | `name` | sí | | |
 | `address` | no | `""` | |
 | `purchaseDate` | sí | | Fecha de compra |
@@ -57,7 +60,7 @@ Ejemplo completo y válido, con datos ficticios: [`public/importacion/ejemplo-co
 |---|---|---|---|
 | `id`, `name` | sí | | |
 | `type` | sí | | `"ingreso"` o `"gasto"` |
-| `scope` | no | `"piso"` | `"piso"` o `"personal"`: los movimientos de un piso usan categorías `piso`; los personales, `personal` |
+| `scope` | no | `"piso"` | `"piso"` o `"personal"`: los movimientos de un inmueble usan categorías `piso`; los personales, `personal`; los de una sección general, cualquiera |
 | `deductible` | no | `false` | Deducible en la Renta |
 | `notExpense` | no | `false` | Sale dinero pero **no es gasto** (capital de la hipoteca). Solo para gastos no deducibles |
 | `limitedDeduction` | no | `false` | Cuenta en el límite «intereses + reparaciones ≤ ingresos». Requiere `deductible: true` |
@@ -85,6 +88,7 @@ Comunes:
 | `id`, `concept`, `categoryId`, `startDate` | sí | | `startDate` = primer cargo |
 | `kind` | no | `"fijo"` (o `"hipoteca"` si hay `mortgage`) | |
 | `propertyId` | no | `null` | `null` = personal |
+| `position` | no | `0` | Orden dentro de su sección (de menor a mayor) |
 | `generatedUntil` | no | fecha del último movimiento del fichero con ese `recurringId`; si no hay, `null` | Hasta qué fecha ya están creados sus movimientos. Lo posterior hasta hoy se crea al importar como **pendiente**. Con `null` se crean todos desde `startDate`. Nunca queda por detrás del último movimiento del fichero de ese recurrente, para no duplicarlo |
 
 Importe fijo (`kind: "fijo"`):

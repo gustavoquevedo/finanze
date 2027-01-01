@@ -3,7 +3,7 @@ import { depreciationFor, rentaSummary } from "./renta";
 import type { Category, Property, Transaction } from "./types";
 
 const property: Property = {
-  id: "a", name: "Piso", address: "", purchaseDate: "2019-03-15", acquisitionPrice: 16800000, purchaseCosts: 1200000,
+  id: "a", kind: "inmueble", name: "Piso", address: "", purchaseDate: "2019-03-15", acquisitionPrice: 16800000, purchaseCosts: 1200000,
   cadastralValue: 9640000, constructionPercentage: 60, active: true,
 };
 

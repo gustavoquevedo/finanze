@@ -45,7 +45,7 @@ export function DeleteAllData({
       <h2 id="danger-title" className="font-semibold text-rose-800">Zona de peligro</h2>
       {!open ? (
         <>
-          <p className="text-sm text-rose-900">Borra todos los datos {where}: movimientos, recurrentes, pisos, categorías, activos y carteras.</p>
+          <p className="text-sm text-rose-900">Borra todos los datos {where}: movimientos, recurrentes, secciones, categorías, activos y carteras.</p>
           <button
             type="button"
             onClick={() => setOpen(true)}

@@ -24,7 +24,7 @@ const LABELS: Record<keyof BackupSummary, string> = {
   transactions: "movimientos",
   recurrings: "recurrentes",
   categories: "categorías",
-  properties: "pisos",
+  properties: "secciones",
   assetTypes: "tipos de activo",
   assets: "activos",
   assetSnapshots: "valores de activos",

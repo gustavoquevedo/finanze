@@ -51,9 +51,12 @@ export interface Repository {
   deleteTransaction(id: Id): Promise<void>;
 
   listRecurrings(): Promise<Recurring[]>;
-  createRecurring(input: New<Recurring>): Promise<Recurring>;
+  /** Added at the end of its section. */
+  createRecurring(input: Omit<New<Recurring>, "position">): Promise<Recurring>;
   updateRecurring(id: Id, patch: Patch<Recurring>): Promise<Recurring>;
   deleteRecurring(id: Id): Promise<void>;
+  /** Stores the manual order of a section: `ids` in the order they should appear. */
+  reorderRecurrings(ids: Id[]): Promise<void>;
 
   listAssetTypes(): Promise<AssetType[]>;
   createAssetType(input: New<AssetType>): Promise<AssetType>;

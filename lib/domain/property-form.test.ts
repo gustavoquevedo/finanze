@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { validatePropertyForm, type PropertyFormValues } from "./property-form";
 
 const values = (o: Partial<PropertyFormValues> = {}): PropertyFormValues => ({
-  name: " Piso Centro ", address: "Calle 1", purchaseDate: "2019-03-15", acquisitionPrice: "168.000",
+  kind: "inmueble", name: " Piso Centro ", address: "Calle 1", purchaseDate: "2019-03-15", acquisitionPrice: "168.000",
   purchaseCosts: "14.280,50", cadastralValue: "", constructionPercentage: "62,5", active: true, ...o,
 });
 
@@ -11,7 +11,7 @@ describe("property form", () => {
     expect(validatePropertyForm(values())).toEqual({
       ok: true,
       value: {
-        name: "Piso Centro", address: "Calle 1", purchaseDate: "2019-03-15", acquisitionPrice: 16800000,
+        kind: "inmueble", name: "Piso Centro", address: "Calle 1", purchaseDate: "2019-03-15", acquisitionPrice: 16800000,
         purchaseCosts: 1428050, cadastralValue: null, constructionPercentage: 62.5, active: true,
       },
     });

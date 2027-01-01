@@ -49,6 +49,7 @@ export function toRows(d: Snapshot): Record<Table, Row[]> {
   return {
     properties: d.properties.map((p) => ({
       id: p.id,
+      kind: p.kind,
       name: p.name,
       address: p.address,
       purchase_date: p.purchaseDate,
@@ -81,6 +82,7 @@ export function toRows(d: Snapshot): Record<Table, Row[]> {
       start_date: r.startDate,
       end_date: r.endDate,
       generated_until: r.generatedUntil,
+      position: r.position,
       mortgage_principal: r.mortgage?.principal ?? null,
       mortgage_annual_rate: r.mortgage?.annualRate ?? null,
       mortgage_installments: r.mortgage?.installments ?? null,
@@ -142,6 +144,7 @@ export function fromRows(rows: Record<Table, Row[]>): Snapshot {
     properties: rows.properties.map(
       (p): Property => ({
         id: p.id as string,
+        kind: (p.kind as Property["kind"] | undefined) ?? "inmueble",
         name: p.name as string,
         address: p.address as string,
         purchaseDate: p.purchase_date as string,
@@ -178,6 +181,7 @@ export function fromRows(rows: Record<Table, Row[]>): Snapshot {
         startDate: r.start_date as string,
         endDate: (r.end_date as string | null) ?? null,
         generatedUntil: (r.generated_until as string | null) ?? null,
+        position: Number(r.position ?? 0),
         mortgage:
           r.kind === "hipoteca"
             ? {

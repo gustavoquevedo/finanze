@@ -84,7 +84,7 @@ function TransactionsList() {
           <option value="">Mes</option>
           {options.data?.months.map((m) => <option key={m} value={m}>{formatMonth(m)}</option>)}
         </select>
-        <select aria-label="Piso" className={selectClass} value={property} onChange={(e) => setFilter("piso", e.target.value)}>
+        <select aria-label="Sección" className={selectClass} value={property} onChange={(e) => setFilter("piso", e.target.value)}>
           <option value="">Todo</option>
           <option value={PERSONAL}>Personal</option>
           {options.data?.properties.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}

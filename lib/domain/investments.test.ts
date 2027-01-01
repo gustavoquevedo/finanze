@@ -19,12 +19,12 @@ const snap = (assetId: string, date: string, value: number, purchaseValue: numbe
   id: String(n++), assetId, date, value, purchaseValue, fiscalCost,
 });
 const property: Property = {
-  id: "p1", name: "Piso Centro", address: "", purchaseDate: "2019-03-15", acquisitionPrice: 16800000, purchaseCosts: 1200000,
+  id: "p1", kind: "inmueble", name: "Piso Centro", address: "", purchaseDate: "2019-03-15", acquisitionPrice: 16800000, purchaseCosts: 1200000,
   cadastralValue: null, constructionPercentage: 60, active: true,
 };
 const mortgage: Recurring = {
   id: "m1", kind: "hipoteca", concept: "Hipoteca", amount: 0, type: "gasto", categoryId: "i", propertyId: "p1", frequency: "mensual",
-  day: 1, startDate: "2026-01-01", endDate: "2026-12-01", generatedUntil: null,
+  day: 1, startDate: "2026-01-01", endDate: "2026-12-01", generatedUntil: null, position: 0,
   mortgage: { principal: 1200000, annualRate: 0, installments: 12, interestMethod: "mensual", principalCategoryId: "c", adjustments: [] },
 };
 const ctx = (snapshots: AssetSnapshot[], date = "2026-11-04"): ValuationContext => ({ snapshots, properties: [property], recurrings: [mortgage], date });

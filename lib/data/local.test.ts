@@ -26,7 +26,7 @@ beforeEach(async () => {
   storage = createMemoryStorage();
   repo = createLocalRepository({ storage });
   property = await repo.createProperty({
-    name: "Piso Test",
+    kind: "inmueble", name: "Piso Test",
     address: "Calle Falsa 1",
     purchaseDate: "2020-01-01",
     acquisitionPrice: 10000000,
