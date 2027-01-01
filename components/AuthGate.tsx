@@ -29,7 +29,9 @@ function SupabaseGate({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const next = session?.user.id ?? null;
     if (session !== undefined && next !== userId.current) {
-      resetRepository();
+      // Not on the first sign-in: the pages are already using the repository by then, and a reset
+      // would leave two of them working at once.
+      if (userId.current !== null) resetRepository();
       userId.current = next;
     }
   }, [session]);

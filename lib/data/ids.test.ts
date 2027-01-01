@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parseBackup } from "./backup";
-import { isUuid, newId, remapIds } from "./ids";
+import { isUuid, newId, remapIds, stableId } from "./ids";
 import { createLocalRepository } from "./local";
 import { createMemoryStorage } from "./memory-storage";
 import { createSeedData } from "./seed";
@@ -32,5 +32,14 @@ describe("remapIds", () => {
     const repo = createLocalRepository({ storage: createMemoryStorage() });
     await repo.replaceAll(data);
     expect((await repo.listTransactions()).length).toBe(11);
+  });
+});
+
+describe("stableId", () => {
+  it("gives the same UUID for the same key and different ones otherwise", () => {
+    expect(stableId("r1|2026-12-01|main")).toBe(stableId("r1|2026-12-01|main"));
+    const ids = Array.from({ length: 20000 }, (_, i) => stableId(`r${i % 50}|${i}|main`));
+    expect(ids.every(isUuid)).toBe(true);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });

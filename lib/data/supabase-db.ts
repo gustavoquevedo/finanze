@@ -25,9 +25,9 @@ export function createSupabaseDb(client: SupabaseClient): Db {
         if (!data || data.length < PAGE) return rows;
       }
     },
-    async upsert(table: Table, rows: Row[]) {
+    async upsert(table: Table, rows: Row[], insertOnly = false) {
       for (const part of chunks(rows, CHUNK)) {
-        const { error } = await client.from(table).upsert(part, { onConflict: KEYS[table].join(",") });
+        const { error } = await client.from(table).upsert(part, { onConflict: KEYS[table].join(","), ignoreDuplicates: insertOnly });
         check(error, `guardar ${table}`);
       }
     },
