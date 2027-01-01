@@ -8,4 +8,5 @@ npm run dev   # http://localhost:3000
 npm test
 ```
 
-Fase 1: los datos se guardan en `localStorage`. La primera vez se cargan datos de prueba ficticios; se pueden restaurar desde Inicio.
+Los datos se guardan en Supabase si están sus variables de entorno (ver [docs/supabase.md](docs/supabase.md)); sin ellas,
+en el `localStorage` del navegador, con datos de prueba ficticios. Formato de las copias: [docs/importacion/FORMATO.md](docs/importacion/FORMATO.md).
