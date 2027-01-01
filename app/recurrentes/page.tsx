@@ -46,7 +46,7 @@ export default function RecurringsPage() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4 pb-16">
       <h1 className="text-2xl font-bold">Recurrentes</h1>
       <p className="text-sm text-slate-600">
         Se añaden solos el día previsto como movimientos <span className="font-medium text-amber-800">⟳ automáticos</span>, que
@@ -79,29 +79,9 @@ export default function RecurringsPage() {
             <ul className="divide-y divide-slate-100 rounded-xl bg-white shadow-sm">
               {g.items.map(({ r, next, status }, i) => (
                 <li key={r.id} className="flex items-center">
-                  {g.items.length > 1 && (
-                    <div className="flex shrink-0 flex-col pl-1">
-                      {([-1, 1] as const).map((step) => (
-                        <button
-                          key={step}
-                          type="button"
-                          onClick={() => !moving && void move(ids, i, step)}
-                          disabled={step === -1 ? i === 0 : i === ids.length - 1}
-                          aria-label={`${step === -1 ? "Subir" : "Bajar"} ${r.concept}`}
-                          className="flex h-9 w-10 items-center justify-center rounded text-slate-500 active:bg-slate-100 disabled:opacity-25"
-                        >
-                          {step === -1 ? (
-                            <ChevronUp aria-hidden className="h-5 w-5" />
-                          ) : (
-                            <ChevronDown aria-hidden className="h-5 w-5" />
-                          )}
-                        </button>
-                      ))}
-                    </div>
-                  )}
                   <Link
                     href={`/recurrentes/editar?id=${encodeURIComponent(r.id)}`}
-                    className={`flex min-w-0 flex-1 items-center justify-between gap-3 py-3 pr-4 ${g.items.length > 1 ? "pl-1" : "pl-4"} active:bg-slate-50 ${next ? "" : "opacity-60"}`}
+                    className={`flex min-w-0 flex-1 items-center justify-between gap-3 py-3 pl-4 ${g.items.length > 1 ? "pr-1" : "pr-4"} active:bg-slate-50 ${next ? "" : "opacity-60"}`}
                   >
                     <div className="min-w-0">
                       <p className="truncate font-medium">{r.concept}</p>
@@ -124,6 +104,26 @@ export default function RecurringsPage() {
                       <Amount cents={status?.next?.payment ?? r.amount} type={r.type} />
                     </span>
                   </Link>
+                  {g.items.length > 1 && (
+                    <div className="flex shrink-0 flex-col pr-1">
+                      {([-1, 1] as const).map((step) => (
+                        <button
+                          key={step}
+                          type="button"
+                          onClick={() => !moving && void move(ids, i, step)}
+                          disabled={step === -1 ? i === 0 : i === ids.length - 1}
+                          aria-label={`${step === -1 ? "Subir" : "Bajar"} ${r.concept}`}
+                          className="flex h-9 w-10 items-center justify-center rounded text-slate-500 active:bg-slate-100 disabled:opacity-25"
+                        >
+                          {step === -1 ? (
+                            <ChevronUp aria-hidden className="h-5 w-5" />
+                          ) : (
+                            <ChevronDown aria-hidden className="h-5 w-5" />
+                          )}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </li>
               ))}
             </ul>
