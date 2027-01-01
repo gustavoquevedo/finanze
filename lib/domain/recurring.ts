@@ -1,6 +1,6 @@
 import { addMonths, dayInMonth } from "./dates";
 import { mortgagePlan, type DatedInstallment } from "./mortgage";
-import type { Frequency, IsoDate, Recurring, Transaction } from "./types";
+import type { Cents, Frequency, IsoDate, Recurring, Transaction } from "./types";
 
 export const FREQUENCY_MONTHS: Record<Frequency, number> = { mensual: 1, trimestral: 3, anual: 12 };
 
@@ -94,4 +94,31 @@ function monthDiff(from: string, to: string): number {
   const [fy, fm] = from.split("-").map(Number);
   const [ty, tm] = to.split("-").map(Number);
   return (ty - fy) * 12 + (tm - fm);
+}
+
+export interface RecurringTotals {
+  income: Cents;
+  expense: Cents;
+  /** income − expense. */
+  net: Cents;
+}
+
+/**
+ * What the rules charge from `from` to `to` (both included), past and future. A mortgage counts
+ * its whole installment (interest and principal). Uses the rules, not the transactions created.
+ */
+export function scheduledTotals(recurrings: Recurring[], from: IsoDate, to: IsoDate): RecurringTotals {
+  let income = 0;
+  let expense = 0;
+  for (const r of recurrings) {
+    let amount = 0;
+    if (r.kind === "hipoteca") {
+      for (const q of planOf(r)) if (q.date >= from && q.date <= to) amount += q.payment;
+    } else {
+      amount = r.amount * occurrencesBetween(r, null, to).filter((d) => d >= from).length;
+    }
+    if (r.type === "ingreso") income += amount;
+    else expense += amount;
+  }
+  return { income, expense, net: income - expense };
 }

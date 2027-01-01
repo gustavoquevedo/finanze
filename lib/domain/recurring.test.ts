@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nextOccurrence, occurrencesBetween, planRecurringGeneration } from "./recurring";
+import { nextOccurrence, occurrencesBetween, planRecurringGeneration, scheduledTotals } from "./recurring";
 import type { Recurring } from "./types";
 
 const rule = (o: Partial<Recurring> = {}): Recurring => ({
@@ -111,5 +111,23 @@ describe("mortgage recurrings", () => {
     const adjusted = { ...mortgage, generatedUntil: "2026-09-30", mortgage: { ...mortgage.mortgage!, adjustments: [{ date: "2026-09-15", balance: 9000000, payment: null }] } };
     const [interest] = planRecurringGeneration([adjusted], "2026-10-02").transactions;
     expect(interest.amount).toBe(Math.round((9000000 * 0.029) / 12));
+  });
+});
+
+describe("scheduledTotals", () => {
+  it("adds what is due in a month or year, past and future, respecting start and end", () => {
+    const rules = [
+      rule({ startDate: "2026-01-01" }), // rent 950, day 1
+      rule({ id: "ibi", type: "gasto", amount: 10000, frequency: "trimestral", startDate: "2026-12-01" }), // Mar, Jun, Sep, Dec
+      rule({ id: "sub", type: "gasto", amount: 1000, day: 31, startDate: "2027-02-28", endDate: "2027-04-30" }), // Feb, Mar, Apr
+      rule({
+        id: "m", kind: "hipoteca", type: "gasto", amount: 10000, day: 15, startDate: "2027-01-15", endDate: "2027-12-15",
+        mortgage: { principal: 120000, annualRate: 0, installments: 12, interestMethod: "mensual", principalCategoryId: "c", adjustments: [] },
+      }),
+    ];
+    expect(scheduledTotals(rules, "2027-01-01", "2027-01-31")).toEqual({ income: 95000, expense: 10000, net: 85000 });
+    expect(scheduledTotals(rules, "2027-01-01", "2027-12-31")).toEqual({
+      income: 95000 * 12, expense: 40000 + 3000 + 120000, net: 95000 * 12 - 163000,
+    });
   });
 });
