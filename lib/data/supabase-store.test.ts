@@ -101,4 +101,52 @@ describe("supabase store", () => {
     await repo.replaceAll(data);
     expect(db.tables.categories.some((c) => c.id === "cat-x")).toBe(false);
   });
+
+  const due = async () => {
+    const db = createMemoryDb();
+    await createSnapshotRepository(createSupabaseStore(db)).replaceAll(seed());
+    return db;
+  };
+  const pending = (db: ReturnType<typeof createMemoryDb>) => db.tables.transactions.filter((t) => !t.confirmed);
+
+  it("two devices generating with stale data create each transaction once", async () => {
+    const db = await due();
+    const [a, b] = [0, 1].map(() => createSnapshotRepository(createSupabaseStore(db)));
+    await Promise.all([a.listTransactions(), b.listTransactions()]); // both cached before either generates
+    await Promise.all([a.generateDueTransactions("2026-11-04"), b.generateDueTransactions("2026-11-04")]);
+    expect(pending(db).map((t) => t.concept).sort()).toHaveLength(5);
+    expect(new Set(pending(db).map((t) => t.concept)).size).toBe(5);
+  });
+
+  it("does not overwrite or bring back what was done on another device", async () => {
+    const db = await due();
+    const [a, b] = [0, 1].map(() => createSnapshotRepository(createSupabaseStore(db)));
+    await b.listTransactions();
+    await a.generateDueTransactions("2026-11-04");
+    const [first, second] = await a.listTransactions({ confirmed: false });
+    await a.updateTransaction(first.id, { amount: 1, confirmed: true });
+    await a.deleteTransaction(second.id);
+    await b.generateDueTransactions("2026-11-04");
+    expect(await b.getTransaction(first.id)).toMatchObject({ amount: 1, confirmed: true });
+    expect(pending(db)).toHaveLength(3);
+  });
+
+  it("retries the due transactions after an interrupted save", async () => {
+    for (const table of ["transactions", "recurrings"]) {
+      const db = await due();
+      const upsert = db.upsert;
+      let fail = true;
+      db.upsert = async (t, rows, insertOnly) => {
+        if (t === table && fail) {
+          fail = false;
+          throw new Error("connection lost");
+        }
+        return upsert(t, rows, insertOnly);
+      };
+      const repo = createSnapshotRepository(createSupabaseStore(db));
+      await expect(repo.generateDueTransactions("2026-11-04")).rejects.toThrow("connection lost");
+      await repo.generateDueTransactions("2026-11-04");
+      expect(pending(db), table).toHaveLength(5);
+    }
+  });
 });

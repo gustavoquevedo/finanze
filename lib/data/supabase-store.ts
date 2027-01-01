@@ -6,8 +6,8 @@ import { diffSnapshots, fromRows, KEYS, TABLES, type Row, type Table } from "./s
 export interface Db {
   /** Every row of the table visible to the user (RLS). */
   selectAll(table: Table): Promise<Row[]>;
-  /** Insert or update by primary key. */
-  upsert(table: Table, rows: Row[]): Promise<void>;
+  /** Insert or update by primary key; with `insertOnly`, rows that already exist are left as they are. */
+  upsert(table: Table, rows: Row[], insertOnly?: boolean): Promise<void>;
   /** Delete by primary key values. */
   delete(table: Table, keys: Row[]): Promise<void>;
 }
@@ -55,7 +55,7 @@ export function createSupabaseStore(db: Db, options: SupabaseStoreOptions = {}):
       const { deletes, upserts } = diffSnapshots(before, next);
       try {
         for (const d of deletes) await db.delete(d.table, d.keys);
-        for (const u of upserts) await db.upsert(u.table, u.rows);
+        for (const u of upserts) await db.upsert(u.table, u.rows, u.insertOnly);
       } catch (e) {
         // Partly written: reload on next read so the app shows what is really stored.
         cache = null;
@@ -79,11 +79,11 @@ export function createMemoryDb(): Db & { tables: Record<Table, Row[]> } {
     async selectAll(t) {
       return clone(tables[t]);
     },
-    async upsert(t, rows) {
+    async upsert(t, rows, insertOnly) {
       for (const r of rows) {
         const i = tables[t].findIndex((x) => key(t, x) === key(t, r));
         if (i === -1) tables[t].push(clone(r));
-        else tables[t][i] = clone(r);
+        else if (!insertOnly) tables[t][i] = clone(r);
       }
     },
     async delete(t, keys) {

@@ -2,7 +2,7 @@ import { addMonths, dayInMonth } from "@/lib/domain/dates";
 import { planRecurringGeneration } from "@/lib/domain/recurring";
 import type { Asset, AssetType, Category, Id, Portfolio, Recurring, Snapshot, Transaction } from "@/lib/domain/types";
 import { isIconId } from "@/lib/icons/catalog";
-import { newId } from "./ids";
+import { newId, stableId } from "./ids";
 import {
   ConstraintError,
   NotFoundError,
@@ -24,6 +24,8 @@ export const STORAGE_KEY = "finanze:v1";
 export interface SnapshotStore {
   load(): Promise<Snapshot>;
   save(data: Snapshot): Promise<void>;
+  /** Drops any cached copy, so the next `load` sees what other devices wrote. */
+  invalidate?(): void;
 }
 
 export interface SnapshotRepositoryOptions {
@@ -397,13 +399,31 @@ export function createSnapshotRepository(store: SnapshotStore, options: Snapshot
 
     generateDueTransactions: (today) =>
       exclusive(async () => {
-        const data = await store.load();
-        const plan = planRecurringGeneration(data.recurrings, today);
+        let data = await store.load();
+        let plan = planRecurringGeneration(data.recurrings, today);
         if (plan.generatedUntil.size === 0) return 0;
-        for (const t of plan.transactions) data.transactions.push({ ...t, id: newId() });
+        if (store.invalidate) {
+          // Another device may have generated (and the user confirmed or deleted) these already.
+          store.invalidate();
+          data = await store.load();
+          plan = planRecurringGeneration(data.recurrings, today);
+          if (plan.generatedUntil.size === 0) return 0;
+        }
+        // Ids derived from the occurrence: if two devices still coincide, both write the same row.
+        const principal = new Map(data.recurrings.map((r) => [r.id, r.mortgage?.principalCategoryId]));
+        const known = new Set(data.transactions.map((t) => t.id));
+        let created = 0;
+        for (const t of plan.transactions) {
+          const part = t.categoryId === principal.get(t.recurringId!) ? "principal" : "main";
+          const id = stableId(`${t.recurringId}|${t.date}|${part}`);
+          if (known.has(id)) continue;
+          known.add(id);
+          data.transactions.push({ ...t, id });
+          created += 1;
+        }
         for (const r of data.recurrings) r.generatedUntil = plan.generatedUntil.get(r.id) ?? r.generatedUntil;
         await store.save(data);
-        return plan.transactions.length;
+        return created;
       }),
 
     listAssets: () => read((d) => [...d.assets].sort((a, b) => a.name.localeCompare(b.name, "es"))),

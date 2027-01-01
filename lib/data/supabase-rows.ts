@@ -242,8 +242,11 @@ export function fromRows(rows: Record<Table, Row[]>): Snapshot {
 export interface Changes {
   /** Rows to delete per table, by primary key values (children first). */
   deletes: { table: Table; keys: Row[] }[];
-  /** Rows to insert or update per table (parents first). */
-  upserts: { table: Table; rows: Row[] }[];
+  /**
+   * Rows to write per table (parents first). `insertOnly`: new rows that must not overwrite one
+   * another device created with the same id (and the user may have confirmed or edited).
+   */
+  upserts: { table: Table; rows: Row[]; insertOnly?: boolean }[];
 }
 
 const keyOf = (table: Table, row: Row) => KEYS[table].map((k) => String(row[k])).join("|");
@@ -259,7 +262,11 @@ function portfoliosByDepth(rows: Row[]): Row[] {
   return [...rows].sort((a, b) => depth(a) - depth(b));
 }
 
-/** Row-level differences between two snapshots. */
+/**
+ * Row-level differences between two snapshots. Changes to existing recurrings go last: their
+ * `generated_until` must not be stored before the transactions it stands for, or an interrupted
+ * save would lose them for good.
+ */
 export function diffSnapshots(before: Snapshot, after: Snapshot): Changes {
   const a = toRows(before);
   const b = toRows(after);
@@ -269,11 +276,22 @@ export function diffSnapshots(before: Snapshot, after: Snapshot): Changes {
     const gone = a[table].filter((r) => !next.has(keyOf(table, r))).map((r) => pick(table, r));
     if (gone.length) changes.deletes.push({ table, keys: gone });
   }
+  let recurringChanges: Row[] = [];
   for (const table of TABLES) {
     const prev = new Map(a[table].map((r) => [keyOf(table, r), JSON.stringify(r)]));
     let changed = b[table].filter((r) => prev.get(keyOf(table, r)) !== JSON.stringify(r));
     if (table === "portfolios") changed = portfoliosByDepth(changed);
+    if (table === "recurrings") {
+      recurringChanges = changed.filter((r) => prev.has(keyOf(table, r)));
+      changed = changed.filter((r) => !prev.has(keyOf(table, r)));
+    }
+    if (table === "transactions") {
+      const added = changed.filter((r) => !prev.has(keyOf(table, r)));
+      changed = changed.filter((r) => prev.has(keyOf(table, r)));
+      if (added.length) changes.upserts.push({ table, rows: added, insertOnly: true });
+    }
     if (changed.length) changes.upserts.push({ table, rows: changed });
   }
+  if (recurringChanges.length) changes.upserts.push({ table: "recurrings", rows: recurringChanges });
   return changes;
 }
