@@ -12,7 +12,7 @@ beforeEach(() => {
 
 const flat = () =>
   repo.createProperty({
-    name: "Piso", address: "", purchaseDate: "2020-01-01", acquisitionPrice: 10000000, purchaseCosts: 0,
+    kind: "inmueble", name: "Piso", address: "", purchaseDate: "2020-01-01", acquisitionPrice: 10000000, purchaseCosts: 0,
     cadastralValue: null, constructionPercentage: 60, active: true,
   });
 

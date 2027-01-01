@@ -67,7 +67,7 @@ function Summary() {
         <select aria-label="Año" className={selectClass} value={year} onChange={(e) => setParam("anio", e.target.value)}>
           {(data?.years ?? [year]).map((y) => <option key={y} value={y}>{y}</option>)}
         </select>
-        <select aria-label="Piso" className={selectClass} value={piso} onChange={(e) => setParam("piso", e.target.value)}>
+        <select aria-label="Sección" className={selectClass} value={piso} onChange={(e) => setParam("piso", e.target.value)}>
           <option value="">Global</option>
           <option value={PERSONAL}>Personal</option>
           {data?.properties.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
@@ -115,7 +115,7 @@ function Summary() {
           {summary.principal.length > 0 && (
             <CategorySection title="No es gasto (capital)" items={summary.principal} type="gasto" linkFor={linkFor} />
           )}
-          {piso && piso !== PERSONAL && (
+          {data?.properties.some((p) => p.id === piso && p.kind === "inmueble") && (
             <Link
               href={`/renta?piso=${encodeURIComponent(piso)}&anio=${year}`}
               className="flex items-center justify-between rounded-xl bg-white p-4 font-medium text-emerald-700 shadow-sm"

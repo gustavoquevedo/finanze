@@ -106,8 +106,8 @@ function EditAsset() {
               }}
             />
             <p className="rounded-lg bg-sky-50 px-3 py-2 text-sm text-sky-800">
-              Inmueble de Pisos: el nombre, el valor de compra y el coste fiscal (precio + gastos de compra) vienen de su ficha.{" "}
-              <Link href={`/pisos/editar?id=${encodeURIComponent(asset.propertyId)}`} className="font-medium underline">Editar piso</Link>
+              Inmueble de Secciones: el nombre, el valor de compra y el coste fiscal (precio + gastos de compra) vienen de su ficha.{" "}
+              <Link href={`/pisos/editar?id=${encodeURIComponent(asset.propertyId)}`} className="font-medium underline">Editar sección</Link>
             </p>
             </section>
           ) : (

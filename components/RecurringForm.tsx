@@ -39,7 +39,7 @@ export function RecurringForm({ initial, categories, properties, submitLabel, ge
   const [busy, setBusy] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
 
-  const available = categoriesFor(categories, values.propertyId);
+  const available = categoriesFor(categories, values.propertyId, properties);
   const selected = available.find((c) => c.id === values.categoryId);
 
   const set = (patch: Partial<RecurringFormValues>) => {
@@ -52,7 +52,7 @@ export function RecurringForm({ initial, categories, properties, submitLabel, ge
   };
 
   function changeProperty(propertyId: string) {
-    const keep = categoriesFor(categories, propertyId).some((c) => c.id === values.categoryId);
+    const keep = categoriesFor(categories, propertyId, properties).some((c) => c.id === values.categoryId);
     set({ propertyId, categoryId: keep ? values.categoryId : "" });
   }
 
@@ -69,7 +69,7 @@ export function RecurringForm({ initial, categories, properties, submitLabel, ge
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const result = validateRecurringForm(values, categories);
+    const result = validateRecurringForm(values, categories, properties);
     if (!result.ok) return setErrors(result.errors);
     void run(() => onSubmit(result.value));
   }
@@ -85,7 +85,7 @@ export function RecurringForm({ initial, categories, properties, submitLabel, ge
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
       <div>
-        <label htmlFor="rc-property" className={labelClass}>Piso</label>
+        <label htmlFor="rc-property" className={labelClass}>Sección</label>
         <select id="rc-property" className={inputClass} value={values.propertyId} onChange={(e) => changeProperty(e.target.value)}>
           <option value="">Personal</option>
           {properties.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}

@@ -13,7 +13,7 @@ const rule = (o: Partial<Recurring> = {}): Recurring => ({
   day: 1,
   startDate: "2026-01-01",
   endDate: null,
-  generatedUntil: null,
+  generatedUntil: null, position: 0,
   kind: "fijo",
   mortgage: null,
   ...o,

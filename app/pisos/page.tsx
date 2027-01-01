@@ -5,7 +5,7 @@ import { Totals } from "@/components/Totals";
 import { todayIso } from "@/lib/domain/dates";
 import { computeTotals } from "@/lib/domain/totals";
 import { formatCents } from "@/lib/format";
-import { transactionsHref } from "@/lib/transactions-url";
+import { PERSONAL, transactionsHref } from "@/lib/transactions-url";
 import { useData } from "@/lib/use-data";
 
 export default function PropertiesPage() {
@@ -16,47 +16,78 @@ export default function PropertiesPage() {
       repo.listTransactions({ from: `${year}-01-01`, to: `${year}-12-31` }),
       repo.listCategories(),
     ]);
-    return properties.map((p) => ({
-      property: p,
-      totals: computeTotals(transactions.filter((t) => t.propertyId === p.id), categories),
-    }));
+    const totalsOf = (id: string | null) =>
+      computeTotals(
+        transactions.filter((t) => t.propertyId === id),
+        categories,
+      );
+    return { sections: properties.map((p) => ({ property: p, totals: totalsOf(p.id) })), personal: totalsOf(null) };
   });
 
-  const action = "rounded-lg border border-slate-200 px-2 py-2 text-center text-sm font-medium text-emerald-700 active:bg-slate-50";
+  const action =
+    "rounded-lg border border-slate-200 px-2 py-2 text-center text-sm font-medium text-emerald-700 active:bg-slate-50";
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Pisos</h1>
+      <h1 className="text-2xl font-bold">Secciones</h1>
+      <p className="text-sm text-slate-600">
+        Cada piso, la oficina o lo que quieras seguir por separado, con sus propios totales.
+      </p>
       <Link
         href="/pisos/nuevo"
-        aria-label="Nuevo piso"
+        aria-label="Nueva sección"
         className="fixed right-4 bottom-20 z-10 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-700 text-3xl text-white shadow-lg"
       >
         +
       </Link>
       {error && <p className="text-rose-700">Error: {error}</p>}
-      {data?.length === 0 && <p className="text-center text-slate-500">No hay pisos. Pulsa + para añadir uno.</p>}
-      {data?.map(({ property: p, totals }) => (
+      {data?.sections.length === 0 && <p className="text-center text-slate-500">No hay secciones. Pulsa + para añadir una.</p>}
+      {data?.sections.map(({ property: p, totals }) => (
         <section key={p.id} className={`space-y-3 rounded-xl bg-white p-4 shadow-sm ${p.active ? "" : "opacity-70"}`}>
           <div>
             <h2 className="font-semibold">
               {p.name}
-              {!p.active && <span className="font-normal text-slate-500"> (inactivo)</span>}
+              {!p.active && (
+                <span className="font-normal text-slate-500"> ({p.kind === "general" ? "inactiva" : "inactivo"})</span>
+              )}
             </h2>
             {p.address && <p className="text-sm text-slate-500">{p.address}</p>}
-            <p className="text-xs text-slate-500">
-              Compra: {p.purchaseDate} · {formatCents(p.acquisitionPrice + p.purchaseCosts)} con gastos
-            </p>
+            {p.kind === "inmueble" && (
+              <p className="text-xs text-slate-500">
+                Compra: {p.purchaseDate} · {formatCents(p.acquisitionPrice + p.purchaseCosts)} con gastos
+              </p>
+            )}
           </div>
           <p className="text-xs font-medium text-slate-500">Año {year}</p>
           <Totals totals={totals} />
-          <div className="grid grid-cols-3 gap-2">
-            <Link href={transactionsHref({ anio: year, piso: p.id })} className={action}>Movimientos</Link>
-            <Link href={`/renta?piso=${encodeURIComponent(p.id)}&anio=${year}`} className={action}>Renta</Link>
-            <Link href={`/pisos/editar?id=${encodeURIComponent(p.id)}`} className={action}>Editar</Link>
+          <div className={`grid gap-2 ${p.kind === "inmueble" ? "grid-cols-3" : "grid-cols-2"}`}>
+            <Link href={transactionsHref({ anio: year, piso: p.id })} className={action}>
+              Movimientos
+            </Link>
+            {p.kind === "inmueble" && (
+              <Link href={`/renta?piso=${encodeURIComponent(p.id)}&anio=${year}`} className={action}>
+                Renta
+              </Link>
+            )}
+            <Link href={`/pisos/editar?id=${encodeURIComponent(p.id)}`} className={action}>
+              Editar
+            </Link>
           </div>
         </section>
       ))}
+      {data && (
+        <section className="space-y-3 rounded-xl bg-white p-4 shadow-sm">
+          <div>
+            <h2 className="font-semibold">Personal</h2>
+            <p className="text-sm text-slate-500">Lo que no pertenece a ninguna otra sección.</p>
+          </div>
+          <p className="text-xs font-medium text-slate-500">Año {year}</p>
+          <Totals totals={data.personal} />
+          <Link href={transactionsHref({ anio: year, piso: PERSONAL })} className={`block ${action}`}>
+            Movimientos
+          </Link>
+        </section>
+      )}
     </div>
   );
 }

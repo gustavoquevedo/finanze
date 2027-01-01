@@ -35,13 +35,14 @@ function EditProperty() {
   return (
     <div className="space-y-4">
       <BackLink fallback="/pisos" />
-      <h1 className="text-2xl font-bold">Editar piso</h1>
+      <h1 className="text-2xl font-bold">Editar sección</h1>
       {error && <p className="text-rose-700">Error: {error}</p>}
-      {data && !p && <p className="text-slate-500">Este piso no existe o se ha eliminado.</p>}
+      {data && !p && <p className="text-slate-500">Esta sección no existe o se ha eliminado.</p>}
       {data && p && (
         <PropertyForm
           key={p.id}
           initial={{
+            kind: p.kind,
             name: p.name,
             address: p.address,
             purchaseDate: p.purchaseDate,

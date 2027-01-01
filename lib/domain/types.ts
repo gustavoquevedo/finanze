@@ -48,8 +48,16 @@ export interface MortgageTerms {
   adjustments: MortgageAdjustment[];
 }
 
+/** `inmueble`: a flat, with purchase data, asset and Renta. `general`: just a name (office, car…). */
+export type SectionKind = "inmueble" | "general";
+
+/**
+ * A section that groups income and expenses, shown as «Sección» («Personal» is the absence of
+ * one). Purchase data only means something for `inmueble`.
+ */
 export interface Property {
   id: Id;
+  kind: SectionKind;
   name: string;
   address: string;
   purchaseDate: IsoDate;
@@ -121,6 +129,8 @@ export interface Recurring {
   endDate: IsoDate | null;
   /** Occurrences up to this date have already been generated (so deleted ones are not recreated). */
   generatedUntil: IsoDate | null;
+  /** Manual order within its section (ascending; ties by next date). */
+  position: number;
   /**
    * Only for `hipoteca`: then frequency is monthly, `startDate`/`endDate` are the first and last
    * installments, `categoryId` is the interest category and `amount` is the initial installment.

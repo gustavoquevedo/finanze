@@ -33,7 +33,7 @@ export function TransactionForm({ initial, categories, properties, submitLabel, 
   const [busy, setBusy] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
 
-  const available = categoriesFor(categories, values.propertyId);
+  const available = categoriesFor(categories, values.propertyId, properties);
   const selected = available.find((c) => c.id === values.categoryId);
   const set = (patch: Partial<TransactionFormValues>) => {
     setValues((v) => ({ ...v, ...patch }));
@@ -47,7 +47,7 @@ export function TransactionForm({ initial, categories, properties, submitLabel, 
 
   function changeProperty(propertyId: string) {
     // Keep the category only if it still fits the new scope.
-    const keep = categoriesFor(categories, propertyId).some((c) => c.id === values.categoryId);
+    const keep = categoriesFor(categories, propertyId, properties).some((c) => c.id === values.categoryId);
     set({ propertyId, categoryId: keep ? values.categoryId : "" });
   }
 
@@ -63,7 +63,7 @@ export function TransactionForm({ initial, categories, properties, submitLabel, 
   }
 
   function submitWith(handler: (value: TransactionInput) => Promise<void>) {
-    const result = validateTransactionForm(values, categories);
+    const result = validateTransactionForm(values, categories, properties);
     if (!result.ok) return setErrors(result.errors);
     setErrors({});
     void run(() => handler(result.value));
@@ -84,7 +84,7 @@ export function TransactionForm({ initial, categories, properties, submitLabel, 
       {recurringNote}
 
       <div>
-        <label htmlFor="tx-property" className={labelClass}>Piso</label>
+        <label htmlFor="tx-property" className={labelClass}>Sección</label>
         <select id="tx-property" className={inputClass} value={values.propertyId} onChange={(e) => changeProperty(e.target.value)}>
           <option value="">Personal</option>
           {properties.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}

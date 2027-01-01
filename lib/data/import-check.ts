@@ -12,6 +12,7 @@ import type {
   Snapshot,
   Transaction,
 } from "@/lib/domain/types";
+import { NO_PURCHASE } from "@/lib/domain/property-form";
 import { isIconId } from "@/lib/icons/catalog";
 import { migrateSnapshot } from "./local";
 
@@ -30,7 +31,7 @@ const bool = (v: unknown, fallback: boolean) => (typeof v === "boolean" ? v : fa
 const nullable = <T>(v: unknown): T | null => (v === undefined ? null : (v as T | null));
 
 const LABEL: Record<keyof Snapshot, string> = {
-  properties: "Piso",
+  properties: "Sección",
   categories: "Categoría",
   transactions: "Movimiento",
   recurrings: "Recurrente",
@@ -61,6 +62,7 @@ function normalize(raw: Partial<Record<keyof Snapshot, Raw[]>>): Snapshot {
 
   const properties: Property[] = (raw.properties ?? []).map((p) => ({
     id: p.id as string,
+    kind: (p.kind ?? "inmueble") as Property["kind"],
     name: str(p.name),
     address: str(p.address),
     purchaseDate: p.purchaseDate as string,
@@ -69,6 +71,7 @@ function normalize(raw: Partial<Record<keyof Snapshot, Raw[]>>): Snapshot {
     cadastralValue: nullable<number>(p.cadastralValue),
     constructionPercentage: p.constructionPercentage as number,
     active: bool(p.active, true),
+    ...(p.kind === "general" ? NO_PURCHASE : {}),
   }));
 
   const transactions: Transaction[] = (raw.transactions ?? []).map((t) => ({
@@ -95,6 +98,7 @@ function normalize(raw: Partial<Record<keyof Snapshot, Raw[]>>): Snapshot {
       propertyId: nullable<string>(r.propertyId),
       startDate,
       // Left undefined when missing so migrateSnapshot infers it from the file's transactions.
+      position: typeof r.position === "number" ? r.position : 0,
       generatedUntil: (r.generatedUntil === undefined ? undefined : r.generatedUntil) as string | null,
     };
     if (kind === "hipoteca" && m && isIso(startDate)) {
@@ -180,7 +184,7 @@ function validate(d: Snapshot): string[] {
     });
   }
   const categories = new Map(d.categories.map((c) => [c.id, c]));
-  const properties = new Set(d.properties.map((p) => p.id));
+  const properties = new Map(d.properties.map((p) => [p.id, p]));
   const recurrings = new Set(d.recurrings.map((r) => r.id));
   const assets = new Map(d.assets.map((a) => [a.id, a]));
   const portfolios = new Map(d.portfolios.map((p) => [p.id, p]));
@@ -188,7 +192,9 @@ function validate(d: Snapshot): string[] {
   const checkScope = (where: string, categoryId: string, propertyId: string | null) => {
     const c = categories.get(categoryId);
     if (!c) return errors.push(`${where}: la categoría «${categoryId}» no existe.`);
-    if (propertyId !== null && !properties.has(propertyId)) errors.push(`${where}: el piso «${propertyId}» no existe.`);
+    if (propertyId !== null && !properties.has(propertyId)) errors.push(`${where}: la sección «${propertyId}» no existe.`);
+    // General sections can use any category.
+    if (propertyId && properties.get(propertyId)?.kind === "general") return c;
     if (c.scope !== (propertyId ? "piso" : "personal")) {
       errors.push(`${where}: la categoría «${c.name}» es de ámbito ${c.scope}, pero el movimiento es ${propertyId ? "de un piso" : "personal"}.`);
     }
@@ -198,6 +204,8 @@ function validate(d: Snapshot): string[] {
   d.properties.forEach((p, i) => {
     const w = at("properties", i, p.id);
     if (!p.name.trim()) errors.push(`${w}: falta el nombre.`);
+    if (p.kind === "general") return;
+    if (p.kind !== "inmueble") errors.push(`${w}: kind debe ser "inmueble" o "general".`);
     if (!isIso(p.purchaseDate)) errors.push(`${w}: purchaseDate debe ser una fecha AAAA-MM-DD.`);
     if (!isCents(p.acquisitionPrice, 1)) errors.push(`${w}: acquisitionPrice debe ser un entero en céntimos mayor que 0.`);
     if (!isCents(p.purchaseCosts)) errors.push(`${w}: purchaseCosts debe ser un entero en céntimos.`);
@@ -232,6 +240,7 @@ function validate(d: Snapshot): string[] {
     if (!isIso(r.startDate)) errors.push(`${w}: startDate debe ser una fecha AAAA-MM-DD.`);
     if (r.endDate !== null && !isIso(r.endDate)) errors.push(`${w}: endDate debe ser una fecha AAAA-MM-DD o null.`);
     if (r.endDate !== null && isIso(r.endDate) && isIso(r.startDate) && r.endDate < r.startDate) errors.push(`${w}: endDate es anterior a startDate.`);
+    if (!Number.isInteger(r.position)) errors.push(`${w}: position debe ser un número entero.`);
     if (r.generatedUntil !== null && !isIso(r.generatedUntil)) errors.push(`${w}: generatedUntil debe ser una fecha AAAA-MM-DD o null.`);
     const c = checkScope(w, r.categoryId, r.propertyId);
     if (r.kind === "hipoteca") {
@@ -276,7 +285,7 @@ function validate(d: Snapshot): string[] {
     if (a.assetTypeId !== null && !assetTypes.has(a.assetTypeId)) errors.push(`${w}: el tipo de activo «${a.assetTypeId}» no existe.`);
     if (!["fondo", "etf", "efectivo", "inmobiliario"].includes(a.kind)) errors.push(`${w}: kind debe ser fondo, etf, efectivo o inmobiliario.`);
     if (a.kind === "inmobiliario") {
-      if (!a.propertyId || !properties.has(a.propertyId)) errors.push(`${w}: un activo inmobiliario necesita propertyId de un piso existente.`);
+      if (!a.propertyId || properties.get(a.propertyId)?.kind !== "inmueble") errors.push(`${w}: un activo inmobiliario necesita propertyId de un inmueble existente.`);
     } else {
       if (a.propertyId !== null) errors.push(`${w}: solo los activos inmobiliarios llevan propertyId.`);
       if (!a.name.trim()) errors.push(`${w}: falta el nombre.`);

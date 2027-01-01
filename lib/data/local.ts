@@ -83,7 +83,7 @@ function matches(t: Transaction, f: TransactionFilter): boolean {
  * continue from their latest generated transaction (no duplicates).
  */
 export function migrateSnapshot(data: Snapshot): Snapshot {
-  const properties = data.properties.map((p) => ({ ...p, purchaseCosts: p.purchaseCosts ?? 0, cadastralValue: p.cadastralValue ?? null }));
+  const properties = data.properties.map((p) => ({ ...p, kind: p.kind ?? "inmueble", purchaseCosts: p.purchaseCosts ?? 0, cadastralValue: p.cadastralValue ?? null }));
   // Flags added later: infer them for the initial categories, by name.
   const categories = data.categories.map((c) => ({
     ...c,
@@ -100,7 +100,7 @@ export function migrateSnapshot(data: Snapshot): Snapshot {
           adjustments: old.mortgage.adjustments.map((a) => ({ date: a.date, balance: a.balance ?? null, payment: a.payment ?? null })),
         }
       : null;
-    const r = { ...old, kind: old.kind ?? "fijo", mortgage };
+    const r = { ...old, kind: old.kind ?? "fijo", mortgage, position: old.position ?? 0 };
     if (r.generatedUntil !== undefined) return r;
     const dates = transactions.filter((t) => t.recurringId === r.id).map((t) => t.date).sort();
     return { ...r, generatedUntil: dates.at(-1) ?? null };
@@ -109,6 +109,10 @@ export function migrateSnapshot(data: Snapshot): Snapshot {
   const assetTypes = (data.assetTypes ?? []).map((t) => ({ ...t, icon: t.icon ?? null }));
   return { ...data, assetTypes, assets, properties, categories, transactions, recurrings };
 }
+
+/** Position after the last recurring of a section. */
+const endOfSection = (d: Snapshot, propertyId: Id | null) =>
+  Math.max(-1, ...d.recurrings.filter((r) => r.propertyId === propertyId).map((r) => r.position)) + 1;
 
 /** Removes assets with their snapshots and portfolio memberships. */
 function removeAssets(d: Snapshot, ids: Set<Id>): void {
@@ -378,7 +382,7 @@ export function createSnapshotRepository(store: SnapshotStore, options: Snapshot
       mutate((d) => {
         assertRecurring(input);
         checkRefs(d, input);
-        const recurring = { ...input, id: newId() };
+        const recurring = { ...input, id: newId(), position: endOfSection(d, input.propertyId) };
         d.recurrings.push(recurring);
         return recurring;
       }),
@@ -387,7 +391,16 @@ export function createSnapshotRepository(store: SnapshotStore, options: Snapshot
         const next = { ...d.recurrings[findIndex(d.recurrings, id, "Recurring")], ...patch };
         assertRecurring(next);
         checkRefs(d, next);
-        return update(d.recurrings, id, patch, "Recurring");
+        // Moved to another section: at the end of it.
+        const current = d.recurrings.find((r) => r.id === id)!;
+        const moved = next.propertyId !== current.propertyId;
+        return update(d.recurrings, id, moved ? { ...patch, position: endOfSection(d, next.propertyId) } : patch, "Recurring");
+      }),
+    reorderRecurrings: (ids) =>
+      mutate((d) => {
+        ids.forEach((id, i) => {
+          d.recurrings[findIndex(d.recurrings, id, "Recurring")].position = i;
+        });
       }),
     deleteRecurring: (id) =>
       mutate((d) => {
@@ -526,7 +539,7 @@ export function createSnapshotRepository(store: SnapshotStore, options: Snapshot
       exclusive(async () => {
         const data = await store.load();
         const linked = new Set(data.assets.map((a) => a.propertyId));
-        const missing = data.properties.filter((p) => !linked.has(p.id));
+        const missing = data.properties.filter((p) => p.kind === "inmueble" && !linked.has(p.id));
         if (missing.length === 0) return 0;
         for (const p of missing) {
           data.assets.push({ id: newId(), name: p.name, kind: "inmobiliario", propertyId: p.id, assetTypeId: null, dailyUse: true, active: true });

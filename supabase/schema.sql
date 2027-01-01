@@ -12,10 +12,14 @@ create type frequency as enum ('mensual', 'trimestral', 'anual');
 create type recurring_kind as enum ('fijo', 'hipoteca');
 create type interest_method as enum ('mensual', 'dias365', 'dias360');
 
+-- 'inmueble': flat with purchase data. 'general': just a name (office, car…); purchase data is filler.
+create type section_kind as enum ('inmueble', 'general');
+
 create table properties (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
   name text not null,
+  kind section_kind not null default 'inmueble',
   address text not null default '',
   purchase_date date not null,
   acquisition_price bigint not null check (acquisition_price >= 0),
@@ -58,6 +62,8 @@ create table recurrings (
   end_date date,
   -- Occurrences up to this date have already been generated.
   generated_until date,
+  -- Manual order within its section.
+  position integer not null default 0,
   -- 'hipoteca': French-system mortgage; category_id is the interest category.
   kind recurring_kind not null default 'fijo',
   mortgage_principal bigint check (mortgage_principal > 0),

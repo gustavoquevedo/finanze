@@ -36,7 +36,7 @@ export function MortgageForm({ initial, categories, properties, adjustments = []
   const [errors, setErrors] = useState<MortgageFormErrors>({});
   const [busy, setBusy] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
-  const available = categoriesFor(categories, values.propertyId);
+  const available = categoriesFor(categories, values.propertyId, properties);
 
   const set = (patch: Partial<MortgageFormValues>) => {
     setValues((v) => ({ ...v, ...patch }));
@@ -51,7 +51,7 @@ export function MortgageForm({ initial, categories, properties, adjustments = []
     const property = properties.find((p) => p.id === propertyId);
     set({
       propertyId,
-      ...defaultMortgageCategories(categories, propertyId),
+      ...defaultMortgageCategories(categories, propertyId, properties),
       ...(property && (!values.concept || values.concept.startsWith("Hipoteca")) ? { concept: `Hipoteca ${property.name}` } : {}),
     });
   }
@@ -69,7 +69,7 @@ export function MortgageForm({ initial, categories, properties, adjustments = []
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const result = validateMortgageForm(values, categories, adjustments, creating);
+    const result = validateMortgageForm(values, categories, adjustments, creating, properties);
     if (!result.ok) return setErrors(result.errors);
     void run(() => onSubmit(result.value, result.generatedUntil));
   }
@@ -114,7 +114,7 @@ export function MortgageForm({ initial, categories, properties, adjustments = []
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
       <div>
-        <label htmlFor="mg-property" className={labelClass}>Piso</label>
+        <label htmlFor="mg-property" className={labelClass}>Sección</label>
         <select id="mg-property" className={inputClass} value={values.propertyId} onChange={(e) => changeProperty(e.target.value)}>
           <option value="">Personal</option>
           {properties.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}

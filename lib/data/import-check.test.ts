@@ -81,6 +81,18 @@ describe("validation messages", () => {
     expect(e).toContain("ciclo de carteras");
   });
 
+  it("accepts general sections with any category, and the order of recurrings", () => {
+    const f = example();
+    f.data.properties.push({ id: "oficina", kind: "general", name: "Oficina" });
+    f.data.transactions.push({ id: "tx-of", date: "2026-10-01", amount: 100, categoryId: "cat-supermercado", propertyId: "oficina" });
+    f.data.recurrings[0].position = 3;
+    const r = parseBackup(JSON.stringify(f));
+    expect(r.ok ? "" : r.error).toBe("");
+    expect(r.ok && r.data.recurrings[0].position).toBe(3);
+    f.data.assets.push({ id: "x", kind: "inmobiliario", propertyId: "oficina" });
+    expect(errorsOf(f)).toContain("propertyId de un inmueble existente");
+  });
+
   it("checks icon ids", () => {
     const f = example();
     f.data.categories[0].icon = "unicornio";

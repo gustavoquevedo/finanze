@@ -30,7 +30,7 @@ export default function AssetsPage() {
           if (items.length === 0) return null;
           return (
             <section key={kind} className="space-y-2">
-              <h2 className="text-sm font-medium text-slate-500">{kind === "inmobiliario" ? "Inmobiliario (desde Pisos)" : label}</h2>
+              <h2 className="text-sm font-medium text-slate-500">{kind === "inmobiliario" ? "Inmobiliario (desde Secciones)" : label}</h2>
               <ul className="divide-y divide-slate-100 rounded-xl bg-white shadow-sm">
                 {items.map((v) => (
                   <li key={v.assetId}>

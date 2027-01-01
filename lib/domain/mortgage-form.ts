@@ -2,7 +2,7 @@ import { addMonths, dayInMonth } from "./dates";
 import { annuityPayment, installmentsBetween } from "./mortgage";
 import { parseEuros } from "./money";
 import type { RecurringInput } from "./recurring-form";
-import { categoriesFor } from "./transaction-form";
+import { categoriesFor, type Sections } from "./transaction-form";
 import type { Category, InterestMethod, MortgageAdjustment } from "./types";
 
 export interface MortgageFormValues {
@@ -35,8 +35,8 @@ export function parseRate(input: string): number | null {
 }
 
 /** Suggested categories for a mortgage in a scope: interest (limited deductible) and principal (not an expense). */
-export function defaultMortgageCategories(categories: Category[], propertyId: string) {
-  const available = categoriesFor(categories, propertyId);
+export function defaultMortgageCategories(categories: Category[], propertyId: string, sections: Sections = []) {
+  const available = categoriesFor(categories, propertyId, sections);
   const interest =
     available.find((c) => c.limitedDeduction && /inter/i.test(c.name)) ?? available.find((c) => c.type === "gasto" && c.deductible);
   const principal = available.find((c) => c.notExpense);
@@ -56,9 +56,10 @@ export function validateMortgageForm(
   categories: Category[],
   adjustments: MortgageAdjustment[] = [],
   creating = true,
+  sections: Sections = [],
 ): MortgageFormResult {
   const errors: MortgageFormErrors = {};
-  const available = categoriesFor(categories, values.propertyId);
+  const available = categoriesFor(categories, values.propertyId, sections);
   const principal = parseEuros(values.principal);
   if (principal === null || principal <= 0) errors.principal = "Importe no válido. Ejemplo: 120.000";
   const rate = parseRate(values.annualRate);

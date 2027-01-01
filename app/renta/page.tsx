@@ -47,7 +47,7 @@ function Renta() {
       repo.listCategories(),
       repo.listProperties(),
     ]);
-    return { transactions, categories, properties, years: availableYears(transactions, currentYear) };
+    return { transactions, categories, properties: properties.filter((p) => p.kind === "inmueble"), years: availableYears(transactions, currentYear) };
   });
 
   const property = data?.properties.find((p) => p.id === params.get("piso")) ?? data?.properties[0];

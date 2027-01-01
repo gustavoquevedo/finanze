@@ -6,6 +6,7 @@ import { BackLink } from "@/components/BackLink";
 import { TransactionForm } from "@/components/TransactionForm";
 import { getRepository } from "@/lib/data";
 import { todayIso } from "@/lib/domain/dates";
+import { categoriesFor } from "@/lib/domain/transaction-form";
 import { PERSONAL } from "@/lib/transactions-url";
 import { useData } from "@/lib/use-data";
 
@@ -28,9 +29,8 @@ function NewTransaction() {
   // Pre-fill property and category from the list filters, when valid.
   const piso = params.get("piso") ?? "";
   const propertyId = piso && piso !== PERSONAL && data?.properties.some((p) => p.id === piso) ? piso : "";
-  const scope = propertyId ? "piso" : "personal";
   const categoria = params.get("categoria") ?? "";
-  const categoryId = data?.categories.some((c) => c.id === categoria && c.scope === scope) ? categoria : "";
+  const categoryId = data && categoriesFor(data.categories, propertyId, data.properties).some((c) => c.id === categoria) ? categoria : "";
 
   return (
     <div className="space-y-4">
