@@ -5,12 +5,20 @@ import { Gain } from "@/components/Gain";
 import { Icon } from "@/lib/icons/Icon";
 import { ASSET_KINDS } from "@/lib/domain/investments";
 import { formatCents, formatShortDate } from "@/lib/format";
+import { loadLedger } from "@/lib/accounts-data";
+import { estimateBalance } from "@/lib/domain/accounts";
 import { loadInvestments } from "@/lib/investments-data";
 import { useData } from "@/lib/use-data";
 
 export default function AssetsPage() {
-  const { data, error } = useData(async (repo) => ({ ...(await loadInvestments(repo)), types: await repo.listAssetTypes() }));
+  const { data, error } = useData(async (repo) => ({ ...(await loadInvestments(repo)), types: await repo.listAssetTypes(), ledger: await loadLedger(repo) }));
   const typeOf = (id: string | null) => data?.types.find((t) => t.id === id);
+
+  /** Estimated balance today, if something moved since the last one recorded. */
+  const estimateOf = (id: string) => {
+    const e = data && estimateBalance(id, data.ledger, data.date);
+    return e && e.entries.length > 0 ? e.estimate : null;
+  };
 
   return (
     <div className="space-y-4">
@@ -48,6 +56,9 @@ export default function AssetsPage() {
                       </div>
                       <div className="shrink-0 text-right text-sm">
                         <p className="tabular-nums">{v.value !== null ? formatCents(v.value) : "—"}</p>
+                        {kind === "efectivo" && estimateOf(v.assetId) !== null && (
+                          <p className="text-xs text-slate-500">hoy ≈ {formatCents(estimateOf(v.assetId)!)}</p>
+                        )}
                         {kind !== "efectivo" && (
                           <p className="text-xs">
                             <Gain cents={v.gain} base={v.purchaseValue} />

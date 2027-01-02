@@ -11,7 +11,7 @@ const categories = [
   c("cap", "Capital", { notExpense: true }),
 ];
 const values = (o: Partial<MortgageFormValues> = {}): MortgageFormValues => ({
-  propertyId: "a", concept: " Hipoteca Centro ", principal: "120.000", annualRate: "2,9", firstDate: "2019-04-02",
+  propertyId: "a", accountId: "", concept: " Hipoteca Centro ", principal: "120.000", annualRate: "2,9", firstDate: "2019-04-02",
   lastDate: "2044-03-02", interestCategoryId: "int", principalCategoryId: "cap", generateFrom: "", interestMethod: "mensual", ...o,
 });
 

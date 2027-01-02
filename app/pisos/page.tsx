@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Totals } from "@/components/Totals";
 import { todayIso } from "@/lib/domain/dates";
+import { sectionAccountId } from "@/lib/domain/accounts";
 import { computeTotals } from "@/lib/domain/totals";
 import { formatCents } from "@/lib/format";
 import { PERSONAL, transactionsHref } from "@/lib/transactions-url";
@@ -11,17 +12,23 @@ import { useData } from "@/lib/use-data";
 export default function PropertiesPage() {
   const year = todayIso().slice(0, 4);
   const { data, error } = useData(async (repo) => {
-    const [properties, transactions, categories] = await Promise.all([
+    const [properties, transactions, categories, assets] = await Promise.all([
       repo.listProperties(),
       repo.listTransactions({ from: `${year}-01-01`, to: `${year}-12-31` }),
       repo.listCategories(),
+      repo.listAssets(),
     ]);
     const totalsOf = (id: string | null) =>
       computeTotals(
         transactions.filter((t) => t.propertyId === id),
         categories,
       );
-    return { sections: properties.map((p) => ({ property: p, totals: totalsOf(p.id) })), personal: totalsOf(null) };
+    const accountOf = (id: string | null) => assets.find((a) => a.id === sectionAccountId(id, properties, assets))?.name;
+    return {
+      sections: properties.map((p) => ({ property: p, totals: totalsOf(p.id), account: accountOf(p.id) })),
+      personal: totalsOf(null),
+      personalAccount: accountOf(null),
+    };
   });
 
   const action =
@@ -42,7 +49,7 @@ export default function PropertiesPage() {
       </Link>
       {error && <p className="text-rose-700">Error: {error}</p>}
       {data?.sections.length === 0 && <p className="text-center text-slate-500">No hay secciones. Pulsa + para añadir una.</p>}
-      {data?.sections.map(({ property: p, totals }) => (
+      {data?.sections.map(({ property: p, totals, account }) => (
         <section key={p.id} className={`space-y-3 rounded-xl bg-white p-4 shadow-sm ${p.active ? "" : "opacity-70"}`}>
           <div>
             <h2 className="font-semibold">
@@ -57,6 +64,7 @@ export default function PropertiesPage() {
                 Compra: {p.purchaseDate} · {formatCents(p.acquisitionPrice + p.purchaseCosts)} con gastos
               </p>
             )}
+            {account && <p className="text-xs text-slate-500">Cuenta: {account}</p>}
           </div>
           <p className="text-xs font-medium text-slate-500">Año {year}</p>
           <Totals totals={totals} />
@@ -80,12 +88,18 @@ export default function PropertiesPage() {
           <div>
             <h2 className="font-semibold">Personal</h2>
             <p className="text-sm text-slate-500">Lo que no pertenece a ninguna otra sección.</p>
+            {data.personalAccount && <p className="text-xs text-slate-500">Cuenta: {data.personalAccount}</p>}
           </div>
           <p className="text-xs font-medium text-slate-500">Año {year}</p>
           <Totals totals={data.personal} />
-          <Link href={transactionsHref({ anio: year, piso: PERSONAL })} className={`block ${action}`}>
-            Movimientos
-          </Link>
+          <div className="grid grid-cols-2 gap-2">
+            <Link href={transactionsHref({ anio: year, piso: PERSONAL })} className={action}>
+              Movimientos
+            </Link>
+            <Link href="/pisos/personal" className={action}>
+              Editar cuenta
+            </Link>
+          </div>
         </section>
       )}
     </div>

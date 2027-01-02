@@ -58,16 +58,17 @@ export function mergeSnapshot(current: Snapshot, incoming: Snapshot): MergeResul
   }
 
   // Everything else is added with new ids; first assign them so references resolve in any order.
-  for (const key of ["properties", "recurrings", "transactions", "assets", "assetSnapshots", "portfolios"] as const) {
+  for (const key of ["properties", "recurrings", "transactions", "assets", "assetSnapshots", "portfolios", "transfers"] as const) {
     for (const x of incoming[key]) map(key, x.id, newId());
   }
-  data.properties.push(...incoming.properties.map((p) => ({ ...p, id: ref("properties", p.id) })));
+  data.properties.push(...incoming.properties.map((p) => ({ ...p, id: ref("properties", p.id), accountId: refOrNull("assets", p.accountId) })));
   data.recurrings.push(
     ...incoming.recurrings.map((r) => ({
       ...r,
       id: ref("recurrings", r.id),
       categoryId: ref("categories", r.categoryId),
       propertyId: refOrNull("properties", r.propertyId),
+      accountId: refOrNull("assets", r.accountId),
       mortgage: r.mortgage ? { ...r.mortgage, principalCategoryId: ref("categories", r.mortgage.principalCategoryId) } : null,
     })),
   );
@@ -77,15 +78,19 @@ export function mergeSnapshot(current: Snapshot, incoming: Snapshot): MergeResul
       id: ref("transactions", t.id),
       categoryId: ref("categories", t.categoryId),
       propertyId: refOrNull("properties", t.propertyId),
+      accountId: refOrNull("assets", t.accountId),
       recurringId: refOrNull("recurrings", t.recurringId),
     })),
   );
+  // Only one personal account: the current one wins.
+  const hasPersonal = data.assets.some((a) => a.personalDefault);
   data.assets.push(
     ...incoming.assets.map((a) => ({
       ...a,
       id: ref("assets", a.id),
       propertyId: refOrNull("properties", a.propertyId),
       assetTypeId: refOrNull("assetTypes", a.assetTypeId),
+      personalDefault: a.personalDefault && !hasPersonal,
     })),
   );
   data.assetSnapshots.push(...incoming.assetSnapshots.map((s) => ({ ...s, id: ref("assetSnapshots", s.id), assetId: ref("assets", s.assetId) })));
@@ -97,7 +102,15 @@ export function mergeSnapshot(current: Snapshot, incoming: Snapshot): MergeResul
       assetIds: p.assetIds.map((a) => ref("assets", a)),
     })),
   );
-  for (const key of ["properties", "recurrings", "transactions", "assets", "assetSnapshots", "portfolios"] as const) {
+  data.transfers.push(
+    ...incoming.transfers.map((t) => ({
+      ...t,
+      id: ref("transfers", t.id),
+      fromAccountId: ref("assets", t.fromAccountId),
+      toAccountId: ref("assets", t.toAccountId),
+    })),
+  );
+  for (const key of ["properties", "recurrings", "transactions", "assets", "assetSnapshots", "portfolios", "transfers"] as const) {
     added[key] = incoming[key].length;
   }
   return { data, added, reused };

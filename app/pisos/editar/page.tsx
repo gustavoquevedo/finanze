@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { BackLink } from "@/components/BackLink";
 import { PropertyForm } from "@/components/PropertyForm";
 import { getRepository } from "@/lib/data";
+import { cashAccounts } from "@/lib/domain/accounts";
 import { centsToInput } from "@/lib/domain/money";
 import { useData } from "@/lib/use-data";
 
@@ -21,12 +22,13 @@ function EditProperty() {
   const id = useSearchParams().get("id") ?? "";
   const { data, error } = useData(
     async (repo) => {
-      const [property, transactions, recurrings] = await Promise.all([
+      const [property, transactions, recurrings, assets] = await Promise.all([
         repo.getProperty(id),
         repo.listTransactions({ propertyId: id }),
         repo.listRecurrings(),
+        repo.listAssets(),
       ]);
-      return { property, transactions: transactions.length, recurrings: recurrings.filter((r) => r.propertyId === id).length };
+      return { property, transactions, accounts: cashAccounts(assets), recurrings: recurrings.filter((r) => r.propertyId === id).length };
     },
     [id],
   );
@@ -50,14 +52,19 @@ function EditProperty() {
             purchaseCosts: p.purchaseCosts ? centsToInput(p.purchaseCosts) : "",
             cadastralValue: p.cadastralValue !== null ? centsToInput(p.cadastralValue) : "",
             constructionPercentage: String(p.constructionPercentage).replace(".", ","),
+            accountId: p.accountId ?? "",
             active: p.active,
           }}
+          accounts={data.accounts}
+          existing={{ propertyId: p.id, transactions: data.transactions }}
           submitLabel="Guardar cambios"
-          onSubmit={async (value) => {
-            await getRepository().updateProperty(p.id, value);
+          onSubmit={async ({ accountId, ...value }, relink) => {
+            const repo = getRepository();
+            await repo.updateProperty(p.id, value);
+            if (relink || accountId !== p.accountId) await repo.setSectionAccount(p.id, accountId, relink);
             router.back();
           }}
-          deleteWarning={`¿Eliminar «${p.name}»? Se borrarán también sus ${data.transactions} movimientos y ${data.recurrings} recurrentes. No se puede deshacer.`}
+          deleteWarning={`¿Eliminar «${p.name}»? Se borrarán también sus ${data.transactions.length} movimientos y ${data.recurrings} recurrentes. No se puede deshacer.`}
           onDelete={async () => {
             await getRepository().deleteProperty(p.id);
             router.replace("/pisos");

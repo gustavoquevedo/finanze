@@ -12,7 +12,7 @@ import {
 import type { Asset, AssetSnapshot, Portfolio, Property, Recurring } from "./types";
 
 const asset = (id: string, kind: Asset["kind"] = "fondo", propertyId: string | null = null): Asset => ({
-  id, name: id.toUpperCase(), kind, propertyId, assetTypeId: null, dailyUse: true, active: true,
+  id, name: id.toUpperCase(), kind, propertyId, assetTypeId: null, dailyUse: true, personalDefault: false, active: true,
 });
 let n = 0;
 const snap = (assetId: string, date: string, value: number, purchaseValue: number | null = null, fiscalCost: number | null = null): AssetSnapshot => ({
@@ -20,11 +20,11 @@ const snap = (assetId: string, date: string, value: number, purchaseValue: numbe
 });
 const property: Property = {
   id: "p1", kind: "inmueble", name: "Piso Centro", address: "", purchaseDate: "2019-03-15", acquisitionPrice: 16800000, purchaseCosts: 1200000,
-  cadastralValue: null, constructionPercentage: 60, active: true,
+  cadastralValue: null, constructionPercentage: 60, accountId: null, active: true,
 };
 const mortgage: Recurring = {
   id: "m1", kind: "hipoteca", concept: "Hipoteca", amount: 0, type: "gasto", categoryId: "i", propertyId: "p1", frequency: "mensual",
-  day: 1, startDate: "2026-01-01", endDate: "2026-12-01", generatedUntil: null, position: 0,
+  day: 1, startDate: "2026-01-01", endDate: "2026-12-01", generatedUntil: null, position: 0, accountId: null,
   mortgage: { principal: 1200000, annualRate: 0, installments: 12, interestMethod: "mensual", principalCategoryId: "c", adjustments: [] },
 };
 const ctx = (snapshots: AssetSnapshot[], date = "2026-11-04"): ValuationContext => ({ snapshots, properties: [property], recurrings: [mortgage], date });

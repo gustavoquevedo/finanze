@@ -4,6 +4,7 @@ import type { Recurring } from "./types";
 
 const rule = (o: Partial<Recurring> = {}): Recurring => ({
   id: "r1",
+  accountId: null,
   concept: "Alquiler",
   amount: 95000,
   type: "ingreso",

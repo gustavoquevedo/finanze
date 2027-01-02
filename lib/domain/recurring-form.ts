@@ -5,6 +5,8 @@ import type { Category, Frequency, Recurring } from "./types";
 /** Raw values of the recurring form. The day of the month comes from the first date. */
 export interface RecurringFormValues {
   propertyId: string;
+  /** Cash account id, or "" = the section's. */
+  accountId: string;
   categoryId: string;
   amount: string;
   concept: string;
@@ -52,6 +54,7 @@ export function validateRecurringForm(values: RecurringFormValues, categories: C
       type: category.type,
       categoryId: category.id,
       propertyId: values.propertyId || null,
+      accountId: values.accountId || null,
       frequency: values.frequency,
       day: Number(values.startDate.slice(8, 10)),
       startDate: values.startDate,

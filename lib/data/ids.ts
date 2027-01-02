@@ -67,15 +67,17 @@ export function remapIds(data: Snapshot): Snapshot {
     assets: data.assets.map((x) => own("assets", x.id)),
     assetSnapshots: data.assetSnapshots.map((x) => own("assetSnapshots", x.id)),
     portfolios: data.portfolios.map((x) => own("portfolios", x.id)),
+    transfers: data.transfers.map((x) => own("transfers", x.id)),
   };
   return {
-    properties: data.properties.map((p, i) => ({ ...p, id: ids.properties[i] })),
+    properties: data.properties.map((p, i) => ({ ...p, id: ids.properties[i], accountId: refOrNull("assets", p.accountId) })),
     categories: data.categories.map((c, i) => ({ ...c, id: ids.categories[i] })),
     recurrings: data.recurrings.map((r, i) => ({
       ...r,
       id: ids.recurrings[i],
       categoryId: ref("categories", r.categoryId),
       propertyId: refOrNull("properties", r.propertyId),
+      accountId: refOrNull("assets", r.accountId),
       mortgage: r.mortgage ? { ...r.mortgage, principalCategoryId: ref("categories", r.mortgage.principalCategoryId) } : null,
     })),
     transactions: data.transactions.map((t, i) => ({
@@ -83,6 +85,7 @@ export function remapIds(data: Snapshot): Snapshot {
       id: ids.transactions[i],
       categoryId: ref("categories", t.categoryId),
       propertyId: refOrNull("properties", t.propertyId),
+      accountId: refOrNull("assets", t.accountId),
       recurringId: refOrNull("recurrings", t.recurringId),
     })),
     assetTypes: data.assetTypes.map((t, i) => ({ ...t, id: ids.assetTypes[i] })),
@@ -98,6 +101,12 @@ export function remapIds(data: Snapshot): Snapshot {
       id: ids.portfolios[i],
       parentId: refOrNull("portfolios", p.parentId),
       assetIds: p.assetIds.map((a) => ref("assets", a)),
+    })),
+    transfers: data.transfers.map((t, i) => ({
+      ...t,
+      id: ids.transfers[i],
+      fromAccountId: ref("assets", t.fromAccountId),
+      toAccountId: ref("assets", t.toAccountId),
     })),
   };
 }

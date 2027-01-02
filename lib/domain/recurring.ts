@@ -1,6 +1,6 @@
 import { addMonths, dayInMonth } from "./dates";
 import { mortgagePlan, type DatedInstallment } from "./mortgage";
-import type { Cents, Frequency, IsoDate, Recurring, Transaction } from "./types";
+import type { Cents, Frequency, Id, IsoDate, Recurring, Transaction } from "./types";
 
 export const FREQUENCY_MONTHS: Record<Frequency, number> = { mensual: 1, trimestral: 3, anual: 12 };
 
@@ -51,8 +51,9 @@ export function occurrenceTransactions(
   date: IsoDate,
   confirmed: boolean,
   plan: DatedInstallment[] = planOf(r),
+  accountId: Id | null = r.accountId,
 ): NewTransaction[] {
-  const base = { date, propertyId: r.propertyId, recurringId: r.id, confirmed, type: "gasto" as const };
+  const base = { date, propertyId: r.propertyId, recurringId: r.id, confirmed, accountId, type: "gasto" as const };
   if (r.kind !== "hipoteca" || !r.mortgage) {
     return [{ ...base, amount: r.amount, type: r.type, categoryId: r.categoryId, concept: r.concept }];
   }
@@ -76,15 +77,19 @@ export interface GenerationPlan {
 
 /**
  * Pending transactions for every occurrence due by `today` that has not been generated yet.
- * Pure: the caller stores the result.
+ * Pure: the caller stores the result. `accountOf` gives the cash account of each rule's movements.
  */
-export function planRecurringGeneration(recurrings: Recurring[], today: IsoDate): GenerationPlan {
+export function planRecurringGeneration(
+  recurrings: Recurring[],
+  today: IsoDate,
+  accountOf: (r: Recurring) => Id | null = (r) => r.accountId,
+): GenerationPlan {
   const plan: GenerationPlan = { transactions: [], generatedUntil: new Map() };
   for (const r of recurrings) {
     if (r.generatedUntil && r.generatedUntil >= today) continue;
     const dates = occurrencesBetween(r, r.generatedUntil, today);
     const schedule = dates.length > 0 ? planOf(r) : [];
-    for (const date of dates) plan.transactions.push(...occurrenceTransactions(r, date, false, schedule));
+    for (const date of dates) plan.transactions.push(...occurrenceTransactions(r, date, false, schedule, accountOf(r)));
     plan.generatedUntil.set(r.id, today);
   }
   return plan;

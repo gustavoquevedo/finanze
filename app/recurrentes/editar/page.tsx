@@ -7,6 +7,7 @@ import { MortgageAdjustments } from "@/components/MortgageAdjustments";
 import { MortgageForm } from "@/components/MortgageForm";
 import { MortgageTable } from "@/components/MortgageTable";
 import { RecurringForm } from "@/components/RecurringForm";
+import { cashAccounts } from "@/lib/domain/accounts";
 import { todayIso } from "@/lib/domain/dates";
 import { planOf } from "@/lib/domain/recurring";
 import { getRepository, loadRepository } from "@/lib/data";
@@ -27,8 +28,13 @@ function EditRecurring() {
   const [version, setVersion] = useState(0);
   const { data, error } = useData(
     async (repo) => {
-      const [recurrings, properties, categories] = await Promise.all([repo.listRecurrings(), repo.listProperties(), repo.listCategories()]);
-      return { recurring: recurrings.find((r) => r.id === id) ?? null, properties, categories };
+      const [recurrings, properties, categories, assets] = await Promise.all([
+        repo.listRecurrings(),
+        repo.listProperties(),
+        repo.listCategories(),
+        repo.listAssets(),
+      ]);
+      return { recurring: recurrings.find((r) => r.id === id) ?? null, properties, categories, accounts: cashAccounts(assets) };
     },
     [id, version],
   );
@@ -47,6 +53,7 @@ function EditRecurring() {
             creating={false}
             initial={{
               propertyId: r.propertyId ?? "",
+              accountId: r.accountId ?? "",
               concept: r.concept,
               principal: centsToInput(r.mortgage.principal),
               annualRate: String(r.mortgage.annualRate).replace(".", ","),
@@ -60,6 +67,7 @@ function EditRecurring() {
             adjustments={r.mortgage.adjustments}
             categories={data.categories}
             properties={data.properties}
+            accounts={data.accounts}
             submitLabel="Guardar cambios"
             onSubmit={async (value) => {
               await getRepository().updateRecurring(r.id, value);
@@ -90,6 +98,7 @@ function EditRecurring() {
             key={r.id}
             initial={{
               propertyId: r.propertyId ?? "",
+              accountId: r.accountId ?? "",
               categoryId: r.categoryId,
               amount: centsToInput(r.amount),
               concept: r.concept,
@@ -99,6 +108,7 @@ function EditRecurring() {
             }}
             categories={data.categories}
             properties={data.properties}
+            accounts={data.accounts}
             generatedUntil={r.generatedUntil}
             submitLabel="Guardar cambios"
             onSubmit={async (value) => {

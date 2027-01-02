@@ -3,8 +3,10 @@
 import { useState } from "react";
 import { parseEuros } from "@/lib/domain/money";
 import { validatePropertyForm, type PropertyFormErrors, type PropertyFormValues } from "@/lib/domain/property-form";
-import type { Property } from "@/lib/domain/types";
+import type { Asset, Property, Transaction } from "@/lib/domain/types";
+import { existingToRelink } from "@/lib/domain/accounts";
 import { formatCents } from "@/lib/format";
+import { AccountSelect, RelinkOption } from "./AccountSelect";
 import { inputClass, labelClass } from "./form-styles";
 import { FieldError } from "./TransactionForm";
 
@@ -13,15 +15,22 @@ interface Props {
   submitLabel: string;
   /** Only when creating: an existing section keeps its kind. */
   chooseKind?: boolean;
-  onSubmit: (value: Omit<Property, "id">) => Promise<void>;
+  /** Cash accounts. */
+  accounts: Asset[];
+  /** When editing: its movements, to offer changing their account too. */
+  existing?: { propertyId: string; transactions: Transaction[] };
+  /** `relink`: also change the account of the existing movements. */
+  onSubmit: (value: Omit<Property, "id">, relink: boolean) => Promise<void>;
   onDelete?: () => Promise<void>;
   /** Shown in the delete confirmation. */
   deleteWarning?: string;
 }
 
-export function PropertyForm({ initial, submitLabel, chooseKind, onSubmit, onDelete, deleteWarning }: Props) {
+export function PropertyForm({ initial, submitLabel, chooseKind, accounts, existing, onSubmit, onDelete, deleteWarning }: Props) {
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState<PropertyFormErrors>({});
+  // On by default the first time the section gets an account.
+  const [relink, setRelink] = useState(!initial.accountId);
   const [busy, setBusy] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
 
@@ -45,11 +54,16 @@ export function PropertyForm({ initial, submitLabel, chooseKind, onSubmit, onDel
     }
   }
 
+  const relinkable =
+    existing && values.accountId
+      ? existingToRelink(existing.transactions, existing.propertyId, initial.accountId || null, values.accountId).length
+      : 0;
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const result = validatePropertyForm(values);
     if (!result.ok) return setErrors(result.errors);
-    void run(() => onSubmit(result.value));
+    void run(() => onSubmit(result.value, relinkable > 0 && relink));
   }
 
   const field = (
@@ -146,6 +160,16 @@ export function PropertyForm({ initial, submitLabel, chooseKind, onSubmit, onDel
           </p>
         </div>
       )}
+
+      <AccountSelect
+        id="pr-account"
+        accounts={accounts}
+        value={values.accountId}
+        onChange={(accountId) => set({ accountId })}
+        emptyLabel="Sin cuenta"
+        hint="Sus movimientos nuevos usarán esta cuenta. Puedes cambiarla en cada uno."
+      />
+      <RelinkOption count={relinkable} checked={relink} onChange={setRelink} />
 
       <label className="flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-3">
         <input

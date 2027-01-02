@@ -59,7 +59,7 @@ describe("supabase store", () => {
     const created = await repo.createTransaction({
       date: "2026-11-04", amount: 1234, type: category.type, categoryId: category.id,
       propertyId: category.scope === "piso" ? (await repo.listProperties())[0].id : null,
-      concept: "Prueba", recurringId: null, confirmed: true,
+      concept: "Prueba", recurringId: null, accountId: null, confirmed: true,
     });
     await repo.generateDueTransactions("2026-11-04");
 

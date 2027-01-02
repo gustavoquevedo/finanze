@@ -39,7 +39,7 @@ describe("sections and manual order", () => {
     const r = repo();
     const form = validatePropertyForm({
       kind: "general", name: " Oficina ", address: "", purchaseDate: "", acquisitionPrice: "", purchaseCosts: "",
-      cadastralValue: "", constructionPercentage: "", active: true,
+      cadastralValue: "", constructionPercentage: "", accountId: "", active: true,
     });
     if (!form.ok) throw new Error("invalid");
     const office = await r.createProperty(form.value);

@@ -11,6 +11,8 @@ export interface PropertyFormValues {
   /** Optional. */
   cadastralValue: string;
   constructionPercentage: string;
+  /** Cash account id, or "" for none. */
+  accountId: string;
   active: boolean;
 }
 
@@ -33,7 +35,7 @@ export function validatePropertyForm(values: PropertyFormValues): PropertyFormRe
   const name = values.name.trim();
   if (!name) errors.name = "Indica un nombre.";
   if (values.kind === "general") {
-    return name ? { ok: true, value: { kind: "general", name, ...NO_PURCHASE, active: values.active } } : { ok: false, errors };
+    return name ? { ok: true, value: { kind: "general", name, ...NO_PURCHASE, accountId: values.accountId || null, active: values.active } } : { ok: false, errors };
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(values.purchaseDate)) errors.purchaseDate = "Indica la fecha de compra.";
 
@@ -61,6 +63,7 @@ export function validatePropertyForm(values: PropertyFormValues): PropertyFormRe
       purchaseCosts: costs,
       cadastralValue: cadastral,
       constructionPercentage: Math.round(pct * 100) / 100,
+      accountId: values.accountId || null,
       active: values.active,
     },
   };

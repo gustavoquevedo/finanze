@@ -11,6 +11,7 @@ let property: Property;
 let rent: Category;
 
 const tx = (overrides: Partial<New<Transaction>> = {}): New<Transaction> => ({
+  accountId: null,
   date: "2026-05-01",
   amount: 95000,
   type: "ingreso",
@@ -32,7 +33,7 @@ beforeEach(async () => {
     acquisitionPrice: 10000000,
     purchaseCosts: 0,
     cadastralValue: null,
-    constructionPercentage: 60,
+    constructionPercentage: 60, accountId: null,
     active: true,
   });
   rent = await repo.createCategory({ name: "Alquiler", type: "ingreso", scope: "piso", deductible: false, notExpense: false, limitedDeduction: false, icon: null });
@@ -48,7 +49,7 @@ describe("local repository", () => {
     const s = createMemoryStorage();
     const seeded = createLocalRepository({ storage: s, initialData: () => createSeedData("2026-11-02") });
     expect((await seeded.listProperties()).length).toBe(2);
-    await seeded.replaceAll({ properties: [], categories: [], transactions: [], recurrings: [], assetTypes: [], assets: [], assetSnapshots: [], portfolios: [] });
+    await seeded.replaceAll({ properties: [], categories: [], transactions: [], recurrings: [], assetTypes: [], assets: [], assetSnapshots: [], portfolios: [], transfers: [] });
     const again = createLocalRepository({ storage: s, initialData: () => createSeedData("2026-11-02") });
     expect(await again.listProperties()).toEqual([]);
   });
@@ -131,7 +132,7 @@ describe("local repository", () => {
     await repo.createTransaction(tx({ propertyId: null }));
     await repo.createRecurring({
       concept: "Alquiler", amount: 95000, type: "ingreso", categoryId: rent.id, propertyId: property.id,
-      frequency: "mensual", day: 1, startDate: "2026-01-01", endDate: null, generatedUntil: null, kind: "fijo" as const, mortgage: null,
+      frequency: "mensual", day: 1, startDate: "2026-01-01", endDate: null, generatedUntil: null, accountId: null, kind: "fijo" as const, mortgage: null,
     });
     await repo.deleteProperty(property.id);
     expect(await repo.listTransactions()).toHaveLength(1);
@@ -141,7 +142,7 @@ describe("local repository", () => {
   it("deleting a recurring keeps its generated transactions", async () => {
     const r = await repo.createRecurring({
       concept: "Alquiler", amount: 95000, type: "ingreso", categoryId: rent.id, propertyId: property.id,
-      frequency: "mensual", day: 1, startDate: "2026-01-01", endDate: null, generatedUntil: null, kind: "fijo" as const, mortgage: null,
+      frequency: "mensual", day: 1, startDate: "2026-01-01", endDate: null, generatedUntil: null, accountId: null, kind: "fijo" as const, mortgage: null,
     });
     const t = await repo.createTransaction(tx({ recurringId: r.id }));
     await repo.deleteRecurring(r.id);
@@ -167,7 +168,7 @@ describe("local repository", () => {
   it("rejects invalid recurring rules", async () => {
     const base = {
       concept: "IBI", amount: 15000, type: "ingreso" as const, categoryId: rent.id, propertyId: property.id,
-      frequency: "anual" as const, day: 1, startDate: "2026-03-01", endDate: null, generatedUntil: null, kind: "fijo" as const, mortgage: null,
+      frequency: "anual" as const, day: 1, startDate: "2026-03-01", endDate: null, generatedUntil: null, accountId: null, kind: "fijo" as const, mortgage: null,
     };
     await expect(repo.createRecurring({ ...base, day: 32 })).rejects.toBeInstanceOf(ConstraintError);
     await expect(repo.createRecurring({ ...base, endDate: "2026-01-01" })).rejects.toBeInstanceOf(ConstraintError);
@@ -177,7 +178,7 @@ describe("local repository", () => {
 describe("recurring generation", () => {
   const rule = () => ({
     concept: "Alquiler", amount: 95000, type: "ingreso" as const, categoryId: rent.id, propertyId: property.id,
-    frequency: "mensual" as const, day: 4, startDate: "2026-09-04", endDate: null, generatedUntil: null, kind: "fijo" as const, mortgage: null,
+    frequency: "mensual" as const, day: 4, startDate: "2026-09-04", endDate: null, generatedUntil: null, accountId: null, kind: "fijo" as const, mortgage: null,
   });
 
   it("creates pending transactions for due dates, only once", async () => {
@@ -263,7 +264,7 @@ describe("migrateSnapshot", () => {
     const interest = await repo.createCategory({ name: "Intereses", type: "gasto", scope: "piso", deductible: true, notExpense: false, limitedDeduction: true, icon: null });
     const m = {
       kind: "hipoteca" as const, concept: "Hipoteca", amount: 56283, type: "gasto" as const, categoryId: interest.id,
-      propertyId: property.id, frequency: "mensual" as const, day: 2, startDate: "2026-09-02", endDate: "2026-11-02", generatedUntil: null,
+      propertyId: property.id, frequency: "mensual" as const, day: 2, startDate: "2026-09-02", endDate: "2026-11-02", generatedUntil: null, accountId: null,
       mortgage: { principal: 150000, annualRate: 3, installments: 3, interestMethod: "mensual" as const, principalCategoryId: capital.id, adjustments: [] },
     };
     await expect(repo.createRecurring({ ...m, endDate: "2026-12-02" })).rejects.toBeInstanceOf(ConstraintError);

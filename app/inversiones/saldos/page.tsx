@@ -11,6 +11,8 @@ import { valueAsset } from "@/lib/domain/investments";
 import { centsToInput, parseEuros } from "@/lib/domain/money";
 import type { Asset, AssetSnapshot } from "@/lib/domain/types";
 import { formatCents, formatMonth, formatShortDate } from "@/lib/format";
+import { Reconciliation } from "@/components/Reconciliation";
+import { loadLedger, type Ledger } from "@/lib/accounts-data";
 import { loadInvestments } from "@/lib/investments-data";
 import { useData } from "@/lib/use-data";
 
@@ -40,7 +42,7 @@ function Balances() {
   const [version, setVersion] = useState(0);
   // Kept here: the form remounts after saving (to reload the stored values).
   const [message, setMessage] = useState<string | null>(null);
-  const { data, error } = useData(loadInvestments, [version]);
+  const { data, error } = useData(async (repo) => ({ ...(await loadInvestments(repo)), ledger: await loadLedger(repo) }), [version]);
 
   const groups: { title: string; hint?: string; filter: (a: Asset) => boolean }[] = [
     { title: "Cuentas del día a día", hint: "Cuentan para el gasto estimado.", filter: (a) => a.kind === "efectivo" && a.dailyUse },
@@ -76,6 +78,7 @@ function Balances() {
           date={date}
           groups={groups.map((g) => ({ ...g, assets: data.assets.filter(g.filter) }))}
           snapshots={data.snapshots}
+          ledger={data.ledger}
           onSaved={(text, changed) => {
             setMessage(text);
             if (changed) setVersion((v) => v + 1);
@@ -90,11 +93,13 @@ function BalancesForm({
   date,
   groups,
   snapshots,
+  ledger,
   onSaved,
 }: {
   date: string;
   groups: { title: string; hint?: string; assets: Asset[] }[];
   snapshots: AssetSnapshot[];
+  ledger: Ledger;
   onSaved: (message: string, changed: boolean) => void;
 }) {
   const ctx = { snapshots, properties: [], recurrings: [], date };
@@ -184,6 +189,9 @@ function BalancesForm({
                       </span>
                     </div>
                     <MoneyInput id={`bal-${a.id}`} value={r.value} onChange={(value) => set(a.id, { value })} placeholder="Valor a esa fecha" invalid={invalid} />
+                    {a.kind === "efectivo" && (
+                      <Reconciliation accountId={a.id} ledger={ledger} date={date} value={r.value.trim() ? parseEuros(r.value) : null} />
+                    )}
                     {fund && (
                       <>
                         <label className="flex items-center gap-2 text-sm text-slate-700">

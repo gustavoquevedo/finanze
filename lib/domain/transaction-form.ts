@@ -8,6 +8,8 @@ export interface TransactionFormValues {
   categoryId: Id;
   /** Property id, or "" for personal. */
   propertyId: string;
+  /** Cash account id, or "" for none. */
+  accountId: string;
   concept: string;
 }
 
@@ -50,6 +52,7 @@ export function validateTransactionForm(values: TransactionFormValues, categorie
       type: category.type,
       categoryId: category.id,
       propertyId: values.propertyId || null,
+      accountId: values.accountId || null,
       concept: values.concept.trim(),
     },
   };

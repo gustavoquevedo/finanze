@@ -13,8 +13,9 @@ import {
 import { parseEuros } from "@/lib/domain/money";
 import type { RecurringInput } from "@/lib/domain/recurring-form";
 import { categoriesFor } from "@/lib/domain/transaction-form";
-import type { Category, InterestMethod, MortgageAdjustment, Property } from "@/lib/domain/types";
+import type { Asset, Category, InterestMethod, MortgageAdjustment, Property } from "@/lib/domain/types";
 import { formatCents, formatShortDate } from "@/lib/format";
+import { AccountSelect, sectionAccountLabel } from "./AccountSelect";
 import { CategorySelect } from "./CategorySelect";
 import { inputClass, labelClass } from "./form-styles";
 import { FieldError } from "./TransactionForm";
@@ -23,6 +24,8 @@ interface Props {
   initial: MortgageFormValues;
   categories: Category[];
   properties: Property[];
+  /** Cash accounts. */
+  accounts: Asset[];
   /** Kept when editing; the schedule preview uses them. */
   adjustments?: MortgageAdjustment[];
   creating: boolean;
@@ -31,7 +34,7 @@ interface Props {
   onDelete?: () => Promise<void>;
 }
 
-export function MortgageForm({ initial, categories, properties, adjustments = [], creating, submitLabel, onSubmit, onDelete }: Props) {
+export function MortgageForm({ initial, categories, properties, accounts, adjustments = [], creating, submitLabel, onSubmit, onDelete }: Props) {
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState<MortgageFormErrors>({});
   const [busy, setBusy] = useState(false);
@@ -207,6 +210,15 @@ export function MortgageForm({ initial, categories, properties, adjustments = []
           )}
         </div>
       )}
+
+      <AccountSelect
+        id="mg-account"
+        accounts={accounts}
+        value={values.accountId}
+        onChange={(accountId) => set({ accountId })}
+        emptyLabel={sectionAccountLabel(values.propertyId, properties, accounts)}
+        hint="Para los próximos movimientos. Los ya creados no cambian."
+      />
 
       {saveError && <p className="text-sm text-rose-700">No se pudo guardar: {saveError}</p>}
       <button type="submit" disabled={busy} className="w-full rounded-lg bg-emerald-700 px-4 py-3 font-medium text-white disabled:opacity-50">

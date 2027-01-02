@@ -10,6 +10,7 @@ import type {
   Recurring,
   Snapshot,
   Transaction,
+  Transfer,
 } from "@/lib/domain/types";
 
 export type New<T extends { id: Id }> = Omit<T, "id">;
@@ -23,6 +24,8 @@ export interface TransactionFilter {
   /** A property id, or `null` for personal transactions only. */
   propertyId?: Id | null;
   categoryId?: Id;
+  /** Cash account. */
+  accountId?: Id;
   /** `false` = only pending (automatic, not yet confirmed). */
   confirmed?: boolean;
 }
@@ -37,6 +40,12 @@ export interface Repository {
   createProperty(input: New<Property>): Promise<Property>;
   updateProperty(id: Id, patch: Patch<Property>): Promise<Property>;
   deleteProperty(id: Id): Promise<void>;
+  /**
+   * Default cash account of a section (`null` = Personal). With `applyToExisting`, its movements
+   * without account or in the previous one change too (those moved to another by hand are kept).
+   * Returns how many movements changed.
+   */
+  setSectionAccount(propertyId: Id | null, accountId: Id | null, applyToExisting: boolean): Promise<number>;
 
   listCategories(): Promise<Category[]>;
   createCategory(input: New<Category>): Promise<Category>;
@@ -49,6 +58,12 @@ export interface Repository {
   createTransaction(input: New<Transaction>): Promise<Transaction>;
   updateTransaction(id: Id, patch: Patch<Transaction>): Promise<Transaction>;
   deleteTransaction(id: Id): Promise<void>;
+
+  /** Sorted by date, newest first. */
+  listTransfers(): Promise<Transfer[]>;
+  createTransfer(input: New<Transfer>): Promise<Transfer>;
+  updateTransfer(id: Id, patch: Patch<Transfer>): Promise<Transfer>;
+  deleteTransfer(id: Id): Promise<void>;
 
   listRecurrings(): Promise<Recurring[]>;
   /** Added at the end of its section. */
@@ -67,7 +82,7 @@ export interface Repository {
   listAssets(): Promise<Asset[]>;
   createAsset(input: New<Asset>): Promise<Asset>;
   updateAsset(id: Id, patch: Patch<Asset>): Promise<Asset>;
-  /** Also deletes its snapshots and removes it from portfolios. Real estate assets go with their flat. */
+  /** Also deletes its snapshots and transfers, unlinks its movements and removes it from portfolios. Real estate assets go with their flat. */
   deleteAsset(id: Id): Promise<void>;
 
   /** Sorted by date, oldest first. */

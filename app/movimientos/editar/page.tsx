@@ -6,6 +6,7 @@ import { BackLink } from "@/components/BackLink";
 import { PendingBadge } from "@/components/PendingBadge";
 import { TransactionForm } from "@/components/TransactionForm";
 import { getRepository } from "@/lib/data";
+import { cashAccounts } from "@/lib/domain/accounts";
 import { centsToInput } from "@/lib/domain/money";
 import { useData } from "@/lib/use-data";
 
@@ -23,14 +24,15 @@ function EditTransaction() {
   const id = useSearchParams().get("id") ?? "";
   const { data, error } = useData(
     async (repo) => {
-      const [transaction, properties, categories, recurrings] = await Promise.all([
+      const [transaction, properties, categories, recurrings, assets] = await Promise.all([
         repo.getTransaction(id),
         repo.listProperties(),
         repo.listCategories(),
         repo.listRecurrings(),
+        repo.listAssets(),
       ]);
       const recurring = transaction?.recurringId ? recurrings.find((r) => r.id === transaction.recurringId) : undefined;
-      return { transaction, properties, categories, recurring };
+      return { transaction, properties, categories, recurring, accounts: cashAccounts(assets) };
     },
     [id],
   );
@@ -51,10 +53,12 @@ function EditTransaction() {
             amount: centsToInput(t.amount),
             categoryId: t.categoryId,
             propertyId: t.propertyId ?? "",
+            accountId: t.accountId ?? "",
             concept: t.concept,
           }}
           categories={data.categories}
           properties={data.properties}
+          accounts={data.accounts}
           submitLabel={t.confirmed ? "Guardar cambios" : "Confirmar"}
           recurringNote={
             !t.confirmed ? (

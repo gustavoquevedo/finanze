@@ -6,7 +6,8 @@
   "data": {
     "properties": [
       {
-        "id": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "id": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "kind": "inmueble",
         "name": "Piso Centro",
         "address": "Calle del Ejemplo 12, 3º B, Valladolid",
         "purchaseDate": "2019-03-15",
@@ -14,10 +15,12 @@
         "purchaseCosts": 1428000,
         "cadastralValue": 9640000,
         "constructionPercentage": 62,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "active": true
       },
       {
-        "id": "f364db2c-ae43-4622-9172-9774762be3da",
+        "id": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "kind": "inmueble",
         "name": "Apartamento Playa",
         "address": "Avenida Ficticia 4, 1º A, Gandía",
         "purchaseDate": "2022-06-01",
@@ -25,6 +28,7 @@
         "purchaseCosts": 1165000,
         "cadastralValue": 7120000,
         "constructionPercentage": 55,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "active": true
       }
     ],
@@ -37,7 +41,7 @@
         "scope": "piso",
         "deductible": false,
         "icon": "key",
-        "id": "9da4efaa-d062-4842-8e96-848f1efbe228"
+        "id": "a14e991c-8fb8-487f-92e1-8ff1b0973292"
       },
       {
         "notExpense": false,
@@ -47,7 +51,7 @@
         "scope": "piso",
         "deductible": true,
         "icon": "percent",
-        "id": "cdcade95-69a1-43f8-8455-01b32a8db044"
+        "id": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2"
       },
       {
         "notExpense": true,
@@ -57,7 +61,7 @@
         "scope": "piso",
         "deductible": false,
         "icon": "piggy-bank",
-        "id": "0d3d339b-079b-424b-b920-86c6898208a9"
+        "id": "be81c816-3abe-455d-9d81-611d041a16ac"
       },
       {
         "notExpense": false,
@@ -67,7 +71,7 @@
         "scope": "piso",
         "deductible": true,
         "icon": "landmark",
-        "id": "93f94a23-935f-4669-9adf-31d4695d7018"
+        "id": "935f7951-db3e-4b73-878e-c50c7d6dafc1"
       },
       {
         "notExpense": false,
@@ -77,7 +81,7 @@
         "scope": "piso",
         "deductible": true,
         "icon": "building",
-        "id": "cf1f41f3-b373-4620-b87a-24349f9b0c5f"
+        "id": "161db8e6-c934-4e4c-883b-bfa405f68eb0"
       },
       {
         "notExpense": false,
@@ -87,7 +91,7 @@
         "scope": "piso",
         "deductible": true,
         "icon": "shield",
-        "id": "0abd625f-6830-46b5-a44b-af7a2c20aa10"
+        "id": "4add921e-ab7c-4c14-8b1a-1838503f84eb"
       },
       {
         "notExpense": false,
@@ -97,7 +101,7 @@
         "scope": "piso",
         "deductible": true,
         "icon": "shield-check",
-        "id": "31aedb63-fd1d-4ee2-9218-eec88e1f58d6"
+        "id": "928aa158-f15f-42af-9d4b-054389feea24"
       },
       {
         "notExpense": false,
@@ -107,7 +111,7 @@
         "scope": "piso",
         "deductible": true,
         "icon": "wrench",
-        "id": "6179c830-f9c7-4fdf-bb24-6d8bb01647b9"
+        "id": "ade5970b-02fc-4b95-8d72-58c31eb0cee3"
       },
       {
         "notExpense": false,
@@ -117,7 +121,7 @@
         "scope": "piso",
         "deductible": true,
         "icon": "zap",
-        "id": "69867b35-585c-4da7-97a1-d4ec9b23c688"
+        "id": "fcf7cb54-c4f8-46b9-ab6d-89d79beea998"
       },
       {
         "notExpense": false,
@@ -127,7 +131,7 @@
         "scope": "piso",
         "deductible": true,
         "icon": "trash",
-        "id": "681ce947-665d-4956-be3b-decde6ce00ee"
+        "id": "b907dd80-238d-49c7-8e1b-77e67ff9b06c"
       },
       {
         "notExpense": false,
@@ -137,7 +141,7 @@
         "scope": "piso",
         "deductible": true,
         "icon": "file-text",
-        "id": "de1661e0-d91a-4ec9-b67a-3f8957030a49"
+        "id": "e952f168-26a8-4f11-8132-1cf08aa401f1"
       },
       {
         "notExpense": false,
@@ -147,7 +151,7 @@
         "scope": "piso",
         "deductible": false,
         "icon": "tag",
-        "id": "94bf9ce8-0d24-4c1f-868f-77f2190bbcf8"
+        "id": "1c0e02c2-7a8a-41f2-8861-4dd9a0890500"
       },
       {
         "notExpense": false,
@@ -157,7 +161,7 @@
         "scope": "personal",
         "deductible": false,
         "icon": "briefcase",
-        "id": "91c7382e-b5a9-44bf-b3b7-0898b73dfade"
+        "id": "77dafe50-e411-44f4-8a81-bbbaaa8adfdd"
       },
       {
         "notExpense": false,
@@ -167,7 +171,7 @@
         "scope": "personal",
         "deductible": false,
         "icon": "shopping-cart",
-        "id": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32"
+        "id": "39284acb-926d-4c05-b42e-339c05ae9a53"
       },
       {
         "notExpense": false,
@@ -177,7 +181,7 @@
         "scope": "personal",
         "deductible": false,
         "icon": "house",
-        "id": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab"
+        "id": "36776b0c-5db0-41ee-af95-7f58b15e520d"
       },
       {
         "notExpense": false,
@@ -187,7 +191,7 @@
         "scope": "personal",
         "deductible": false,
         "icon": "car",
-        "id": "e8acc6f2-ffd2-4b9f-b618-55dd843d3c59"
+        "id": "67171cd5-d07c-4f50-922b-00b6aaa547be"
       },
       {
         "notExpense": false,
@@ -197,7 +201,7 @@
         "scope": "personal",
         "deductible": false,
         "icon": "ticket",
-        "id": "80b683f2-05e5-4627-9e69-cc93adfc1d6d"
+        "id": "b451d6e8-8172-4bdb-a7ad-61bb452aa00b"
       },
       {
         "notExpense": false,
@@ -207,7 +211,7 @@
         "scope": "personal",
         "deductible": false,
         "icon": "heart-pulse",
-        "id": "288aa178-69d4-4303-a129-f962a59d02b5"
+        "id": "ad7b69f0-82e6-47d8-91ce-9ea38f85701e"
       },
       {
         "notExpense": false,
@@ -217,2518 +221,2755 @@
         "scope": "personal",
         "deductible": false,
         "icon": "package",
-        "id": "ccbbd617-c00d-47dc-a556-219f0b670ea6"
+        "id": "7e8b6a63-2445-4531-8804-feaf914b8bf2"
       }
     ],
     "transactions": [
       {
         "date": "2025-11-01",
         "amount": 95000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Alquiler Piso Centro",
-        "id": "acd657e7-0faf-4de9-83e5-0c334755e854",
+        "id": "b44b76fb-f88a-42bb-9c57-1cbd2bac97fc",
         "type": "ingreso",
-        "recurringId": "9b6167ba-f87d-490b-89c6-49005058b343",
-        "confirmed": true
+        "recurringId": "b6130ba8-155a-4b7d-800b-36ee404ea873",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2025-12-01",
         "amount": 95000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Alquiler Piso Centro",
-        "id": "1297efa2-ecbe-42da-bd2c-a18110fc8a4a",
+        "id": "649bd7fe-78ce-4b24-920f-2e723fc3c312",
         "type": "ingreso",
-        "recurringId": "9b6167ba-f87d-490b-89c6-49005058b343",
-        "confirmed": true
+        "recurringId": "b6130ba8-155a-4b7d-800b-36ee404ea873",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-01-01",
         "amount": 95000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Alquiler Piso Centro",
-        "id": "ab691d9d-35e3-44f3-b28d-9c15a12c0592",
+        "id": "1599feb2-282c-47b1-b350-8e7495952960",
         "type": "ingreso",
-        "recurringId": "9b6167ba-f87d-490b-89c6-49005058b343",
-        "confirmed": true
+        "recurringId": "b6130ba8-155a-4b7d-800b-36ee404ea873",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-02-01",
         "amount": 95000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Alquiler Piso Centro",
-        "id": "793ed3e8-c084-4088-b456-98c505a8ffdb",
+        "id": "d014c0c6-2939-4b98-a1fd-b02c28a56926",
         "type": "ingreso",
-        "recurringId": "9b6167ba-f87d-490b-89c6-49005058b343",
-        "confirmed": true
+        "recurringId": "b6130ba8-155a-4b7d-800b-36ee404ea873",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-03-01",
         "amount": 95000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Alquiler Piso Centro",
-        "id": "a7460967-d034-44fe-ae47-736e38123678",
+        "id": "e9a18a00-2e84-4dbc-8b82-462ebe12ee4e",
         "type": "ingreso",
-        "recurringId": "9b6167ba-f87d-490b-89c6-49005058b343",
-        "confirmed": true
+        "recurringId": "b6130ba8-155a-4b7d-800b-36ee404ea873",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-04-01",
         "amount": 95000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Alquiler Piso Centro",
-        "id": "583ae047-6b3a-49f3-bd84-6f86f0b62ee4",
+        "id": "3efc6705-edd9-495b-a492-ceee19ec0a8d",
         "type": "ingreso",
-        "recurringId": "9b6167ba-f87d-490b-89c6-49005058b343",
-        "confirmed": true
+        "recurringId": "b6130ba8-155a-4b7d-800b-36ee404ea873",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-05-01",
         "amount": 95000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Alquiler Piso Centro",
-        "id": "1d1e7419-6fd7-4030-b844-dbc972e869e8",
+        "id": "51305d0d-36f6-4015-8020-5330694290aa",
         "type": "ingreso",
-        "recurringId": "9b6167ba-f87d-490b-89c6-49005058b343",
-        "confirmed": true
+        "recurringId": "b6130ba8-155a-4b7d-800b-36ee404ea873",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-06-01",
         "amount": 95000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Alquiler Piso Centro",
-        "id": "19e7e6ea-cc9e-4c9b-b375-706a971f9739",
+        "id": "73bfeadf-5f32-4710-be0c-268e71a55997",
         "type": "ingreso",
-        "recurringId": "9b6167ba-f87d-490b-89c6-49005058b343",
-        "confirmed": true
+        "recurringId": "b6130ba8-155a-4b7d-800b-36ee404ea873",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-07-01",
         "amount": 95000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Alquiler Piso Centro",
-        "id": "1f4b7e9f-b5b4-48ba-a3bb-0e7fe4668ff1",
+        "id": "4b63aba0-2fc8-4d14-9b66-68d492cb6b7e",
         "type": "ingreso",
-        "recurringId": "9b6167ba-f87d-490b-89c6-49005058b343",
-        "confirmed": true
+        "recurringId": "b6130ba8-155a-4b7d-800b-36ee404ea873",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-08-01",
         "amount": 95000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Alquiler Piso Centro",
-        "id": "a0bbd523-9ad0-4297-9e69-aef04c5028a0",
+        "id": "a4409cdc-b645-4d07-9d14-400ca7c0cc1e",
         "type": "ingreso",
-        "recurringId": "9b6167ba-f87d-490b-89c6-49005058b343",
-        "confirmed": true
+        "recurringId": "b6130ba8-155a-4b7d-800b-36ee404ea873",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-09-01",
         "amount": 95000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Alquiler Piso Centro",
-        "id": "a7bfbdf6-744a-48bf-8d84-7ffe80f6a366",
+        "id": "7bf7b090-c245-4fe6-ae7d-26fdca1561b2",
         "type": "ingreso",
-        "recurringId": "9b6167ba-f87d-490b-89c6-49005058b343",
-        "confirmed": true
+        "recurringId": "b6130ba8-155a-4b7d-800b-36ee404ea873",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-10-01",
         "amount": 95000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Alquiler Piso Centro",
-        "id": "7bd04b37-2835-4cb3-a566-81c4df0d6e7a",
+        "id": "1009b06b-866a-412e-9af2-aed1aa4c7aba",
         "type": "ingreso",
-        "recurringId": "9b6167ba-f87d-490b-89c6-49005058b343",
-        "confirmed": true
+        "recurringId": "b6130ba8-155a-4b7d-800b-36ee404ea873",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2025-11-05",
         "amount": 78000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Alquiler Apartamento Playa",
-        "id": "ad20e83e-015b-49e4-a887-b1f2d6204508",
+        "id": "3635f585-8b38-4356-b6be-61deec5cd2a2",
         "type": "ingreso",
-        "recurringId": "778bcff2-74fc-4466-bd4a-5ac32ecd2f88",
-        "confirmed": true
+        "recurringId": "eaae38f1-ad14-47fa-947c-796dc3545a38",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2025-12-05",
         "amount": 78000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Alquiler Apartamento Playa",
-        "id": "e3f6543f-be5f-4468-b368-dea9a70868a8",
+        "id": "4bffd26e-8d4f-4dd3-a4d8-a8056971d492",
         "type": "ingreso",
-        "recurringId": "778bcff2-74fc-4466-bd4a-5ac32ecd2f88",
-        "confirmed": true
+        "recurringId": "eaae38f1-ad14-47fa-947c-796dc3545a38",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-01-05",
         "amount": 78000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Alquiler Apartamento Playa",
-        "id": "047afc6b-fb8a-45f2-b390-0435a5f8c5e6",
+        "id": "18af63c0-509f-4157-a6f6-b69334eb2987",
         "type": "ingreso",
-        "recurringId": "778bcff2-74fc-4466-bd4a-5ac32ecd2f88",
-        "confirmed": true
+        "recurringId": "eaae38f1-ad14-47fa-947c-796dc3545a38",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-02-05",
         "amount": 78000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Alquiler Apartamento Playa",
-        "id": "5116ea63-a306-4a96-8bc4-b2639984b55f",
+        "id": "662474a8-947c-4e9b-b9e2-4b9ca661d6f2",
         "type": "ingreso",
-        "recurringId": "778bcff2-74fc-4466-bd4a-5ac32ecd2f88",
-        "confirmed": true
+        "recurringId": "eaae38f1-ad14-47fa-947c-796dc3545a38",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-03-05",
         "amount": 78000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Alquiler Apartamento Playa",
-        "id": "1d3cedfa-8b9d-4b05-adda-23a91f9eb1a7",
+        "id": "aeffd531-9c29-4e0d-8121-75a200bca319",
         "type": "ingreso",
-        "recurringId": "778bcff2-74fc-4466-bd4a-5ac32ecd2f88",
-        "confirmed": true
+        "recurringId": "eaae38f1-ad14-47fa-947c-796dc3545a38",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-04-05",
         "amount": 78000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Alquiler Apartamento Playa",
-        "id": "a565b19f-c172-40a2-8e9b-38e032d4c79e",
+        "id": "bbe62cd4-2023-4594-8023-93f2baf09ee5",
         "type": "ingreso",
-        "recurringId": "778bcff2-74fc-4466-bd4a-5ac32ecd2f88",
-        "confirmed": true
+        "recurringId": "eaae38f1-ad14-47fa-947c-796dc3545a38",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-05-05",
         "amount": 78000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Alquiler Apartamento Playa",
-        "id": "71445f00-e089-4704-bed3-9dff1cfbc20d",
+        "id": "586966ca-8d67-4a04-a9ff-9060f2768427",
         "type": "ingreso",
-        "recurringId": "778bcff2-74fc-4466-bd4a-5ac32ecd2f88",
-        "confirmed": true
+        "recurringId": "eaae38f1-ad14-47fa-947c-796dc3545a38",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-06-05",
         "amount": 78000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Alquiler Apartamento Playa",
-        "id": "d88367b1-edc5-40fd-bb00-90d6034d6272",
+        "id": "d98684b8-4a31-4e46-8a77-6227851c1566",
         "type": "ingreso",
-        "recurringId": "778bcff2-74fc-4466-bd4a-5ac32ecd2f88",
-        "confirmed": true
+        "recurringId": "eaae38f1-ad14-47fa-947c-796dc3545a38",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-07-05",
         "amount": 78000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Alquiler Apartamento Playa",
-        "id": "2d065f3a-ce99-4a1b-a1eb-d396fff7711f",
+        "id": "7ea47ea2-616f-4af5-a4ef-a78b9d8c1d66",
         "type": "ingreso",
-        "recurringId": "778bcff2-74fc-4466-bd4a-5ac32ecd2f88",
-        "confirmed": true
+        "recurringId": "eaae38f1-ad14-47fa-947c-796dc3545a38",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-08-05",
         "amount": 78000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Alquiler Apartamento Playa",
-        "id": "c6099159-b21f-435d-a585-1fdee4717ebc",
+        "id": "38e103bd-daed-4086-9d81-5189dfb0552d",
         "type": "ingreso",
-        "recurringId": "778bcff2-74fc-4466-bd4a-5ac32ecd2f88",
-        "confirmed": true
+        "recurringId": "eaae38f1-ad14-47fa-947c-796dc3545a38",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-09-05",
         "amount": 78000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Alquiler Apartamento Playa",
-        "id": "cf4336ed-dbf1-4209-bad4-0b4313ff1b60",
+        "id": "5a647344-aec0-4bc9-ab51-6bcaa9c0effd",
         "type": "ingreso",
-        "recurringId": "778bcff2-74fc-4466-bd4a-5ac32ecd2f88",
-        "confirmed": true
+        "recurringId": "eaae38f1-ad14-47fa-947c-796dc3545a38",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-10-05",
         "amount": 78000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Alquiler Apartamento Playa",
-        "id": "82146c67-01ef-4f93-9725-1ba9d70418b5",
+        "id": "4dbaf336-ee75-4f92-bc0a-2dd1970bc481",
         "type": "ingreso",
-        "recurringId": "778bcff2-74fc-4466-bd4a-5ac32ecd2f88",
-        "confirmed": true
+        "recurringId": "eaae38f1-ad14-47fa-947c-796dc3545a38",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2025-11-10",
         "amount": 6500,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Comunidad Piso Centro",
-        "id": "8cb67e00-b3d9-4cf8-9a6e-49c5d0b35816",
+        "id": "d2a4e7b8-9fcd-4297-a573-9f1617f7c88f",
         "type": "gasto",
-        "recurringId": "fa4e0307-436f-4996-8370-a7656c90b013",
-        "confirmed": true
+        "recurringId": "3753c0ca-d1fd-42da-a103-19106da35171",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2025-12-10",
         "amount": 6500,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Comunidad Piso Centro",
-        "id": "8c3a5549-2513-496c-8dfd-a3fb5c1255ed",
+        "id": "77d469a1-d19a-4f3d-ba2e-8c3017694c7c",
         "type": "gasto",
-        "recurringId": "fa4e0307-436f-4996-8370-a7656c90b013",
-        "confirmed": true
+        "recurringId": "3753c0ca-d1fd-42da-a103-19106da35171",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-01-10",
         "amount": 6500,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Comunidad Piso Centro",
-        "id": "ed8ba8e4-c8f2-4493-90e6-8209beb2c0a7",
+        "id": "25f5155c-4b60-4927-bdac-c27ed0cbdbd9",
         "type": "gasto",
-        "recurringId": "fa4e0307-436f-4996-8370-a7656c90b013",
-        "confirmed": true
+        "recurringId": "3753c0ca-d1fd-42da-a103-19106da35171",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-02-10",
         "amount": 6500,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Comunidad Piso Centro",
-        "id": "3721edb6-31af-49d6-af28-7015d4c5d6dc",
+        "id": "7fcf5a64-4923-4782-9775-bd8b3e79e3f2",
         "type": "gasto",
-        "recurringId": "fa4e0307-436f-4996-8370-a7656c90b013",
-        "confirmed": true
+        "recurringId": "3753c0ca-d1fd-42da-a103-19106da35171",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-03-10",
         "amount": 6500,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Comunidad Piso Centro",
-        "id": "145e94f7-1bec-4da5-b793-e7b8dd970800",
+        "id": "05524ee5-83d5-4982-89d5-4a87ac4b3196",
         "type": "gasto",
-        "recurringId": "fa4e0307-436f-4996-8370-a7656c90b013",
-        "confirmed": true
+        "recurringId": "3753c0ca-d1fd-42da-a103-19106da35171",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-04-10",
         "amount": 6500,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Comunidad Piso Centro",
-        "id": "641c918b-eea0-4da3-b87d-6f964137be19",
+        "id": "6ec0ef02-12e3-47e2-84c8-d1a9cee74464",
         "type": "gasto",
-        "recurringId": "fa4e0307-436f-4996-8370-a7656c90b013",
-        "confirmed": true
+        "recurringId": "3753c0ca-d1fd-42da-a103-19106da35171",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-05-10",
         "amount": 6500,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Comunidad Piso Centro",
-        "id": "d6e39e0b-d537-43f1-8870-3a62934eb388",
+        "id": "dbfa1989-f89f-4d9b-b3fb-a7eae42022f4",
         "type": "gasto",
-        "recurringId": "fa4e0307-436f-4996-8370-a7656c90b013",
-        "confirmed": true
+        "recurringId": "3753c0ca-d1fd-42da-a103-19106da35171",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-06-10",
         "amount": 6500,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Comunidad Piso Centro",
-        "id": "e9db09e2-3204-4bc4-91a6-a322dc90fdf7",
+        "id": "a2a714d3-02d7-4679-8db1-72cc9eb50875",
         "type": "gasto",
-        "recurringId": "fa4e0307-436f-4996-8370-a7656c90b013",
-        "confirmed": true
+        "recurringId": "3753c0ca-d1fd-42da-a103-19106da35171",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-07-10",
         "amount": 6500,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Comunidad Piso Centro",
-        "id": "03690222-441d-4ff3-acc1-649dee19d729",
+        "id": "308a595c-a419-4635-b3c4-04ab537df04e",
         "type": "gasto",
-        "recurringId": "fa4e0307-436f-4996-8370-a7656c90b013",
-        "confirmed": true
+        "recurringId": "3753c0ca-d1fd-42da-a103-19106da35171",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-08-10",
         "amount": 6500,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Comunidad Piso Centro",
-        "id": "db71eb2d-2350-4b90-a763-f61da6353eaf",
+        "id": "db037aa4-042a-4f73-9c49-9ad5f97bbe96",
         "type": "gasto",
-        "recurringId": "fa4e0307-436f-4996-8370-a7656c90b013",
-        "confirmed": true
+        "recurringId": "3753c0ca-d1fd-42da-a103-19106da35171",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-09-10",
         "amount": 6500,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Comunidad Piso Centro",
-        "id": "101e38fb-8e07-4202-8788-2b432d52d88b",
+        "id": "1f96608c-45b9-4188-83ab-586973293e40",
         "type": "gasto",
-        "recurringId": "fa4e0307-436f-4996-8370-a7656c90b013",
-        "confirmed": true
+        "recurringId": "3753c0ca-d1fd-42da-a103-19106da35171",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-10-10",
         "amount": 6500,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Comunidad Piso Centro",
-        "id": "51b7da7b-64aa-4447-b14b-fbd876a2fc99",
+        "id": "bf06beb0-7ea1-439d-9f04-290d2e67644e",
         "type": "gasto",
-        "recurringId": "fa4e0307-436f-4996-8370-a7656c90b013",
-        "confirmed": true
+        "recurringId": "3753c0ca-d1fd-42da-a103-19106da35171",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2025-11-10",
         "amount": 4800,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Comunidad Apartamento Playa",
-        "id": "c8945497-8028-44b8-bdff-0dd2526f5a3c",
+        "id": "905dc90e-ca6a-432d-a898-652646f31141",
         "type": "gasto",
-        "recurringId": "9ce576cb-d76c-4080-9c68-e0fa81af5d75",
-        "confirmed": true
+        "recurringId": "212ae75f-252f-4861-a88d-fb10ba9aaeff",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2025-12-10",
         "amount": 4800,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Comunidad Apartamento Playa",
-        "id": "70e42d5a-2cd9-4fc2-b9d8-687b93878be3",
+        "id": "14dd4362-4e7d-4369-b0da-bfe2d73331fb",
         "type": "gasto",
-        "recurringId": "9ce576cb-d76c-4080-9c68-e0fa81af5d75",
-        "confirmed": true
+        "recurringId": "212ae75f-252f-4861-a88d-fb10ba9aaeff",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-01-10",
         "amount": 4800,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Comunidad Apartamento Playa",
-        "id": "ee5c2c8c-808f-4ae0-a8a6-1c9680ea1b17",
+        "id": "868a2ebd-47c8-44a3-9283-f4bb98f0bdd9",
         "type": "gasto",
-        "recurringId": "9ce576cb-d76c-4080-9c68-e0fa81af5d75",
-        "confirmed": true
+        "recurringId": "212ae75f-252f-4861-a88d-fb10ba9aaeff",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-02-10",
         "amount": 4800,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Comunidad Apartamento Playa",
-        "id": "e4e1f3ab-4725-4486-8af2-63448ef7363c",
+        "id": "11b4b421-f020-4907-b09d-2cf06e9ad76e",
         "type": "gasto",
-        "recurringId": "9ce576cb-d76c-4080-9c68-e0fa81af5d75",
-        "confirmed": true
+        "recurringId": "212ae75f-252f-4861-a88d-fb10ba9aaeff",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-03-10",
         "amount": 4800,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Comunidad Apartamento Playa",
-        "id": "1e719dae-1f66-432e-aff2-33aec2c040c4",
+        "id": "958cb55b-f080-4436-9a98-90b9addbdb01",
         "type": "gasto",
-        "recurringId": "9ce576cb-d76c-4080-9c68-e0fa81af5d75",
-        "confirmed": true
+        "recurringId": "212ae75f-252f-4861-a88d-fb10ba9aaeff",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-04-10",
         "amount": 4800,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Comunidad Apartamento Playa",
-        "id": "9dff28b3-0383-486d-aa14-b65e24317c78",
+        "id": "e57c20ef-d9a5-48fa-ade0-61767c8a819f",
         "type": "gasto",
-        "recurringId": "9ce576cb-d76c-4080-9c68-e0fa81af5d75",
-        "confirmed": true
+        "recurringId": "212ae75f-252f-4861-a88d-fb10ba9aaeff",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-05-10",
         "amount": 4800,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Comunidad Apartamento Playa",
-        "id": "2ae98497-a7fe-423a-a4dc-2584e082d7ad",
+        "id": "77f4790b-5489-44e1-a861-587a19fa4b0a",
         "type": "gasto",
-        "recurringId": "9ce576cb-d76c-4080-9c68-e0fa81af5d75",
-        "confirmed": true
+        "recurringId": "212ae75f-252f-4861-a88d-fb10ba9aaeff",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-06-10",
         "amount": 4800,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Comunidad Apartamento Playa",
-        "id": "2abb1e0c-adc9-49fc-acd2-11ae9973bab8",
+        "id": "8e856493-7c8e-4001-bdf8-112eccd04f1c",
         "type": "gasto",
-        "recurringId": "9ce576cb-d76c-4080-9c68-e0fa81af5d75",
-        "confirmed": true
+        "recurringId": "212ae75f-252f-4861-a88d-fb10ba9aaeff",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-07-10",
         "amount": 4800,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Comunidad Apartamento Playa",
-        "id": "ccecf44a-fda7-4408-99af-f108ae303950",
+        "id": "b523bb79-a43a-4182-8708-60b87f9742c0",
         "type": "gasto",
-        "recurringId": "9ce576cb-d76c-4080-9c68-e0fa81af5d75",
-        "confirmed": true
+        "recurringId": "212ae75f-252f-4861-a88d-fb10ba9aaeff",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-08-10",
         "amount": 4800,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Comunidad Apartamento Playa",
-        "id": "17e4d94f-6441-4183-8b43-01fa0b96d0ed",
+        "id": "1f31350e-d7f2-465d-891e-f8e1876a696a",
         "type": "gasto",
-        "recurringId": "9ce576cb-d76c-4080-9c68-e0fa81af5d75",
-        "confirmed": true
+        "recurringId": "212ae75f-252f-4861-a88d-fb10ba9aaeff",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-09-10",
         "amount": 4800,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Comunidad Apartamento Playa",
-        "id": "b5601071-6f22-4092-ad59-9317b0a2554e",
+        "id": "fa3e07bc-3621-4338-975b-d98563a5653b",
         "type": "gasto",
-        "recurringId": "9ce576cb-d76c-4080-9c68-e0fa81af5d75",
-        "confirmed": true
+        "recurringId": "212ae75f-252f-4861-a88d-fb10ba9aaeff",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-10-10",
         "amount": 4800,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Comunidad Apartamento Playa",
-        "id": "5fd87ea5-9538-4a7b-acd6-37c159a3020d",
+        "id": "12c042dc-732d-4ea4-a66b-3a6640e4025f",
         "type": "gasto",
-        "recurringId": "9ce576cb-d76c-4080-9c68-e0fa81af5d75",
-        "confirmed": true
+        "recurringId": "212ae75f-252f-4861-a88d-fb10ba9aaeff",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2025-11-28",
         "amount": 235000,
-        "categoryId": "91c7382e-b5a9-44bf-b3b7-0898b73dfade",
+        "categoryId": "77dafe50-e411-44f4-8a81-bbbaaa8adfdd",
         "propertyId": null,
         "concept": "Nómina",
-        "id": "a3e7ae23-df37-449c-88a4-cef4fc1574f0",
+        "id": "310cbc67-dea7-4da4-a9e0-9b4dd6dd0681",
         "type": "ingreso",
-        "recurringId": "72d7dbe9-1799-4d41-924b-f6eb6ee04b65",
-        "confirmed": true
+        "recurringId": "ca0d10f1-18af-4aa6-84ce-11c7e746d4db",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2025-12-28",
         "amount": 235000,
-        "categoryId": "91c7382e-b5a9-44bf-b3b7-0898b73dfade",
+        "categoryId": "77dafe50-e411-44f4-8a81-bbbaaa8adfdd",
         "propertyId": null,
         "concept": "Nómina",
-        "id": "6d820185-2f59-4bc6-b63a-b6608aaf6d61",
+        "id": "bf99143c-d4f0-40e8-b6b1-01059782f3da",
         "type": "ingreso",
-        "recurringId": "72d7dbe9-1799-4d41-924b-f6eb6ee04b65",
-        "confirmed": true
+        "recurringId": "ca0d10f1-18af-4aa6-84ce-11c7e746d4db",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-01-28",
         "amount": 235000,
-        "categoryId": "91c7382e-b5a9-44bf-b3b7-0898b73dfade",
+        "categoryId": "77dafe50-e411-44f4-8a81-bbbaaa8adfdd",
         "propertyId": null,
         "concept": "Nómina",
-        "id": "6c60d4a6-d18b-4086-b126-7c56fa010677",
+        "id": "a2f471cf-f02e-4b2e-83c6-f641f1e9dedf",
         "type": "ingreso",
-        "recurringId": "72d7dbe9-1799-4d41-924b-f6eb6ee04b65",
-        "confirmed": true
+        "recurringId": "ca0d10f1-18af-4aa6-84ce-11c7e746d4db",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-02-28",
         "amount": 235000,
-        "categoryId": "91c7382e-b5a9-44bf-b3b7-0898b73dfade",
+        "categoryId": "77dafe50-e411-44f4-8a81-bbbaaa8adfdd",
         "propertyId": null,
         "concept": "Nómina",
-        "id": "61e5ba16-5203-4a52-b9f7-aa88a7f521fd",
+        "id": "6346ed7c-a323-4d88-bb93-3315aee738ea",
         "type": "ingreso",
-        "recurringId": "72d7dbe9-1799-4d41-924b-f6eb6ee04b65",
-        "confirmed": true
+        "recurringId": "ca0d10f1-18af-4aa6-84ce-11c7e746d4db",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-03-28",
         "amount": 235000,
-        "categoryId": "91c7382e-b5a9-44bf-b3b7-0898b73dfade",
+        "categoryId": "77dafe50-e411-44f4-8a81-bbbaaa8adfdd",
         "propertyId": null,
         "concept": "Nómina",
-        "id": "dedf6352-cd1f-46e4-a86c-920dc6a3d7a6",
+        "id": "74e0583d-1846-488f-9cdb-aa42277a4727",
         "type": "ingreso",
-        "recurringId": "72d7dbe9-1799-4d41-924b-f6eb6ee04b65",
-        "confirmed": true
+        "recurringId": "ca0d10f1-18af-4aa6-84ce-11c7e746d4db",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-04-28",
         "amount": 235000,
-        "categoryId": "91c7382e-b5a9-44bf-b3b7-0898b73dfade",
+        "categoryId": "77dafe50-e411-44f4-8a81-bbbaaa8adfdd",
         "propertyId": null,
         "concept": "Nómina",
-        "id": "da1c570a-f393-4b41-b35c-59f514d93705",
+        "id": "99c66ed3-9dbf-4bf7-bba2-9e93357da2d2",
         "type": "ingreso",
-        "recurringId": "72d7dbe9-1799-4d41-924b-f6eb6ee04b65",
-        "confirmed": true
+        "recurringId": "ca0d10f1-18af-4aa6-84ce-11c7e746d4db",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-05-28",
         "amount": 235000,
-        "categoryId": "91c7382e-b5a9-44bf-b3b7-0898b73dfade",
+        "categoryId": "77dafe50-e411-44f4-8a81-bbbaaa8adfdd",
         "propertyId": null,
         "concept": "Nómina",
-        "id": "8f8308e9-f001-47c8-8129-0e865a979e24",
+        "id": "78935009-e148-4335-8692-bcacb6e76d18",
         "type": "ingreso",
-        "recurringId": "72d7dbe9-1799-4d41-924b-f6eb6ee04b65",
-        "confirmed": true
+        "recurringId": "ca0d10f1-18af-4aa6-84ce-11c7e746d4db",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-06-28",
         "amount": 235000,
-        "categoryId": "91c7382e-b5a9-44bf-b3b7-0898b73dfade",
+        "categoryId": "77dafe50-e411-44f4-8a81-bbbaaa8adfdd",
         "propertyId": null,
         "concept": "Nómina",
-        "id": "9d3b905e-e8e9-4dfb-a31b-540cd870aafc",
+        "id": "f4247573-c37e-4454-8936-2998ad5b1b95",
         "type": "ingreso",
-        "recurringId": "72d7dbe9-1799-4d41-924b-f6eb6ee04b65",
-        "confirmed": true
+        "recurringId": "ca0d10f1-18af-4aa6-84ce-11c7e746d4db",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-07-28",
         "amount": 235000,
-        "categoryId": "91c7382e-b5a9-44bf-b3b7-0898b73dfade",
+        "categoryId": "77dafe50-e411-44f4-8a81-bbbaaa8adfdd",
         "propertyId": null,
         "concept": "Nómina",
-        "id": "99bc21d4-96b9-4aea-abc9-f36817ebd7e2",
+        "id": "fb83e550-d0ca-4071-adf9-591ead0cc234",
         "type": "ingreso",
-        "recurringId": "72d7dbe9-1799-4d41-924b-f6eb6ee04b65",
-        "confirmed": true
+        "recurringId": "ca0d10f1-18af-4aa6-84ce-11c7e746d4db",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-08-28",
         "amount": 235000,
-        "categoryId": "91c7382e-b5a9-44bf-b3b7-0898b73dfade",
+        "categoryId": "77dafe50-e411-44f4-8a81-bbbaaa8adfdd",
         "propertyId": null,
         "concept": "Nómina",
-        "id": "987ddaad-b309-4715-9e36-68fec38ef456",
+        "id": "11c9db9e-e4f9-49a5-b48a-8538b7894a5c",
         "type": "ingreso",
-        "recurringId": "72d7dbe9-1799-4d41-924b-f6eb6ee04b65",
-        "confirmed": true
+        "recurringId": "ca0d10f1-18af-4aa6-84ce-11c7e746d4db",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-09-28",
         "amount": 235000,
-        "categoryId": "91c7382e-b5a9-44bf-b3b7-0898b73dfade",
+        "categoryId": "77dafe50-e411-44f4-8a81-bbbaaa8adfdd",
         "propertyId": null,
         "concept": "Nómina",
-        "id": "0e7edc20-5931-48b0-a25d-2a266382e8e8",
+        "id": "fac4dac4-5f54-4068-9314-a9873fde7817",
         "type": "ingreso",
-        "recurringId": "72d7dbe9-1799-4d41-924b-f6eb6ee04b65",
-        "confirmed": true
+        "recurringId": "ca0d10f1-18af-4aa6-84ce-11c7e746d4db",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-10-28",
         "amount": 235000,
-        "categoryId": "91c7382e-b5a9-44bf-b3b7-0898b73dfade",
+        "categoryId": "77dafe50-e411-44f4-8a81-bbbaaa8adfdd",
         "propertyId": null,
         "concept": "Nómina",
-        "id": "63144459-5945-4444-995c-c2c999354998",
+        "id": "5e1f7b88-e79b-47a5-a300-bda4ec46a8b3",
         "type": "ingreso",
-        "recurringId": "72d7dbe9-1799-4d41-924b-f6eb6ee04b65",
-        "confirmed": true
+        "recurringId": "ca0d10f1-18af-4aa6-84ce-11c7e746d4db",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2025-11-20",
         "amount": 41237,
-        "categoryId": "93f94a23-935f-4669-9adf-31d4695d7018",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "935f7951-db3e-4b73-878e-c50c7d6dafc1",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "IBI Piso Centro (1er plazo)",
-        "id": "41197907-c99f-4158-83e2-4bccf711e636",
+        "id": "a2986811-cc68-4900-bafe-c4f62ca24bd7",
         "type": "gasto",
-        "recurringId": "6a58b9e3-be4c-46a6-b329-95a818af231f",
-        "confirmed": true
+        "recurringId": "f4c50c0e-3bbb-4ddf-9dc2-419d372effb4",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-02-20",
         "amount": 41236,
-        "categoryId": "93f94a23-935f-4669-9adf-31d4695d7018",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "935f7951-db3e-4b73-878e-c50c7d6dafc1",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "IBI Piso Centro (2º plazo)",
-        "id": "ebe26b61-d121-43f3-86c3-58cc0f245113",
+        "id": "ef67bd3c-bc7b-4e64-b31d-06bd2903cd3c",
         "type": "gasto",
-        "recurringId": "6dad0029-b586-45de-9b33-0fe20b429de8",
-        "confirmed": true
+        "recurringId": "5fb5685a-f562-4c39-bf1d-ca96e01d54d3",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-01-15",
         "amount": 53890,
-        "categoryId": "93f94a23-935f-4669-9adf-31d4695d7018",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "935f7951-db3e-4b73-878e-c50c7d6dafc1",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "IBI Apartamento Playa",
-        "id": "4742832d-2446-496d-955d-4f3ec0d626ad",
+        "id": "a2d21141-fc95-466a-816e-223010992043",
         "type": "gasto",
-        "recurringId": "130d9a51-ede2-470e-aec3-574e05b4afa2",
-        "confirmed": true
+        "recurringId": "da1a19c0-c629-4a4c-aa7a-3e1fa6ec6b1d",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2025-12-07",
         "amount": 28640,
-        "categoryId": "0abd625f-6830-46b5-a44b-af7a2c20aa10",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "4add921e-ab7c-4c14-8b1a-1838503f84eb",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Seguro hogar Piso Centro",
-        "id": "81d423ef-9f0c-430d-98f0-b416bed90f55",
+        "id": "aa87be7c-e8bd-4cab-a15a-b5ef72c692d6",
         "type": "gasto",
-        "recurringId": "afd3d424-50cd-4d56-9f52-fb41477cb4a2",
-        "confirmed": true
+        "recurringId": "f00012d0-f115-4bb2-b8bf-b569364e1ed5",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-03-07",
         "amount": 21475,
-        "categoryId": "0abd625f-6830-46b5-a44b-af7a2c20aa10",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "4add921e-ab7c-4c14-8b1a-1838503f84eb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Seguro hogar Apartamento Playa",
-        "id": "003d06de-9caf-48a0-943a-fe2f2998628a",
+        "id": "bc3ac738-b397-44c9-ac1d-a444d8a57320",
         "type": "gasto",
-        "recurringId": "73b7179e-d82c-4b19-9d67-cfcf52213d96",
-        "confirmed": true
+        "recurringId": "2d7eaa6f-ccf3-4908-85c2-51b969418300",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2025-12-08",
         "amount": 31500,
-        "categoryId": "31aedb63-fd1d-4ee2-9218-eec88e1f58d6",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "928aa158-f15f-42af-9d4b-054389feea24",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Seguro de impago Piso Centro",
-        "id": "59e1252d-e89b-4fde-a5d7-794e388bbd65",
+        "id": "d8bcfc76-9162-43af-a378-c4d04cc3be5e",
         "type": "gasto",
-        "recurringId": "96345e8a-8d91-40ac-8688-1e589f94a760",
-        "confirmed": true
+        "recurringId": "9ee604a5-25af-4799-ba4e-a172e50ab6c2",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-01-18",
         "amount": 9680,
-        "categoryId": "681ce947-665d-4956-be3b-decde6ce00ee",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "b907dd80-238d-49c7-8e1b-77e67ff9b06c",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Tasa de basuras Apartamento Playa",
-        "id": "1e82a9a9-5691-486d-a4ec-a1914d1ae4ba",
+        "id": "0e83b990-78eb-45fe-98dd-77c50a470bbc",
         "type": "gasto",
-        "recurringId": "87810e29-db48-41df-a7cb-0380bfff1609",
-        "confirmed": true
+        "recurringId": "2b7e991d-d734-4cfe-989f-d04276db7beb",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2025-11-20",
         "amount": 6050,
-        "categoryId": "de1661e0-d91a-4ec9-b67a-3f8957030a49",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "e952f168-26a8-4f11-8132-1cf08aa401f1",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Gestoría alquileres (trimestral)",
-        "id": "e9c3f441-7abe-471c-92c9-5764dde22443",
+        "id": "85380806-02d7-4e6a-930e-ccad7122cd5a",
         "type": "gasto",
-        "recurringId": "7650a807-7218-4661-9a3a-a76c6aad9a1c",
-        "confirmed": true
+        "recurringId": "2afeda3f-eaab-4762-827d-dcbfa608a492",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-02-20",
         "amount": 6050,
-        "categoryId": "de1661e0-d91a-4ec9-b67a-3f8957030a49",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "e952f168-26a8-4f11-8132-1cf08aa401f1",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Gestoría alquileres (trimestral)",
-        "id": "31cb16e2-9e95-45cb-be63-6e3d65bc7f5f",
+        "id": "041203d5-a970-4f34-a1d4-3f4542ba24ef",
         "type": "gasto",
-        "recurringId": "7650a807-7218-4661-9a3a-a76c6aad9a1c",
-        "confirmed": true
+        "recurringId": "2afeda3f-eaab-4762-827d-dcbfa608a492",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-05-20",
         "amount": 6050,
-        "categoryId": "de1661e0-d91a-4ec9-b67a-3f8957030a49",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "e952f168-26a8-4f11-8132-1cf08aa401f1",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Gestoría alquileres (trimestral)",
-        "id": "ed262a8f-cff2-46cf-b824-93ed4a48379c",
+        "id": "a7eb591d-45b3-44a0-98f5-ca38ad9e707f",
         "type": "gasto",
-        "recurringId": "7650a807-7218-4661-9a3a-a76c6aad9a1c",
-        "confirmed": true
+        "recurringId": "2afeda3f-eaab-4762-827d-dcbfa608a492",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-08-20",
         "amount": 6050,
-        "categoryId": "de1661e0-d91a-4ec9-b67a-3f8957030a49",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "e952f168-26a8-4f11-8132-1cf08aa401f1",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Gestoría alquileres (trimestral)",
-        "id": "c2e3ddcc-6273-40e5-b0fd-9970a93b381d",
+        "id": "2d7f85d1-8d67-40b3-9a84-0028db64d1b6",
         "type": "gasto",
-        "recurringId": "7650a807-7218-4661-9a3a-a76c6aad9a1c",
-        "confirmed": true
+        "recurringId": "2afeda3f-eaab-4762-827d-dcbfa608a492",
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2025-12-15",
         "amount": 1299,
-        "categoryId": "80b683f2-05e5-4627-9e69-cc93adfc1d6d",
+        "categoryId": "b451d6e8-8172-4bdb-a7ad-61bb452aa00b",
         "propertyId": null,
         "concept": "Plataforma de streaming",
-        "id": "d5bb1aa6-2d01-4d2b-bf56-26c10e384526",
+        "id": "6069dc45-e176-488b-a91d-91969419470c",
         "type": "gasto",
-        "recurringId": "a6390c3a-f5bc-496d-a451-dfdb77fdd4ce",
-        "confirmed": true
+        "recurringId": "354b7edc-4e63-42be-9c3d-1a527e91d446",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-01-15",
         "amount": 1299,
-        "categoryId": "80b683f2-05e5-4627-9e69-cc93adfc1d6d",
+        "categoryId": "b451d6e8-8172-4bdb-a7ad-61bb452aa00b",
         "propertyId": null,
         "concept": "Plataforma de streaming",
-        "id": "b69227f6-1bd9-4943-ad7a-04ff0c55cb12",
+        "id": "fa100f1f-f404-4b42-9a90-2d5cf0e3c8a9",
         "type": "gasto",
-        "recurringId": "a6390c3a-f5bc-496d-a451-dfdb77fdd4ce",
-        "confirmed": true
+        "recurringId": "354b7edc-4e63-42be-9c3d-1a527e91d446",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-02-15",
         "amount": 1299,
-        "categoryId": "80b683f2-05e5-4627-9e69-cc93adfc1d6d",
+        "categoryId": "b451d6e8-8172-4bdb-a7ad-61bb452aa00b",
         "propertyId": null,
         "concept": "Plataforma de streaming",
-        "id": "3b006c52-b90b-428b-8314-25416207dbc5",
+        "id": "5e70d95b-1145-48d3-850a-c0e5f3b1e15b",
         "type": "gasto",
-        "recurringId": "a6390c3a-f5bc-496d-a451-dfdb77fdd4ce",
-        "confirmed": true
+        "recurringId": "354b7edc-4e63-42be-9c3d-1a527e91d446",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-03-15",
         "amount": 1299,
-        "categoryId": "80b683f2-05e5-4627-9e69-cc93adfc1d6d",
+        "categoryId": "b451d6e8-8172-4bdb-a7ad-61bb452aa00b",
         "propertyId": null,
         "concept": "Plataforma de streaming",
-        "id": "b4ebd91d-c2ab-4e50-807c-b1a38d961703",
+        "id": "6a643605-b254-4242-97a8-e21ce86c12f4",
         "type": "gasto",
-        "recurringId": "a6390c3a-f5bc-496d-a451-dfdb77fdd4ce",
-        "confirmed": true
+        "recurringId": "354b7edc-4e63-42be-9c3d-1a527e91d446",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-04-15",
         "amount": 1299,
-        "categoryId": "80b683f2-05e5-4627-9e69-cc93adfc1d6d",
+        "categoryId": "b451d6e8-8172-4bdb-a7ad-61bb452aa00b",
         "propertyId": null,
         "concept": "Plataforma de streaming",
-        "id": "ae8c8363-f2d2-4f92-9014-f98cc47b887b",
+        "id": "3c3d757a-f69d-4892-b8f1-4454939ec359",
         "type": "gasto",
-        "recurringId": "a6390c3a-f5bc-496d-a451-dfdb77fdd4ce",
-        "confirmed": true
+        "recurringId": "354b7edc-4e63-42be-9c3d-1a527e91d446",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-05-15",
         "amount": 1299,
-        "categoryId": "80b683f2-05e5-4627-9e69-cc93adfc1d6d",
+        "categoryId": "b451d6e8-8172-4bdb-a7ad-61bb452aa00b",
         "propertyId": null,
         "concept": "Plataforma de streaming",
-        "id": "32ef8164-1e7b-4464-93ed-79996c8f278e",
+        "id": "8451ec0f-7877-430f-8f25-85df70088ba7",
         "type": "gasto",
-        "recurringId": "a6390c3a-f5bc-496d-a451-dfdb77fdd4ce",
-        "confirmed": true
+        "recurringId": "354b7edc-4e63-42be-9c3d-1a527e91d446",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-06-15",
         "amount": 1299,
-        "categoryId": "80b683f2-05e5-4627-9e69-cc93adfc1d6d",
+        "categoryId": "b451d6e8-8172-4bdb-a7ad-61bb452aa00b",
         "propertyId": null,
         "concept": "Plataforma de streaming",
-        "id": "8927b2b5-cbd5-4674-94e9-17da395622c9",
+        "id": "b8e4ce70-3282-4684-9306-d4c0b0b4f10b",
         "type": "gasto",
-        "recurringId": "a6390c3a-f5bc-496d-a451-dfdb77fdd4ce",
-        "confirmed": true
+        "recurringId": "354b7edc-4e63-42be-9c3d-1a527e91d446",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-07-15",
         "amount": 1299,
-        "categoryId": "80b683f2-05e5-4627-9e69-cc93adfc1d6d",
+        "categoryId": "b451d6e8-8172-4bdb-a7ad-61bb452aa00b",
         "propertyId": null,
         "concept": "Plataforma de streaming",
-        "id": "3ce1f8db-003e-490b-b037-fe0bf1319d3a",
+        "id": "085448e0-8390-4b15-8305-35d6ecddfd1e",
         "type": "gasto",
-        "recurringId": "a6390c3a-f5bc-496d-a451-dfdb77fdd4ce",
-        "confirmed": true
+        "recurringId": "354b7edc-4e63-42be-9c3d-1a527e91d446",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-08-15",
         "amount": 1299,
-        "categoryId": "80b683f2-05e5-4627-9e69-cc93adfc1d6d",
+        "categoryId": "b451d6e8-8172-4bdb-a7ad-61bb452aa00b",
         "propertyId": null,
         "concept": "Plataforma de streaming",
-        "id": "6b3156ad-166a-41d0-8e93-f6cf3ebd2dcd",
+        "id": "21e12a14-e79d-47f5-b13f-fab081c46ff8",
         "type": "gasto",
-        "recurringId": "a6390c3a-f5bc-496d-a451-dfdb77fdd4ce",
-        "confirmed": true
+        "recurringId": "354b7edc-4e63-42be-9c3d-1a527e91d446",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-09-15",
         "amount": 1299,
-        "categoryId": "80b683f2-05e5-4627-9e69-cc93adfc1d6d",
+        "categoryId": "b451d6e8-8172-4bdb-a7ad-61bb452aa00b",
         "propertyId": null,
         "concept": "Plataforma de streaming",
-        "id": "0f03c793-656d-43c3-ba46-97212e82b51b",
+        "id": "c31b8026-13ba-462f-872e-8e94997078da",
         "type": "gasto",
-        "recurringId": "a6390c3a-f5bc-496d-a451-dfdb77fdd4ce",
-        "confirmed": true
+        "recurringId": "354b7edc-4e63-42be-9c3d-1a527e91d446",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-10-15",
         "amount": 1299,
-        "categoryId": "80b683f2-05e5-4627-9e69-cc93adfc1d6d",
+        "categoryId": "b451d6e8-8172-4bdb-a7ad-61bb452aa00b",
         "propertyId": null,
         "concept": "Plataforma de streaming",
-        "id": "a35a0e31-2c86-4121-ac56-e00ea5dd4ca8",
+        "id": "a1bf1ae8-449c-46e8-ae5f-dfbf9f6f8086",
         "type": "gasto",
-        "recurringId": "a6390c3a-f5bc-496d-a451-dfdb77fdd4ce",
-        "confirmed": true
+        "recurringId": "354b7edc-4e63-42be-9c3d-1a527e91d446",
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2025-11-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 23268,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Piso Centro · intereses cuota 80/300",
-        "id": "666fd538-ce2a-43fc-8bd6-ea6ae3e71551"
+        "id": "5894147d-3e67-4655-9fbb-cc38e86f2abe"
       },
       {
         "date": "2025-11-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 33015,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Piso Centro · capital cuota 80/300",
-        "id": "9ccc09e6-d93e-416b-bf44-ce6f48c49316"
+        "id": "2efdb1c3-c951-4209-88bb-791f4e242554"
       },
       {
         "date": "2025-12-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 23189,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Piso Centro · intereses cuota 81/300",
-        "id": "a5e1eed8-c3c3-413e-b404-4ce4506d639f"
+        "id": "3915d75e-2d63-4535-9e84-79b0654dc964"
       },
       {
         "date": "2025-12-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 33094,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Piso Centro · capital cuota 81/300",
-        "id": "1bafa024-ff09-4615-81e3-60d0d3d6bd2a"
+        "id": "df0a3e90-5f1d-4664-8957-cccd2c726d20"
       },
       {
         "date": "2026-01-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 23109,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Piso Centro · intereses cuota 82/300",
-        "id": "957ad4eb-27f2-4ea7-867f-70a105e9e999"
+        "id": "bfca6bc0-0960-4a4e-898a-c319ae51b423"
       },
       {
         "date": "2026-01-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 33174,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Piso Centro · capital cuota 82/300",
-        "id": "f1e8c163-a8cf-4b56-857e-358e03360494"
+        "id": "6ef733ea-594c-48d6-bec1-342bae1d9eba"
       },
       {
         "date": "2026-02-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 23028,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Piso Centro · intereses cuota 83/300",
-        "id": "82a5ebc7-df73-411c-82de-15383c2cbc24"
+        "id": "839dbfcd-9ca4-4e71-bd0c-34e002636e3c"
       },
       {
         "date": "2026-02-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 33255,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Piso Centro · capital cuota 83/300",
-        "id": "9eb53556-e871-4f94-89eb-ce3d27806f9b"
+        "id": "191f13c8-7123-40f8-9b16-d6de058f6770"
       },
       {
         "date": "2026-03-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 22948,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Piso Centro · intereses cuota 84/300",
-        "id": "9d3ec7a6-72bf-46f3-930d-8f505f71f17d"
+        "id": "3b42b382-1f54-422a-9d24-996a151d82ef"
       },
       {
         "date": "2026-03-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 33352,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Piso Centro · capital cuota 84/300",
-        "id": "e550867e-0521-430c-b63d-7e8f124fd804"
+        "id": "03d70d85-b328-4943-85e7-2b40b0f32cef"
       },
       {
         "date": "2026-04-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 22867,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Piso Centro · intereses cuota 85/300",
-        "id": "0d6c3b4f-7907-497c-bfb7-5edaaca13daf"
+        "id": "73ab98c5-6405-41b7-b243-b4e916b15a89"
       },
       {
         "date": "2026-04-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 33433,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Piso Centro · capital cuota 85/300",
-        "id": "130d4166-73b6-4919-bbf8-04d96ca8fcda"
+        "id": "347bfd43-9139-4ccb-8057-9c20615e2d12"
       },
       {
         "date": "2026-05-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 22787,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Piso Centro · intereses cuota 86/300",
-        "id": "3e1be55f-31c4-4a90-8096-6a93b8430d6c"
+        "id": "f101bf00-eb42-4624-80bb-0088d2b3f8fa"
       },
       {
         "date": "2026-05-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 33513,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Piso Centro · capital cuota 86/300",
-        "id": "607e038b-c897-4fb8-8c0d-398e0d97d2b9"
+        "id": "f85b201f-006d-4b70-ad35-7e1ec537ca99"
       },
       {
         "date": "2026-06-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 22706,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Piso Centro · intereses cuota 87/300",
-        "id": "7fa8e02d-e819-4405-b83e-463fbda782b0"
+        "id": "a6b38171-ffc8-4772-9567-c520e0a851cf"
       },
       {
         "date": "2026-06-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 33594,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Piso Centro · capital cuota 87/300",
-        "id": "27b464df-19e6-4a5b-b545-11a7b1c64c89"
+        "id": "b34292a8-72f9-4147-ac48-e187dcef5c41"
       },
       {
         "date": "2026-07-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 22625,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Piso Centro · intereses cuota 88/300",
-        "id": "af2f4aa7-7024-40c4-bf0b-e383ea6d6bdf"
+        "id": "12403370-f47a-49bf-a772-f45829eee74d"
       },
       {
         "date": "2026-07-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 33675,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Piso Centro · capital cuota 88/300",
-        "id": "9f3de6ba-ae29-4f71-8a07-66fb1418d26d"
+        "id": "aa5db498-ac63-4fa3-b330-a1939363c82a"
       },
       {
         "date": "2026-08-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 22543,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Piso Centro · intereses cuota 89/300",
-        "id": "2d995f2a-3bdc-4c98-becd-349d3917cc70"
+        "id": "60372a27-e279-409e-a336-4b1d6eca29ba"
       },
       {
         "date": "2026-08-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 33757,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Piso Centro · capital cuota 89/300",
-        "id": "a0cdc90c-41b2-4f72-9870-08af96942a01"
+        "id": "defe4111-ad75-423d-b05d-1cdb75e10a8d"
       },
       {
         "date": "2026-09-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 22462,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Piso Centro · intereses cuota 90/300",
-        "id": "b877effe-fa3f-4d2a-9fe6-12e2a3c63a9b"
+        "id": "87edc469-fc49-4e74-8026-566c38688029"
       },
       {
         "date": "2026-09-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 33838,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Piso Centro · capital cuota 90/300",
-        "id": "17c25507-f7a3-47fc-9004-4d42c02cd98c"
+        "id": "2e1abde6-6313-4b15-b3b6-933623d920b7"
       },
       {
         "date": "2026-10-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 22380,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Piso Centro · intereses cuota 91/300",
-        "id": "76e4e8d3-71e4-4d7e-91ba-9d214096bf24"
+        "id": "a79dfb1f-7c02-4bb9-98f5-f65ab0605b8b"
       },
       {
         "date": "2026-10-02",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "recurringId": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "recurringId": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 33920,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Piso Centro · capital cuota 91/300",
-        "id": "c523ce25-20c1-4520-a06b-d05abd024f0c"
+        "id": "1888828a-df21-427f-b2bb-819806968f0e"
       },
       {
         "date": "2025-11-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 25094,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Apartamento Playa · intereses cuota 41/360",
-        "id": "74004d81-485e-4ab4-89c4-537b1eb8fe04"
+        "id": "0fdd3a8b-20d1-48e4-a0ae-b67565c0c267"
       },
       {
         "date": "2025-11-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 17037,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Apartamento Playa · capital cuota 41/360",
-        "id": "a28ab30d-1ef1-4a8f-ba28-ebb4e4158f69"
+        "id": "e6163ff8-5a4a-4005-a564-6c1c139326e2"
       },
       {
         "date": "2025-12-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 25045,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Apartamento Playa · intereses cuota 42/360",
-        "id": "7dda218e-8b65-49fd-9673-6ffba2429ea2"
+        "id": "1a367144-4811-46d9-9701-9e2142f73c84"
       },
       {
         "date": "2025-12-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 17086,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Apartamento Playa · capital cuota 42/360",
-        "id": "f127b420-9cc1-4ddb-baf7-2128da11d517"
+        "id": "f54e6db3-d902-4c2f-a8e1-c402cfe42389"
       },
       {
         "date": "2026-01-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 24997,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Apartamento Playa · intereses cuota 43/360",
-        "id": "a7c0d7bb-8f18-4ed7-9290-792f20fc047c"
+        "id": "eccfa5d7-e544-4724-910c-668ad7328ba8"
       },
       {
         "date": "2026-01-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 17134,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Apartamento Playa · capital cuota 43/360",
-        "id": "60de2f3a-0097-4950-8a07-dc7da9f94540"
+        "id": "2c94c959-3721-44e0-a695-c4968308fc61"
       },
       {
         "date": "2026-02-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 24948,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Apartamento Playa · intereses cuota 44/360",
-        "id": "ed8f165e-a069-4427-a49a-1454770162bc"
+        "id": "a8ea8024-ec5e-491d-aa1e-0fe9df9696b0"
       },
       {
         "date": "2026-02-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 17183,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Apartamento Playa · capital cuota 44/360",
-        "id": "0f74548c-d31d-4c21-92bb-a2de8fff4e00"
+        "id": "e0829406-7b87-4ea6-b1ea-40abf03912a7"
       },
       {
         "date": "2026-03-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 24900,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Apartamento Playa · intereses cuota 45/360",
-        "id": "24818f00-dd93-4704-ad82-34c5de0f47d5"
+        "id": "8dd1645e-ac49-4e6e-bb4b-f53c575a3345"
       },
       {
         "date": "2026-03-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 17231,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Apartamento Playa · capital cuota 45/360",
-        "id": "047a10bb-ee2e-45f5-9ed6-a1b3f07ddd19"
+        "id": "ebc1078f-112d-47eb-854c-6ea47d7150b8"
       },
       {
         "date": "2026-04-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 24851,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Apartamento Playa · intereses cuota 46/360",
-        "id": "6b66c0d7-c0ac-4ea1-826a-f1405cc33955"
+        "id": "34423bac-7a66-419b-ad46-78d71e8ee986"
       },
       {
         "date": "2026-04-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 17280,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Apartamento Playa · capital cuota 46/360",
-        "id": "c546ec8d-d317-4d71-aa1d-cbc1bf55d1c3"
+        "id": "7956da52-ea43-4f23-8025-d8e7b5e31246"
       },
       {
         "date": "2026-05-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 24802,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Apartamento Playa · intereses cuota 47/360",
-        "id": "02baa4b9-d8d4-456b-84de-dd722a74ac5d"
+        "id": "0fc87dba-ae5e-4144-87ad-61c0f801250e"
       },
       {
         "date": "2026-05-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 17329,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Apartamento Playa · capital cuota 47/360",
-        "id": "675a966a-5579-4cf9-aeed-b05c2e95328f"
+        "id": "ec14c997-1640-48d3-9349-c3aa3a197a06"
       },
       {
         "date": "2026-06-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 24753,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Apartamento Playa · intereses cuota 48/360",
-        "id": "291a12c5-be17-425e-92d3-e54da8764fb3"
+        "id": "6bfe3106-0673-4bc3-8cee-90533d1f2270"
       },
       {
         "date": "2026-06-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 17378,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Apartamento Playa · capital cuota 48/360",
-        "id": "d59e933d-3da9-4997-9294-9665c3caa0a0"
+        "id": "c2039bdd-c663-42e2-8e8f-6efe804528c8"
       },
       {
         "date": "2026-07-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 24704,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Apartamento Playa · intereses cuota 49/360",
-        "id": "fd2597b7-80cd-4e55-9d97-e46f42c3cb97"
+        "id": "9530f650-db7b-46a5-ac16-51da066ee315"
       },
       {
         "date": "2026-07-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 17427,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Apartamento Playa · capital cuota 49/360",
-        "id": "d9739fd8-9634-46a2-850c-504574bbd8f2"
+        "id": "100f4801-c2ad-4e2a-8bbd-582a33b0fb5e"
       },
       {
         "date": "2026-08-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 24654,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Apartamento Playa · intereses cuota 50/360",
-        "id": "f9ce55d0-a418-461b-afaf-8a4523802548"
+        "id": "6cb5977a-fbad-44ad-b6dc-c048b9b88ed2"
       },
       {
         "date": "2026-08-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 17477,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Apartamento Playa · capital cuota 50/360",
-        "id": "e2c3aff8-f418-407c-86d9-0f6b22861037"
+        "id": "a299f7cd-d6fb-48ac-8d36-edfa90f3828c"
       },
       {
         "date": "2026-09-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 24605,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Apartamento Playa · intereses cuota 51/360",
-        "id": "a811280b-110f-446a-8ddd-8d46efca3dbe"
+        "id": "ba606e65-45e9-48ec-a054-9f42cba68439"
       },
       {
         "date": "2026-09-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 17526,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Apartamento Playa · capital cuota 51/360",
-        "id": "b6667b93-51db-4702-84ef-cae5180bf63e"
+        "id": "4ea7ceaf-30a6-4c22-85bc-a67b7ef0b8d9"
       },
       {
         "date": "2026-10-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 24555,
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
         "concept": "Hipoteca Apartamento Playa · intereses cuota 52/360",
-        "id": "eef078fa-fa50-4500-9312-2afb73d9d97d"
+        "id": "8d7f82f8-984b-4893-a92a-df679b71fdab"
       },
       {
         "date": "2026-10-03",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
-        "recurringId": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
+        "recurringId": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
         "type": "gasto",
         "amount": 17576,
-        "categoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+        "categoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
         "concept": "Hipoteca Apartamento Playa · capital cuota 52/360",
-        "id": "7e62a336-6b1f-4d0f-92b7-7555a9e360bc"
+        "id": "3697b429-6a91-49ac-8eb8-785fb40b4b54"
       },
       {
         "date": "2026-01-22",
         "amount": 18000,
-        "categoryId": "6179c830-f9c7-4fdf-bb24-6d8bb01647b9",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "ade5970b-02fc-4b95-8d72-58c31eb0cee3",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Fontanero: cambio de grifo y latiguillos",
-        "id": "ade05519-61bc-4884-ac88-865f30aacdd1",
+        "id": "7cb705af-7d0e-45b0-a9f6-2b8a8b2e3df1",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-03-12",
         "amount": 34550,
-        "categoryId": "6179c830-f9c7-4fdf-bb24-6d8bb01647b9",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "ade5970b-02fc-4b95-8d72-58c31eb0cee3",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Pintura salón",
-        "id": "49d8fad7-111a-436a-abb5-db5235240cd4",
+        "id": "9913e290-2b0c-4bda-a107-8f93f622da32",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-04-25",
         "amount": 12100,
-        "categoryId": "de1661e0-d91a-4ec9-b67a-3f8957030a49",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "e952f168-26a8-4f11-8132-1cf08aa401f1",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Gestoría: renovación contrato",
-        "id": "c29d85f6-3dc2-4a87-ac0f-4696db834e9f",
+        "id": "9a7918ac-738f-44b5-a6b5-82badfd56438",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-02-06",
         "amount": 3890,
-        "categoryId": "69867b35-585c-4da7-97a1-d4ec9b23c688",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "fcf7cb54-c4f8-46b9-ab6d-89d79beea998",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Luz entre inquilinos",
-        "id": "a12bb19e-d34e-4dcb-b748-2bd371916c87",
+        "id": "c44f4f2f-d0af-4b05-b189-943e294fbe4b",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-06-09",
         "amount": 9500,
-        "categoryId": "6179c830-f9c7-4fdf-bb24-6d8bb01647b9",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "ade5970b-02fc-4b95-8d72-58c31eb0cee3",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Revisión anual de la caldera",
-        "id": "83ef81ed-578c-4623-bf8a-8ab73c6fbbef",
+        "id": "1d99f3c7-fb8c-44c8-8b14-686b1220a208",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-08-14",
         "amount": 42000,
-        "categoryId": "6179c830-f9c7-4fdf-bb24-6d8bb01647b9",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "ade5970b-02fc-4b95-8d72-58c31eb0cee3",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "concept": "Cambio de termo eléctrico",
-        "id": "9d5dbfb2-1446-478c-ab82-a34beb153439",
+        "id": "2a8be6ba-4042-43da-b280-1f7a79f8084f",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2026-09-03",
         "amount": 5420,
-        "categoryId": "94bf9ce8-0d24-4c1f-868f-77f2190bbcf8",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "1c0e02c2-7a8a-41f2-8861-4dd9a0890500",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "concept": "Cerrajero: copia de llaves",
-        "id": "9314d248-a87b-4cb8-ba99-5c4d8261d696",
+        "id": "3b74d825-39ff-4edc-98f7-77bfcd9386fe",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "1ed165c4-a671-49b4-bc81-b688ee08c157"
       },
       {
         "date": "2025-11-03",
         "amount": 9240,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "07d0161c-9ce1-4c17-bc34-f07b2367e9f3",
+        "id": "76bb38c8-9936-432e-a81a-8b248b8eb67a",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2025-11-17",
         "amount": 11875,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "bc09c391-24e1-46b1-b3ae-8826b4ad3cc0",
+        "id": "e9e97634-8bc7-4054-ade9-5674103b9673",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2025-11-09",
         "amount": 6420,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Luz y gas",
-        "id": "51e21509-172c-4a63-b5cb-b75b7d2ea40e",
+        "id": "d8e23c81-d3f1-4ee3-9691-d5be56878195",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2025-11-11",
         "amount": 3500,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Fibra y móvil",
-        "id": "dfb77885-d206-42f9-be01-366ec7ab176f",
+        "id": "edb9ff2c-6efa-4d12-9fb0-31d0c10e5b99",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2025-11-14",
         "amount": 4500,
-        "categoryId": "e8acc6f2-ffd2-4b9f-b618-55dd843d3c59",
+        "categoryId": "67171cd5-d07c-4f50-922b-00b6aaa547be",
         "propertyId": null,
         "concept": "Gasolina",
-        "id": "bbf1cca1-9e52-454d-94c1-5209352a4f4b",
+        "id": "b29d2019-2370-46fb-86ec-799e2a019542",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2025-12-03",
         "amount": 9550,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "42947440-fccc-41af-940c-91abd6270e32",
+        "id": "bf164d01-da6e-4b46-ba39-59754033ed01",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2025-12-17",
         "amount": 11635,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "f46c032c-bf21-45d6-8787-a690e0ab6a9f",
+        "id": "a59b57b0-fea8-4f04-9c43-739cb77717d0",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2025-12-09",
         "amount": 7170,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Luz y gas",
-        "id": "321176a7-8497-4561-855d-3cf45b7f7860",
+        "id": "f659f1a0-b1ed-4aa2-8cce-032d9542e19b",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2025-12-11",
         "amount": 3500,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Fibra y móvil",
-        "id": "305c3b9d-c33a-4702-81da-6b87e5254d41",
+        "id": "040b81b6-970c-40cf-a73f-8702f90aee13",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2025-12-14",
         "amount": 6500,
-        "categoryId": "e8acc6f2-ffd2-4b9f-b618-55dd843d3c59",
+        "categoryId": "67171cd5-d07c-4f50-922b-00b6aaa547be",
         "propertyId": null,
         "concept": "Gasolina",
-        "id": "62ff4e80-ba97-4d40-a618-bb68af23f0f9",
+        "id": "25536e64-6902-449c-bc1b-cbd79226744b",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-01-03",
         "amount": 9860,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "ce2bb78d-10f9-4de4-b6fb-d33f97858ae8",
+        "id": "afe5e93c-9de3-41ad-b00a-e230dbb07a20",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-01-17",
         "amount": 11395,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "678f10dc-ed17-4205-bcad-9ec363b1096c",
+        "id": "59f137cd-31a4-41f2-8cae-63e6a6714a88",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-01-09",
         "amount": 7920,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Luz y gas",
-        "id": "31b276ad-d355-4132-8a5c-7a792c129823",
+        "id": "53a28572-a7b3-4985-8bd2-3fc5c73e7894",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-01-11",
         "amount": 3500,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Fibra y móvil",
-        "id": "44a3a34a-4076-4c75-8706-3c16d8bb4e45",
+        "id": "cd864caa-84f2-40cb-902f-b57fbd722aba",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-01-14",
         "amount": 4500,
-        "categoryId": "e8acc6f2-ffd2-4b9f-b618-55dd843d3c59",
+        "categoryId": "67171cd5-d07c-4f50-922b-00b6aaa547be",
         "propertyId": null,
         "concept": "Gasolina",
-        "id": "3e376cb1-7ea8-4d63-a5ed-a5d0c8a6b754",
+        "id": "b5c81a74-9b16-4b62-bef8-465d085c1e69",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-02-03",
         "amount": 10170,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "ec2b8a8d-561e-4083-9b1b-1c74289bfa67",
+        "id": "b07003e3-5bcf-4b88-b796-2d5ec29cc9de",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-02-17",
         "amount": 11155,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "4d3f09f6-65a2-4c32-90be-8fc0ab4fbb24",
+        "id": "bebbb9c6-ba4f-481e-af7d-0353a403ccae",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-02-09",
         "amount": 6420,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Luz y gas",
-        "id": "5dc8874c-893e-4629-9d9f-0b338ef4cff8",
+        "id": "613db6ca-c82f-41ca-81b5-9d25030bb5c0",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-02-11",
         "amount": 3500,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Fibra y móvil",
-        "id": "c6ddb3f0-ede7-4a57-88e5-82a4701663bf",
+        "id": "404090d1-4762-44ff-824c-bf047009c110",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-02-14",
         "amount": 6500,
-        "categoryId": "e8acc6f2-ffd2-4b9f-b618-55dd843d3c59",
+        "categoryId": "67171cd5-d07c-4f50-922b-00b6aaa547be",
         "propertyId": null,
         "concept": "Gasolina",
-        "id": "d98ab679-9a85-48d3-bbbb-40483200e3e2",
+        "id": "ebabf6c9-0ca3-4697-958d-159c1f68aa3c",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-03-03",
         "amount": 10480,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "0b8a94f5-aa58-46d4-9d66-8ac408c72d9c",
+        "id": "6d309ddd-2304-4573-9343-488a526061ef",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-03-17",
         "amount": 10915,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "73a410ba-2b3a-4dd1-bac1-769ede0877f6",
+        "id": "99b25493-abd1-4933-bc00-39ba87c534ff",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-03-09",
         "amount": 7170,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Luz y gas",
-        "id": "501299eb-5e5f-4b85-ab41-e1aa90a97736",
+        "id": "f04f0147-6597-4c21-af90-ec6a609637dc",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-03-11",
         "amount": 3500,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Fibra y móvil",
-        "id": "1982025e-2220-487a-9382-7e37195c2ec1",
+        "id": "556793f5-1dc1-4bdf-8dc5-5800ce2838a0",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-03-14",
         "amount": 4500,
-        "categoryId": "e8acc6f2-ffd2-4b9f-b618-55dd843d3c59",
+        "categoryId": "67171cd5-d07c-4f50-922b-00b6aaa547be",
         "propertyId": null,
         "concept": "Gasolina",
-        "id": "dfa6483a-c83c-476c-a2fb-bbb204d1297b",
+        "id": "b5d09c4d-9975-4f26-9800-c27aed3b4093",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-04-03",
         "amount": 10790,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "0cf8d987-f4c2-4b01-9650-15d0344760a5",
+        "id": "469bc368-5f6d-46d4-85eb-caa52d2c739e",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-04-17",
         "amount": 10675,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "c9f03d47-ca08-4f27-a423-8da5750e515d",
+        "id": "0ebd3d17-779f-4a26-a162-2570591b40e2",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-04-09",
         "amount": 7920,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Luz y gas",
-        "id": "ade2589b-62c5-4aa2-bc2d-d352bb19a30a",
+        "id": "eb8f02aa-6095-4ff3-b9bb-500e90d01bee",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-04-11",
         "amount": 3500,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Fibra y móvil",
-        "id": "62091424-b163-41b9-b04a-71d0b5a61afb",
+        "id": "2ce14344-566b-4c17-a167-c7658e7ab7d5",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-04-14",
         "amount": 6500,
-        "categoryId": "e8acc6f2-ffd2-4b9f-b618-55dd843d3c59",
+        "categoryId": "67171cd5-d07c-4f50-922b-00b6aaa547be",
         "propertyId": null,
         "concept": "Gasolina",
-        "id": "8d41f67f-f571-40c9-9e2e-09227a2c99c2",
+        "id": "510e7751-8a87-48c1-be5e-f4ad1a2d9e1c",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-05-03",
         "amount": 11100,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "213fa449-029d-4cb9-8989-e47afede10fb",
+        "id": "0f052d22-5697-4e30-bdaa-5cbf67893bda",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-05-17",
         "amount": 10435,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "3950a065-f152-4c87-8b45-ae4f114b0319",
+        "id": "9c19c91c-4ba0-4b07-84cd-132324c795f7",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-05-09",
         "amount": 6420,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Luz y gas",
-        "id": "f18d6636-ce0a-4434-a6ab-520d1fc846a8",
+        "id": "1331a627-415f-4c45-a00c-0dd321013a16",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-05-11",
         "amount": 3500,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Fibra y móvil",
-        "id": "e6b05146-23f4-416e-9484-cd9dc4f14843",
+        "id": "8c984c75-3f30-4cf0-82ef-b2b6db85583d",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-05-14",
         "amount": 4500,
-        "categoryId": "e8acc6f2-ffd2-4b9f-b618-55dd843d3c59",
+        "categoryId": "67171cd5-d07c-4f50-922b-00b6aaa547be",
         "propertyId": null,
         "concept": "Gasolina",
-        "id": "87e04442-e312-41bc-bc1e-b9bd5cd2e5bd",
+        "id": "549e740c-4684-4fe8-9fc8-10584fbd848d",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-06-03",
         "amount": 11410,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "a02edb26-94fd-418c-bd82-8eb5323b68c3",
+        "id": "90f87149-25cf-43ff-a708-9206a1d71551",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-06-17",
         "amount": 10195,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "d63f19f5-acbf-4253-b9ac-5ee7b3f68c64",
+        "id": "ed81735d-e00b-4382-b517-35eacc308226",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-06-09",
         "amount": 7170,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Luz y gas",
-        "id": "2f79dfd8-1daf-4674-a367-33ca051975a8",
+        "id": "277b7856-0b88-4aff-b91e-19d30bbad501",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-06-11",
         "amount": 3500,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Fibra y móvil",
-        "id": "7dac6416-5714-4631-bb5e-9bfaf2683abe",
+        "id": "a0371e55-8d00-4d28-8e1a-ba67c4e0d250",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-06-14",
         "amount": 6500,
-        "categoryId": "e8acc6f2-ffd2-4b9f-b618-55dd843d3c59",
+        "categoryId": "67171cd5-d07c-4f50-922b-00b6aaa547be",
         "propertyId": null,
         "concept": "Gasolina",
-        "id": "70c30228-a7c5-43db-b5dd-41810940e6b8",
+        "id": "7042e899-cf6e-4f44-9d18-c8994f899c94",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-07-03",
         "amount": 11720,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "3bad4760-7c72-49d9-8478-d3a219595eff",
+        "id": "30d1e1d8-08d5-473b-a926-cae3dda8b9b1",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-07-17",
         "amount": 9955,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "66ad627c-2a1f-4642-9870-de0e9ccc752a",
+        "id": "dbae6db1-36ea-402a-ada7-18de1cba85d5",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-07-09",
         "amount": 7920,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Luz y gas",
-        "id": "d235ccc4-bac8-438f-855d-02fd047ac848",
+        "id": "f0a7cf47-6dc4-4bea-aea6-02677fe8aa03",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-07-11",
         "amount": 3500,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Fibra y móvil",
-        "id": "7fa0c1dd-607e-423d-a738-94c9c580b8e5",
+        "id": "125ad8b0-5928-4d46-9c8c-0d4edd61e261",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-07-14",
         "amount": 4500,
-        "categoryId": "e8acc6f2-ffd2-4b9f-b618-55dd843d3c59",
+        "categoryId": "67171cd5-d07c-4f50-922b-00b6aaa547be",
         "propertyId": null,
         "concept": "Gasolina",
-        "id": "d5942d74-3c1d-4283-9383-48ae32c8b0dd",
+        "id": "f067cb34-cf9d-4468-85b8-8c310511973e",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-08-03",
         "amount": 12030,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "2436b73a-b5a8-4e73-aba1-1ad3ee39e7cf",
+        "id": "36e1e2da-3821-4d89-8db2-5fd5de8e5b01",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-08-17",
         "amount": 9715,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "0cfaa51e-d7ef-488c-95b5-08cf9804e92e",
+        "id": "6cec6f7f-2014-4801-8f02-bddc50640c01",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-08-09",
         "amount": 6420,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Luz y gas",
-        "id": "9c05e867-c9a9-415b-b1c9-2de1c287d150",
+        "id": "7c323075-6af2-4897-acee-6bb51789e930",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-08-11",
         "amount": 3500,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Fibra y móvil",
-        "id": "3ea807a7-a481-445d-9198-64127f318666",
+        "id": "ca3fe529-c63f-4d4d-8f18-bada89dcd507",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-08-14",
         "amount": 6500,
-        "categoryId": "e8acc6f2-ffd2-4b9f-b618-55dd843d3c59",
+        "categoryId": "67171cd5-d07c-4f50-922b-00b6aaa547be",
         "propertyId": null,
         "concept": "Gasolina",
-        "id": "c27fef35-4257-4eae-82fc-6097fd2134b0",
+        "id": "4603efe4-2cf1-4d84-865d-918dc9788a0b",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-09-03",
         "amount": 12340,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "3a269c2f-445f-44c2-925d-0907718ad5a9",
+        "id": "8d1e29ea-be24-4eaa-b5e7-d56ff2c25fc8",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-09-17",
         "amount": 9475,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "e803b92d-d027-4f76-b3dc-4fe3f78c9e5b",
+        "id": "3a3fc08d-8910-4089-a4af-124db388ee37",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-09-09",
         "amount": 7170,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Luz y gas",
-        "id": "2e66b348-d538-4eff-b3b8-4943406bc588",
+        "id": "01e32302-4076-44a2-8646-8bf03cb27926",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-09-11",
         "amount": 3500,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Fibra y móvil",
-        "id": "7164a759-695e-43cd-915f-4a9bff0011a4",
+        "id": "db702644-1750-4381-a941-17845904c419",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-09-14",
         "amount": 4500,
-        "categoryId": "e8acc6f2-ffd2-4b9f-b618-55dd843d3c59",
+        "categoryId": "67171cd5-d07c-4f50-922b-00b6aaa547be",
         "propertyId": null,
         "concept": "Gasolina",
-        "id": "ca568c28-7c92-4379-8ae5-c2606465e219",
+        "id": "bfe656a1-146a-49a0-a31e-0be9d0f2bb04",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-10-03",
         "amount": 12650,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "f5ab294c-25ab-44d1-94f7-6ad2428bec28",
+        "id": "c1288bb4-9079-4f88-b356-a503eff25952",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-10-17",
         "amount": 9235,
-        "categoryId": "c2916ef6-b0de-45ee-9eb4-81ade12b0f32",
+        "categoryId": "39284acb-926d-4c05-b42e-339c05ae9a53",
         "propertyId": null,
         "concept": "Supermercado",
-        "id": "878b4175-0606-4479-bc2e-f2b2ed4fc1db",
+        "id": "01b279a0-aff9-4646-9cf5-36b0ebc09bfe",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-10-09",
         "amount": 7920,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Luz y gas",
-        "id": "cdef383f-9c82-4dea-9d9e-79f1cc5ebcec",
+        "id": "c6982984-95e5-4b96-90ab-723c599606ea",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-10-11",
         "amount": 3500,
-        "categoryId": "3f1996d4-26a8-4122-92c8-eea1ae35d0ab",
+        "categoryId": "36776b0c-5db0-41ee-af95-7f58b15e520d",
         "propertyId": null,
         "concept": "Fibra y móvil",
-        "id": "f26fe2ea-4620-498b-88df-0e8614c4e74a",
+        "id": "638fc444-ed22-45b9-b1b4-2fb81a953876",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-10-14",
         "amount": 6500,
-        "categoryId": "e8acc6f2-ffd2-4b9f-b618-55dd843d3c59",
+        "categoryId": "67171cd5-d07c-4f50-922b-00b6aaa547be",
         "propertyId": null,
         "concept": "Gasolina",
-        "id": "09bb5b68-5220-4b01-ad5b-d3893f8c6b8e",
+        "id": "eac55053-a342-423f-bb4e-969f3b51f534",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2025-11-21",
         "amount": 5800,
-        "categoryId": "80b683f2-05e5-4627-9e69-cc93adfc1d6d",
+        "categoryId": "b451d6e8-8172-4bdb-a7ad-61bb452aa00b",
         "propertyId": null,
         "concept": "Cena con amigos",
-        "id": "5df0552e-acf8-4ac3-8fb5-532becbfd58b",
+        "id": "401ba054-e547-4b50-83a4-2e1b382bcaf5",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-01-26",
         "amount": 12490,
-        "categoryId": "80b683f2-05e5-4627-9e69-cc93adfc1d6d",
+        "categoryId": "b451d6e8-8172-4bdb-a7ad-61bb452aa00b",
         "propertyId": null,
         "concept": "Entradas concierto",
-        "id": "4c3ad887-65ca-4098-a96f-e0598730a189",
+        "id": "2f33c1c4-86d0-4eba-acb5-7c41972d61d4",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-02-04",
         "amount": 4200,
-        "categoryId": "288aa178-69d4-4303-a129-f962a59d02b5",
+        "categoryId": "ad7b69f0-82e6-47d8-91ce-9ea38f85701e",
         "propertyId": null,
         "concept": "Farmacia",
-        "id": "4fbd5d0d-04fb-4fe6-8862-1bf6ded5c6ec",
+        "id": "8252ad30-149d-4dbd-b403-1dfe3dc8da08",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-03-19",
         "amount": 7500,
-        "categoryId": "288aa178-69d4-4303-a129-f962a59d02b5",
+        "categoryId": "ad7b69f0-82e6-47d8-91ce-9ea38f85701e",
         "propertyId": null,
         "concept": "Dentista: revisión",
-        "id": "4a6e8fd4-395b-4f82-b7f6-a928962402ad",
+        "id": "2270f81d-a3b5-4428-9140-6ac210e2ccf3",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-04-15",
         "amount": 3999,
-        "categoryId": "ccbbd617-c00d-47dc-a556-219f0b670ea6",
+        "categoryId": "7e8b6a63-2445-4531-8804-feaf914b8bf2",
         "propertyId": null,
         "concept": "Regalo cumpleaños",
-        "id": "0fd48967-a183-4404-b111-546a5fa5abb1",
+        "id": "4eae4ad7-6a0f-46ad-a897-5ce7c87dd7af",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-05-21",
         "amount": 7000,
-        "categoryId": "80b683f2-05e5-4627-9e69-cc93adfc1d6d",
+        "categoryId": "b451d6e8-8172-4bdb-a7ad-61bb452aa00b",
         "propertyId": null,
         "concept": "Cena con amigos",
-        "id": "9a330a93-092b-43d0-88ab-ccd47db0e1dc",
+        "id": "0ff0fc54-db33-43d1-adf5-04a8491d04a4",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-07-26",
         "amount": 12490,
-        "categoryId": "80b683f2-05e5-4627-9e69-cc93adfc1d6d",
+        "categoryId": "b451d6e8-8172-4bdb-a7ad-61bb452aa00b",
         "propertyId": null,
         "concept": "Escapada fin de semana",
-        "id": "d949c39d-12d3-4b45-aeb9-e2a5adc0460a",
+        "id": "8d0e96bc-a479-4047-9f55-6da1b6519915",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-08-04",
         "amount": 3700,
-        "categoryId": "288aa178-69d4-4303-a129-f962a59d02b5",
+        "categoryId": "ad7b69f0-82e6-47d8-91ce-9ea38f85701e",
         "propertyId": null,
         "concept": "Farmacia",
-        "id": "f817e335-259b-417b-bdf4-712169a0ebb6",
+        "id": "4f2708c1-af91-46a1-936c-960e2a73295d",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-09-19",
         "amount": 7500,
-        "categoryId": "288aa178-69d4-4303-a129-f962a59d02b5",
+        "categoryId": "ad7b69f0-82e6-47d8-91ce-9ea38f85701e",
         "propertyId": null,
         "concept": "Dentista: revisión",
-        "id": "917f94ef-8ded-4b1a-9c99-e5fc463f8a82",
+        "id": "254da73a-fc78-4658-8b54-8d084c26b4fc",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       },
       {
         "date": "2026-10-15",
         "amount": 5999,
-        "categoryId": "ccbbd617-c00d-47dc-a556-219f0b670ea6",
+        "categoryId": "7e8b6a63-2445-4531-8804-feaf914b8bf2",
         "propertyId": null,
         "concept": "Regalos de Navidad",
-        "id": "3bb991f0-7457-43dd-8cd0-f452f595b272",
+        "id": "784e0209-71d6-4818-a295-c325e3c7c78a",
         "type": "gasto",
         "recurringId": null,
-        "confirmed": true
+        "confirmed": true,
+        "accountId": "7e298276-f9fd-46d6-b266-f79d788786c3"
       }
     ],
     "recurrings": [
       {
         "concept": "Alquiler Piso Centro",
         "amount": 95000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "frequency": "mensual",
-        "id": "9b6167ba-f87d-490b-89c6-49005058b343",
+        "id": "b6130ba8-155a-4b7d-800b-36ee404ea873",
         "kind": "fijo",
         "mortgage": null,
         "type": "ingreso",
         "day": 1,
         "startDate": "2025-11-01",
         "endDate": null,
-        "generatedUntil": "2026-10-31"
+        "generatedUntil": "2026-10-31",
+        "position": 0,
+        "accountId": null
       },
       {
         "concept": "Alquiler Apartamento Playa",
         "amount": 78000,
-        "categoryId": "9da4efaa-d062-4842-8e96-848f1efbe228",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "a14e991c-8fb8-487f-92e1-8ff1b0973292",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "frequency": "mensual",
-        "id": "778bcff2-74fc-4466-bd4a-5ac32ecd2f88",
+        "id": "eaae38f1-ad14-47fa-947c-796dc3545a38",
         "kind": "fijo",
         "mortgage": null,
         "type": "ingreso",
         "day": 5,
         "startDate": "2025-11-05",
         "endDate": null,
-        "generatedUntil": "2026-10-31"
+        "generatedUntil": "2026-10-31",
+        "position": 0,
+        "accountId": null
       },
       {
         "concept": "Comunidad Piso Centro",
         "amount": 6500,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "frequency": "mensual",
-        "id": "fa4e0307-436f-4996-8370-a7656c90b013",
+        "id": "3753c0ca-d1fd-42da-a103-19106da35171",
         "kind": "fijo",
         "mortgage": null,
         "type": "gasto",
         "day": 10,
         "startDate": "2025-11-10",
         "endDate": null,
-        "generatedUntil": "2026-10-31"
+        "generatedUntil": "2026-10-31",
+        "position": 0,
+        "accountId": null
       },
       {
         "concept": "Comunidad Apartamento Playa",
         "amount": 4800,
-        "categoryId": "cf1f41f3-b373-4620-b87a-24349f9b0c5f",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "161db8e6-c934-4e4c-883b-bfa405f68eb0",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "frequency": "mensual",
-        "id": "9ce576cb-d76c-4080-9c68-e0fa81af5d75",
+        "id": "212ae75f-252f-4861-a88d-fb10ba9aaeff",
         "kind": "fijo",
         "mortgage": null,
         "type": "gasto",
         "day": 10,
         "startDate": "2025-11-10",
         "endDate": null,
-        "generatedUntil": "2026-10-31"
+        "generatedUntil": "2026-10-31",
+        "position": 0,
+        "accountId": null
       },
       {
         "concept": "Nómina",
         "amount": 235000,
-        "categoryId": "91c7382e-b5a9-44bf-b3b7-0898b73dfade",
+        "categoryId": "77dafe50-e411-44f4-8a81-bbbaaa8adfdd",
         "propertyId": null,
         "frequency": "mensual",
-        "id": "72d7dbe9-1799-4d41-924b-f6eb6ee04b65",
+        "id": "ca0d10f1-18af-4aa6-84ce-11c7e746d4db",
         "kind": "fijo",
         "mortgage": null,
         "type": "ingreso",
         "day": 28,
         "startDate": "2025-11-28",
         "endDate": null,
-        "generatedUntil": "2026-10-31"
+        "generatedUntil": "2026-10-31",
+        "position": 0,
+        "accountId": null
       },
       {
         "concept": "IBI Piso Centro (1er plazo)",
         "amount": 41237,
-        "categoryId": "93f94a23-935f-4669-9adf-31d4695d7018",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "935f7951-db3e-4b73-878e-c50c7d6dafc1",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "frequency": "anual",
-        "id": "6a58b9e3-be4c-46a6-b329-95a818af231f",
+        "id": "f4c50c0e-3bbb-4ddf-9dc2-419d372effb4",
         "kind": "fijo",
         "mortgage": null,
         "type": "gasto",
         "day": 20,
         "startDate": "2025-11-20",
         "endDate": null,
-        "generatedUntil": "2026-10-31"
+        "generatedUntil": "2026-10-31",
+        "position": 0,
+        "accountId": null
       },
       {
         "concept": "IBI Piso Centro (2º plazo)",
         "amount": 41236,
-        "categoryId": "93f94a23-935f-4669-9adf-31d4695d7018",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "935f7951-db3e-4b73-878e-c50c7d6dafc1",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "frequency": "anual",
-        "id": "6dad0029-b586-45de-9b33-0fe20b429de8",
+        "id": "5fb5685a-f562-4c39-bf1d-ca96e01d54d3",
         "kind": "fijo",
         "mortgage": null,
         "type": "gasto",
         "day": 20,
         "startDate": "2026-02-20",
         "endDate": null,
-        "generatedUntil": "2026-10-31"
+        "generatedUntil": "2026-10-31",
+        "position": 0,
+        "accountId": null
       },
       {
         "concept": "IBI Apartamento Playa",
         "amount": 53890,
-        "categoryId": "93f94a23-935f-4669-9adf-31d4695d7018",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "935f7951-db3e-4b73-878e-c50c7d6dafc1",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "frequency": "anual",
-        "id": "130d9a51-ede2-470e-aec3-574e05b4afa2",
+        "id": "da1a19c0-c629-4a4c-aa7a-3e1fa6ec6b1d",
         "kind": "fijo",
         "mortgage": null,
         "type": "gasto",
         "day": 15,
         "startDate": "2026-01-15",
         "endDate": null,
-        "generatedUntil": "2026-10-31"
+        "generatedUntil": "2026-10-31",
+        "position": 0,
+        "accountId": null
       },
       {
         "concept": "Seguro hogar Piso Centro",
         "amount": 28640,
-        "categoryId": "0abd625f-6830-46b5-a44b-af7a2c20aa10",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "4add921e-ab7c-4c14-8b1a-1838503f84eb",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "frequency": "anual",
-        "id": "afd3d424-50cd-4d56-9f52-fb41477cb4a2",
+        "id": "f00012d0-f115-4bb2-b8bf-b569364e1ed5",
         "kind": "fijo",
         "mortgage": null,
         "type": "gasto",
         "day": 7,
         "startDate": "2025-12-07",
         "endDate": null,
-        "generatedUntil": "2026-10-31"
+        "generatedUntil": "2026-10-31",
+        "position": 0,
+        "accountId": null
       },
       {
         "concept": "Seguro hogar Apartamento Playa",
         "amount": 21475,
-        "categoryId": "0abd625f-6830-46b5-a44b-af7a2c20aa10",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "4add921e-ab7c-4c14-8b1a-1838503f84eb",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "frequency": "anual",
-        "id": "73b7179e-d82c-4b19-9d67-cfcf52213d96",
+        "id": "2d7eaa6f-ccf3-4908-85c2-51b969418300",
         "kind": "fijo",
         "mortgage": null,
         "type": "gasto",
         "day": 7,
         "startDate": "2026-03-07",
         "endDate": null,
-        "generatedUntil": "2026-10-31"
+        "generatedUntil": "2026-10-31",
+        "position": 0,
+        "accountId": null
       },
       {
         "concept": "Seguro de impago Piso Centro",
         "amount": 31500,
-        "categoryId": "31aedb63-fd1d-4ee2-9218-eec88e1f58d6",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "928aa158-f15f-42af-9d4b-054389feea24",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "frequency": "anual",
-        "id": "96345e8a-8d91-40ac-8688-1e589f94a760",
+        "id": "9ee604a5-25af-4799-ba4e-a172e50ab6c2",
         "kind": "fijo",
         "mortgage": null,
         "type": "gasto",
         "day": 8,
         "startDate": "2025-12-08",
         "endDate": null,
-        "generatedUntil": "2026-10-31"
+        "generatedUntil": "2026-10-31",
+        "position": 0,
+        "accountId": null
       },
       {
         "concept": "Tasa de basuras Apartamento Playa",
         "amount": 9680,
-        "categoryId": "681ce947-665d-4956-be3b-decde6ce00ee",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "b907dd80-238d-49c7-8e1b-77e67ff9b06c",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "frequency": "anual",
-        "id": "87810e29-db48-41df-a7cb-0380bfff1609",
+        "id": "2b7e991d-d734-4cfe-989f-d04276db7beb",
         "kind": "fijo",
         "mortgage": null,
         "type": "gasto",
         "day": 18,
         "startDate": "2026-01-18",
         "endDate": null,
-        "generatedUntil": "2026-10-31"
+        "generatedUntil": "2026-10-31",
+        "position": 0,
+        "accountId": null
       },
       {
         "concept": "Gestoría alquileres (trimestral)",
         "amount": 6050,
-        "categoryId": "de1661e0-d91a-4ec9-b67a-3f8957030a49",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "e952f168-26a8-4f11-8132-1cf08aa401f1",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "frequency": "trimestral",
-        "id": "7650a807-7218-4661-9a3a-a76c6aad9a1c",
+        "id": "2afeda3f-eaab-4762-827d-dcbfa608a492",
         "kind": "fijo",
         "mortgage": null,
         "type": "gasto",
         "day": 20,
         "startDate": "2025-11-20",
         "endDate": null,
-        "generatedUntil": "2026-10-31"
+        "generatedUntil": "2026-10-31",
+        "position": 0,
+        "accountId": null
       },
       {
         "concept": "Plataforma de streaming",
         "amount": 1299,
-        "categoryId": "80b683f2-05e5-4627-9e69-cc93adfc1d6d",
+        "categoryId": "b451d6e8-8172-4bdb-a7ad-61bb452aa00b",
         "propertyId": null,
         "frequency": "mensual",
-        "id": "a6390c3a-f5bc-496d-a451-dfdb77fdd4ce",
+        "id": "354b7edc-4e63-42be-9c3d-1a527e91d446",
         "kind": "fijo",
         "mortgage": null,
         "type": "gasto",
         "day": 15,
         "startDate": "2025-12-15",
         "endDate": "2026-11-15",
-        "generatedUntil": "2026-10-31"
+        "generatedUntil": "2026-10-31",
+        "position": 0,
+        "accountId": null
       },
       {
-        "id": "20436806-d0d9-4b83-9eb7-dc4391c21986",
+        "id": "9b7d40a3-9f57-4ad7-a0cc-de0e3d2fc8b4",
         "kind": "hipoteca",
         "concept": "Hipoteca Piso Centro",
         "amount": 56283,
         "type": "gasto",
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
         "frequency": "mensual",
         "day": 2,
         "startDate": "2019-04-02",
         "endDate": "2044-03-02",
         "generatedUntil": "2026-10-31",
+        "position": 0,
+        "accountId": null,
         "mortgage": {
           "principal": 12000000,
           "annualRate": 2.9,
           "installments": 300,
           "interestMethod": "mensual",
-          "principalCategoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+          "principalCategoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
           "adjustments": [
             {
               "date": "2026-02-15",
@@ -2739,24 +2980,26 @@
         }
       },
       {
-        "id": "1fbdf71f-7cdf-4f59-a669-0dcac470dffb",
+        "id": "d2b4051f-a559-41a0-927d-431a2debc40d",
         "kind": "hipoteca",
         "concept": "Hipoteca Apartamento Playa",
         "amount": 42131,
         "type": "gasto",
-        "categoryId": "cdcade95-69a1-43f8-8455-01b32a8db044",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "categoryId": "7e1f5ded-1e23-4a8c-8006-c5762fb9d8c2",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "frequency": "mensual",
         "day": 3,
         "startDate": "2022-07-03",
         "endDate": "2052-06-03",
         "generatedUntil": "2026-10-31",
+        "position": 0,
+        "accountId": null,
         "mortgage": {
           "principal": 9500000,
           "annualRate": 3.4,
           "installments": 360,
           "interestMethod": "mensual",
-          "principalCategoryId": "0d3d339b-079b-424b-b920-86c6898208a9",
+          "principalCategoryId": "be81c816-3abe-455d-9d81-611d041a16ac",
           "adjustments": []
         }
       }
@@ -2765,492 +3008,604 @@
       {
         "name": "Renta variable",
         "icon": "trending-up",
-        "id": "a8f4e78b-45b2-416d-8f84-79a40736aa4e"
+        "id": "91d579b5-6b52-4ef4-8568-adae7e839425"
       },
       {
         "name": "Renta fija",
         "icon": "landmark",
-        "id": "13715aa3-7e99-4f51-8609-e71b1041fc67"
+        "id": "4acac842-a76f-4099-90ad-61c048329bcf"
       },
       {
         "name": "Liquidez",
         "icon": "wallet",
-        "id": "25faa80d-0ebb-414a-a13c-8f66e2de4823"
+        "id": "c8e23b90-e012-4925-9387-0b58f9e573cb"
       },
       {
         "name": "Inmobiliario",
         "icon": "house",
-        "id": "fbdede9c-79b2-47e3-93fb-e2e37d8b4903"
+        "id": "0aaec862-b45b-4152-8d67-35d264919748"
       }
     ],
     "assets": [
       {
-        "id": "3f61d58a-b19d-4cf6-8717-71b8cff304ea",
+        "id": "cbcbf400-d830-4a21-aead-85ec3d6d6775",
         "name": "Fondo indexado RV global",
         "kind": "fondo",
         "propertyId": null,
-        "assetTypeId": "a8f4e78b-45b2-416d-8f84-79a40736aa4e",
+        "assetTypeId": "91d579b5-6b52-4ef4-8568-adae7e839425",
         "dailyUse": true,
+        "personalDefault": false,
         "active": true
       },
       {
-        "id": "113d675f-231e-4375-9484-ee08078e6416",
+        "id": "3d6645c3-1870-4967-9fc6-363fb2a34b42",
         "name": "Fondo indexado RF europea",
         "kind": "fondo",
         "propertyId": null,
-        "assetTypeId": "13715aa3-7e99-4f51-8609-e71b1041fc67",
+        "assetTypeId": "4acac842-a76f-4099-90ad-61c048329bcf",
         "dailyUse": true,
+        "personalDefault": false,
         "active": true
       },
       {
-        "id": "abc4a087-a3c8-4bbf-b368-528f3fe0353d",
+        "id": "5f62e7ae-f601-42b9-8e6e-c7e965da9c52",
         "name": "ETF S&P 500",
         "kind": "etf",
         "propertyId": null,
-        "assetTypeId": "a8f4e78b-45b2-416d-8f84-79a40736aa4e",
+        "assetTypeId": "91d579b5-6b52-4ef4-8568-adae7e839425",
         "dailyUse": true,
+        "personalDefault": false,
         "active": true
       },
       {
-        "id": "cb375f41-10b7-4832-897c-65e158febf5c",
+        "id": "7e298276-f9fd-46d6-b266-f79d788786c3",
         "name": "Cuenta remunerada",
         "kind": "efectivo",
         "propertyId": null,
-        "assetTypeId": "25faa80d-0ebb-414a-a13c-8f66e2de4823",
+        "assetTypeId": "c8e23b90-e012-4925-9387-0b58f9e573cb",
         "dailyUse": true,
+        "personalDefault": true,
         "active": true
       },
       {
-        "id": "9cb562ac-26d3-4ee1-85ed-ee760513def0",
+        "id": "1ed165c4-a671-49b4-bc81-b688ee08c157",
+        "name": "Cuenta de los pisos",
+        "kind": "efectivo",
+        "propertyId": null,
+        "assetTypeId": "c8e23b90-e012-4925-9387-0b58f9e573cb",
+        "dailyUse": true,
+        "personalDefault": false,
+        "active": true
+      },
+      {
+        "id": "625427a0-8fe5-4eb7-8646-d71ecc8063b1",
         "name": "Piso Centro",
         "kind": "inmobiliario",
-        "propertyId": "8e037473-c154-43a7-bad7-98bba79dd7ad",
-        "assetTypeId": "fbdede9c-79b2-47e3-93fb-e2e37d8b4903",
+        "propertyId": "69fee9c2-6ac4-4055-bd67-7f7fde48e4f2",
+        "assetTypeId": "0aaec862-b45b-4152-8d67-35d264919748",
         "dailyUse": true,
+        "personalDefault": false,
         "active": true
       },
       {
-        "id": "a9bcad07-e0da-49dc-9bb3-79599369342e",
+        "id": "e5f209e5-070b-4904-99c1-c5b70fdcad93",
         "name": "Apartamento Playa",
         "kind": "inmobiliario",
-        "propertyId": "f364db2c-ae43-4622-9172-9774762be3da",
+        "propertyId": "c0127051-3e2c-4b74-9a2a-c9651f686207",
         "assetTypeId": null,
         "dailyUse": true,
+        "personalDefault": false,
         "active": true
       }
     ],
     "assetSnapshots": [
       {
-        "id": "c7f06eb0-1e2c-4d5e-8b30-3de50cd103c5",
-        "assetId": "3f61d58a-b19d-4cf6-8717-71b8cff304ea",
+        "id": "d85d013d-2e3a-45c6-8853-2eb0050d6f58",
+        "assetId": "cbcbf400-d830-4a21-aead-85ec3d6d6775",
         "date": "2025-11-30",
         "value": 3180000,
         "purchaseValue": 3000000,
         "fiscalCost": 2200000
       },
       {
-        "id": "0a8d7e65-908a-41ad-bd12-2855d31febf9",
-        "assetId": "113d675f-231e-4375-9484-ee08078e6416",
+        "id": "fa1c9669-5608-42d7-8a36-757dc10bb872",
+        "assetId": "3d6645c3-1870-4967-9fc6-363fb2a34b42",
         "date": "2025-11-30",
         "value": 1517049,
         "purchaseValue": 1500000,
         "fiscalCost": 1500000
       },
       {
-        "id": "12ddfd06-3a54-48e2-bcdd-9e6c1acfe637",
-        "assetId": "abc4a087-a3c8-4bbf-b368-528f3fe0353d",
+        "id": "8dea40cc-b33b-42a9-a5ba-cd9c31106e2a",
+        "assetId": "5f62e7ae-f601-42b9-8e6e-c7e965da9c52",
         "date": "2025-11-30",
         "value": 861823,
         "purchaseValue": 800000,
         "fiscalCost": null
       },
       {
-        "id": "9b180e0f-ec62-4f7e-a286-e6474fea27a4",
-        "assetId": "cb375f41-10b7-4832-897c-65e158febf5c",
+        "id": "850689be-3910-46a5-bef3-b5447d073919",
+        "assetId": "7e298276-f9fd-46d6-b266-f79d788786c3",
         "date": "2025-11-30",
         "value": 1200000,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "21832e2f-b149-4115-9702-03362cb9952f",
-        "assetId": "3f61d58a-b19d-4cf6-8717-71b8cff304ea",
+        "id": "a914721b-e59f-488a-a388-aa3274e78f87",
+        "assetId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
+        "date": "2025-11-30",
+        "value": 300000,
+        "purchaseValue": null,
+        "fiscalCost": null
+      },
+      {
+        "id": "42cc1e63-812a-4e9f-96a6-c05db7b0c0a4",
+        "assetId": "cbcbf400-d830-4a21-aead-85ec3d6d6775",
         "date": "2025-12-31",
         "value": 3312060,
         "purchaseValue": 3030000,
         "fiscalCost": 2230000
       },
       {
-        "id": "a4a20297-5464-4471-8a53-3dd6d9cee44d",
-        "assetId": "113d675f-231e-4375-9484-ee08078e6416",
+        "id": "825f916d-c92d-4fc9-b83e-1d4fdb11366c",
+        "assetId": "3d6645c3-1870-4967-9fc6-363fb2a34b42",
         "date": "2025-12-31",
         "value": 1528849,
         "purchaseValue": 1510000,
         "fiscalCost": 1510000
       },
       {
-        "id": "233eae60-cf7a-4c1c-9ee7-7d768b29f188",
-        "assetId": "abc4a087-a3c8-4bbf-b368-528f3fe0353d",
+        "id": "566c1c2a-28c7-4016-b5a6-41e92692d45a",
+        "assetId": "5f62e7ae-f601-42b9-8e6e-c7e965da9c52",
         "date": "2025-12-31",
         "value": 845014,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "40c02712-5dc8-4735-b9d0-dde0d0f2717b",
-        "assetId": "cb375f41-10b7-4832-897c-65e158febf5c",
+        "id": "7aca651a-ac24-43fb-b8eb-bea636e959fb",
+        "assetId": "7e298276-f9fd-46d6-b266-f79d788786c3",
         "date": "2025-12-31",
-        "value": 1245670,
+        "value": 1242524,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "e3733c22-fd33-4343-a6c3-aa0afe48e920",
-        "assetId": "3f61d58a-b19d-4cf6-8717-71b8cff304ea",
+        "id": "cd98769b-442e-4b8a-b512-207995261249",
+        "assetId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
+        "date": "2025-12-31",
+        "value": 303146,
+        "purchaseValue": null,
+        "fiscalCost": null
+      },
+      {
+        "id": "063fa8a4-1351-49cb-acab-59a94145aafd",
+        "assetId": "cbcbf400-d830-4a21-aead-85ec3d6d6775",
         "date": "2026-01-31",
         "value": 3338116,
         "purchaseValue": 3060000,
         "fiscalCost": 2260000
       },
       {
-        "id": "06034ad3-43be-4091-81c4-7c1956e4600f",
-        "assetId": "113d675f-231e-4375-9484-ee08078e6416",
+        "id": "8f23adeb-ed55-4c02-9082-910b6b5392af",
+        "assetId": "3d6645c3-1870-4967-9fc6-363fb2a34b42",
         "date": "2026-01-31",
         "value": 1534029,
         "purchaseValue": 1520000,
         "fiscalCost": 1520000
       },
       {
-        "id": "5bea0b09-7c12-4ae2-9b5f-21d92b001723",
-        "assetId": "abc4a087-a3c8-4bbf-b368-528f3fe0353d",
+        "id": "79bc758f-56e0-4a75-926e-808f5cde60c3",
+        "assetId": "5f62e7ae-f601-42b9-8e6e-c7e965da9c52",
         "date": "2026-01-31",
         "value": 833751,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "fa998322-d3b0-41fc-abcc-7c19eeff46af",
-        "assetId": "cb375f41-10b7-4832-897c-65e158febf5c",
+        "id": "8664d73f-acea-4333-bdbe-792916ed85d9",
+        "assetId": "7e298276-f9fd-46d6-b266-f79d788786c3",
         "date": "2026-01-31",
-        "value": 1279745,
+        "value": 1269883,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "53454c73-75fa-4c24-97de-37d222141e69",
-        "assetId": "3f61d58a-b19d-4cf6-8717-71b8cff304ea",
+        "id": "9857d152-0bee-4974-8f4c-2ce19d6cffa7",
+        "assetId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
+        "date": "2026-01-31",
+        "value": 309862,
+        "purchaseValue": null,
+        "fiscalCost": null
+      },
+      {
+        "id": "c9748611-3ed4-4f8e-9f51-7a552c2ea2fe",
+        "assetId": "cbcbf400-d830-4a21-aead-85ec3d6d6775",
         "date": "2026-02-28",
         "value": 3305700,
         "purchaseValue": 3090000,
         "fiscalCost": 2290000
       },
       {
-        "id": "94dee718-4fde-4d45-8126-df4eed09a64d",
-        "assetId": "113d675f-231e-4375-9484-ee08078e6416",
+        "id": "10867cd6-239a-4aa7-b2f3-7489a633ff81",
+        "assetId": "3d6645c3-1870-4967-9fc6-363fb2a34b42",
         "date": "2026-02-28",
         "value": 1543112,
         "purchaseValue": 1530000,
         "fiscalCost": 1530000
       },
       {
-        "id": "3a92572d-1e9c-4ae7-ad96-ae7d4d1eec7a",
-        "assetId": "abc4a087-a3c8-4bbf-b368-528f3fe0353d",
+        "id": "13fd7712-a870-410c-afc3-daae067ce84e",
+        "assetId": "5f62e7ae-f601-42b9-8e6e-c7e965da9c52",
         "date": "2026-02-28",
         "value": 857427,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "1392e700-7a51-49bc-89d4-bfe890bab1c9",
-        "assetId": "cb375f41-10b7-4832-897c-65e158febf5c",
+        "id": "dfafbeaf-08c9-4411-9c1b-1695cf047b16",
+        "assetId": "7e298276-f9fd-46d6-b266-f79d788786c3",
         "date": "2026-02-28",
-        "value": 1346236,
+        "value": 1324264,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "d6dd1408-568d-49c6-91fe-0692d34deb6b",
-        "assetId": "3f61d58a-b19d-4cf6-8717-71b8cff304ea",
+        "id": "be613e1a-72e7-4140-b144-9ae85d80b5f6",
+        "assetId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
+        "date": "2026-02-28",
+        "value": 321972,
+        "purchaseValue": null,
+        "fiscalCost": null
+      },
+      {
+        "id": "5a43a2a3-e1c3-4a04-94ef-f3cc45215387",
+        "assetId": "cbcbf400-d830-4a21-aead-85ec3d6d6775",
         "date": "2026-03-31",
         "value": 3350611,
         "purchaseValue": 3120000,
         "fiscalCost": 2320000
       },
       {
-        "id": "40aa8f7d-6beb-4903-bf73-d6c5d88f2ede",
-        "assetId": "113d675f-231e-4375-9484-ee08078e6416",
+        "id": "05455a36-483f-41b7-8b1d-d80995a6e28a",
+        "assetId": "3d6645c3-1870-4967-9fc6-363fb2a34b42",
         "date": "2026-03-31",
         "value": 1561048,
         "purchaseValue": 1540000,
         "fiscalCost": 1540000
       },
       {
-        "id": "5879e44e-938f-46e7-a3cc-df6fb037d050",
-        "assetId": "abc4a087-a3c8-4bbf-b368-528f3fe0353d",
+        "id": "4408c412-56fb-4119-a770-2aa2a23c3c0a",
+        "assetId": "5f62e7ae-f601-42b9-8e6e-c7e965da9c52",
         "date": "2026-03-31",
         "value": 894248,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "86fe1d34-41d6-4db4-a049-9fefbb0d0b28",
-        "assetId": "cb375f41-10b7-4832-897c-65e158febf5c",
+        "id": "610801ce-3696-4e9d-b5b5-fb7d5defe8c5",
+        "assetId": "7e298276-f9fd-46d6-b266-f79d788786c3",
         "date": "2026-03-31",
-        "value": 1381547,
+        "value": 1352331,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "83f6ff67-0598-4e41-bab3-78a09feb8b47",
-        "assetId": "3f61d58a-b19d-4cf6-8717-71b8cff304ea",
+        "id": "6f4f14d0-120c-4065-9487-eea5667f90b5",
+        "assetId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
+        "date": "2026-03-31",
+        "value": 329216,
+        "purchaseValue": null,
+        "fiscalCost": null
+      },
+      {
+        "id": "f2d61986-0eda-4a71-8995-ca734dad01f8",
+        "assetId": "cbcbf400-d830-4a21-aead-85ec3d6d6775",
         "date": "2026-04-30",
         "value": 3497691,
         "purchaseValue": 3150000,
         "fiscalCost": 2350000
       },
       {
-        "id": "0a43c86c-30f2-47a6-8dd9-402061e78edf",
-        "assetId": "113d675f-231e-4375-9484-ee08078e6416",
+        "id": "07f66711-9a54-4152-a7a3-8f7d9031b9a1",
+        "assetId": "3d6645c3-1870-4967-9fc6-363fb2a34b42",
         "date": "2026-04-30",
         "value": 1579841,
         "purchaseValue": 1550000,
         "fiscalCost": 1550000
       },
       {
-        "id": "1689e7dd-775d-46e6-9618-67afda5af6d2",
-        "assetId": "abc4a087-a3c8-4bbf-b368-528f3fe0353d",
+        "id": "00af3d29-8fca-4693-9ae5-14ff307d87b1",
+        "assetId": "5f62e7ae-f601-42b9-8e6e-c7e965da9c52",
         "date": "2026-04-30",
         "value": 903164,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "d3905c03-0e9c-4dc2-a060-139bd076faa6",
-        "assetId": "cb375f41-10b7-4832-897c-65e158febf5c",
+        "id": "9852ce3e-639f-4a73-8e7f-c7027a421beb",
+        "assetId": "7e298276-f9fd-46d6-b266-f79d788786c3",
         "date": "2026-04-30",
-        "value": 1454218,
+        "value": 1348833,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "a5276443-5c9d-464a-9410-f1128323479b",
-        "assetId": "3f61d58a-b19d-4cf6-8717-71b8cff304ea",
+        "id": "fc7dbdcf-b4a2-4445-a35b-b356e68a106d",
+        "assetId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
+        "date": "2026-04-30",
+        "value": 405385,
+        "purchaseValue": null,
+        "fiscalCost": null
+      },
+      {
+        "id": "0d8e8931-8f02-4ba5-9579-d1257fefdcef",
+        "assetId": "cbcbf400-d830-4a21-aead-85ec3d6d6775",
         "date": "2026-05-31",
         "value": 3621904,
         "purchaseValue": 3180000,
         "fiscalCost": 2380000
       },
       {
-        "id": "293a8260-bf9f-47e1-8bb3-fa2fd522ffa4",
-        "assetId": "113d675f-231e-4375-9484-ee08078e6416",
+        "id": "96029cfe-2e92-40ab-a850-b135e4525353",
+        "assetId": "3d6645c3-1870-4967-9fc6-363fb2a34b42",
         "date": "2026-05-31",
         "value": 1590170,
         "purchaseValue": 1560000,
         "fiscalCost": 1560000
       },
       {
-        "id": "fa2431eb-ba21-453f-b312-2b5bc44f6504",
-        "assetId": "abc4a087-a3c8-4bbf-b368-528f3fe0353d",
+        "id": "cd9d6250-1762-4d8d-a996-adc38f0fe1b8",
+        "assetId": "5f62e7ae-f601-42b9-8e6e-c7e965da9c52",
         "date": "2026-05-31",
         "value": 884005,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "27c5066f-0312-4c6e-bf0f-6c4aa8049669",
-        "assetId": "cb375f41-10b7-4832-897c-65e158febf5c",
+        "id": "bcfbab4f-cbc6-4dd6-80ab-5f8534894531",
+        "assetId": "7e298276-f9fd-46d6-b266-f79d788786c3",
         "date": "2026-05-31",
-        "value": 1553686,
+        "value": 1391082,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "2d1419dc-ba09-4c4f-b81c-153bce30308b",
-        "assetId": "3f61d58a-b19d-4cf6-8717-71b8cff304ea",
+        "id": "6c71ef33-95a8-419a-bf6c-4c18bbd39dad",
+        "assetId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
+        "date": "2026-05-31",
+        "value": 462604,
+        "purchaseValue": null,
+        "fiscalCost": null
+      },
+      {
+        "id": "ada4cff7-53c4-4fcb-914a-59d839573489",
+        "assetId": "cbcbf400-d830-4a21-aead-85ec3d6d6775",
         "date": "2026-06-30",
         "value": 3630438,
         "purchaseValue": 3210000,
         "fiscalCost": 2410000
       },
       {
-        "id": "6ac23008-2c82-42e7-bfaa-b0cfba16ee84",
-        "assetId": "113d675f-231e-4375-9484-ee08078e6416",
+        "id": "7bdbc4d1-36d4-45de-a8c1-7aac912e7c83",
+        "assetId": "3d6645c3-1870-4967-9fc6-363fb2a34b42",
         "date": "2026-06-30",
         "value": 1595120,
         "purchaseValue": 1570000,
         "fiscalCost": 1570000
       },
       {
-        "id": "ac459dc1-a0d6-4e81-934f-9069c6b3ff46",
-        "assetId": "abc4a087-a3c8-4bbf-b368-528f3fe0353d",
+        "id": "a60969ab-6a63-4f91-bae3-f902a61ef94e",
+        "assetId": "5f62e7ae-f601-42b9-8e6e-c7e965da9c52",
         "date": "2026-06-30",
         "value": 877731,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "c01b4fe9-ae4a-436c-a5d7-633ce98f272a",
-        "assetId": "cb375f41-10b7-4832-897c-65e158febf5c",
+        "id": "0fafd8e5-9458-4e70-be39-41fc1b343790",
+        "assetId": "7e298276-f9fd-46d6-b266-f79d788786c3",
         "date": "2026-06-30",
-        "value": 1672000,
+        "value": 1455627,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "92c9508e-0afe-472c-8203-82d38b23d3a3",
-        "assetId": "3f61d58a-b19d-4cf6-8717-71b8cff304ea",
+        "id": "096f662b-ed39-4517-b7a6-0501a59f75af",
+        "assetId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
+        "date": "2026-06-30",
+        "value": 516373,
+        "purchaseValue": null,
+        "fiscalCost": null
+      },
+      {
+        "id": "db068f0b-92d0-4372-9106-2322f2eeee24",
+        "assetId": "cbcbf400-d830-4a21-aead-85ec3d6d6775",
         "date": "2026-07-31",
         "value": 3600626,
         "purchaseValue": 3240000,
         "fiscalCost": 2440000
       },
       {
-        "id": "ad6d2660-a70f-4157-9e5b-f1db823db166",
-        "assetId": "113d675f-231e-4375-9484-ee08078e6416",
+        "id": "eabddae3-5332-4063-b79f-a7b4a9141069",
+        "assetId": "3d6645c3-1870-4967-9fc6-363fb2a34b42",
         "date": "2026-07-31",
         "value": 1605790,
         "purchaseValue": 1580000,
         "fiscalCost": 1580000
       },
       {
-        "id": "6821ee49-7e13-4986-a71b-6b3dd063e844",
-        "assetId": "abc4a087-a3c8-4bbf-b368-528f3fe0353d",
+        "id": "fd56d17b-ed79-4a5f-abb9-b99bb3d9665c",
+        "assetId": "5f62e7ae-f601-42b9-8e6e-c7e965da9c52",
         "date": "2026-07-31",
         "value": 906425,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "ee6addb4-7bff-4450-9349-8894338f400f",
-        "assetId": "cb375f41-10b7-4832-897c-65e158febf5c",
+        "id": "e56f237c-79b5-449b-b34b-2b377fb38c1e",
+        "assetId": "7e298276-f9fd-46d6-b266-f79d788786c3",
         "date": "2026-07-31",
-        "value": 1777878,
+        "value": 1473236,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "545fdf6c-2c4f-47e5-baba-9e8dafb96064",
-        "assetId": "3f61d58a-b19d-4cf6-8717-71b8cff304ea",
+        "id": "59cd0399-cc99-4a1f-b71f-287877d5eb35",
+        "assetId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
+        "date": "2026-07-31",
+        "value": 604642,
+        "purchaseValue": null,
+        "fiscalCost": null
+      },
+      {
+        "id": "ecfebfa2-0153-4495-880a-7cc2bb7156ff",
+        "assetId": "cbcbf400-d830-4a21-aead-85ec3d6d6775",
         "date": "2026-08-31",
         "value": 3668778,
         "purchaseValue": 3270000,
         "fiscalCost": 2470000
       },
       {
-        "id": "713614df-5574-424b-b436-d4b7375792de",
-        "assetId": "113d675f-231e-4375-9484-ee08078e6416",
+        "id": "e3d88c7c-3237-4429-8225-ab07103e03db",
+        "assetId": "3d6645c3-1870-4967-9fc6-363fb2a34b42",
         "date": "2026-08-31",
         "value": 1625032,
         "purchaseValue": 1590000,
         "fiscalCost": 1590000
       },
       {
-        "id": "51164086-ec97-4ca4-b558-07b9e01c203d",
-        "assetId": "abc4a087-a3c8-4bbf-b368-528f3fe0353d",
+        "id": "3f87d2aa-271f-4b9f-9260-c7f6056af5a6",
+        "assetId": "5f62e7ae-f601-42b9-8e6e-c7e965da9c52",
         "date": "2026-08-31",
         "value": 940943,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "39595b06-2b8d-45d9-8780-e87062dafd00",
-        "assetId": "cb375f41-10b7-4832-897c-65e158febf5c",
+        "id": "1720cef7-aa23-4035-a1c0-87624539fa39",
+        "assetId": "7e298276-f9fd-46d6-b266-f79d788786c3",
         "date": "2026-08-31",
-        "value": 1820125,
+        "value": 1500264,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "49b97489-a279-4633-bc83-24c9edc450ef",
-        "assetId": "3f61d58a-b19d-4cf6-8717-71b8cff304ea",
+        "id": "ad737791-7373-49bf-8eb0-5c3b334d27cb",
+        "assetId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
+        "date": "2026-08-31",
+        "value": 619861,
+        "purchaseValue": null,
+        "fiscalCost": null
+      },
+      {
+        "id": "6a10f9fe-0ee6-40f7-bfc8-eb0ff17d383c",
+        "assetId": "cbcbf400-d830-4a21-aead-85ec3d6d6775",
         "date": "2026-09-30",
         "value": 3829664,
         "purchaseValue": 3300000,
         "fiscalCost": 2500000
       },
       {
-        "id": "77e4c89e-026a-4620-a9d6-dfe23dfc9909",
-        "assetId": "113d675f-231e-4375-9484-ee08078e6416",
+        "id": "2ab83da5-dfaf-4583-9da5-2a720a22a6e2",
+        "assetId": "3d6645c3-1870-4967-9fc6-363fb2a34b42",
         "date": "2026-09-30",
         "value": 1643140,
         "purchaseValue": 1600000,
         "fiscalCost": 1600000
       },
       {
-        "id": "0d041c3a-e021-47a7-9ab8-b0f0f8aa930d",
-        "assetId": "abc4a087-a3c8-4bbf-b368-528f3fe0353d",
+        "id": "c73f21e7-4db1-4448-9342-ce6a372cbb00",
+        "assetId": "5f62e7ae-f601-42b9-8e6e-c7e965da9c52",
         "date": "2026-09-30",
         "value": 943607,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "047c50b6-2aca-4740-9856-35fd83e23c37",
-        "assetId": "cb375f41-10b7-4832-897c-65e158febf5c",
+        "id": "03c35ea9-4b75-4b2c-a9c5-c63149d033fb",
+        "assetId": "7e298276-f9fd-46d6-b266-f79d788786c3",
         "date": "2026-09-30",
-        "value": 1900275,
+        "value": 1522565,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "79c7f12c-bb3f-48e7-b504-98be285ef37a",
-        "assetId": "3f61d58a-b19d-4cf6-8717-71b8cff304ea",
+        "id": "38925f7f-f355-400d-8dba-7f4376067968",
+        "assetId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
+        "date": "2026-09-30",
+        "value": 677710,
+        "purchaseValue": null,
+        "fiscalCost": null
+      },
+      {
+        "id": "e311e778-54fe-4a81-9c65-514af03a11f1",
+        "assetId": "cbcbf400-d830-4a21-aead-85ec3d6d6775",
         "date": "2026-10-31",
         "value": 3941619,
         "purchaseValue": 3330000,
         "fiscalCost": 2530000
       },
       {
-        "id": "89cfff77-c8f4-4cf0-8a2d-ee2d83f890ce",
-        "assetId": "113d675f-231e-4375-9484-ee08078e6416",
+        "id": "97cdd120-6e7c-48b8-aa88-ab9c322ceb7d",
+        "assetId": "3d6645c3-1870-4967-9fc6-363fb2a34b42",
         "date": "2026-10-31",
         "value": 1652000,
         "purchaseValue": 1610000,
         "fiscalCost": 1610000
       },
       {
-        "id": "f2e4b25b-c57d-4e1c-947f-ba3456cc70ed",
-        "assetId": "abc4a087-a3c8-4bbf-b368-528f3fe0353d",
+        "id": "7df6e177-be67-40f1-b4bc-7a876e67d7d6",
+        "assetId": "5f62e7ae-f601-42b9-8e6e-c7e965da9c52",
         "date": "2026-10-31",
         "value": 923407,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "e9db5d50-01cb-499b-aec0-ee711bab13af",
-        "assetId": "cb375f41-10b7-4832-897c-65e158febf5c",
+        "id": "16aa245c-a80b-4dd0-b395-1a645fa2a96a",
+        "assetId": "7e298276-f9fd-46d6-b266-f79d788786c3",
         "date": "2026-10-31",
-        "value": 2007199,
+        "value": 1541220,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "f84ff4c7-accc-4671-8cb4-13d88538beea",
-        "assetId": "9cb562ac-26d3-4ee1-85ed-ee760513def0",
+        "id": "ad66c7c7-1e15-4310-90ec-1d6eee59c627",
+        "assetId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
+        "date": "2026-10-31",
+        "value": 764779,
+        "purchaseValue": null,
+        "fiscalCost": null
+      },
+      {
+        "id": "2a9d9ebb-31fe-46a6-aab8-04635edc85ca",
+        "assetId": "625427a0-8fe5-4eb7-8646-d71ecc8063b1",
         "date": "2025-11-30",
         "value": 24500000,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "de800a26-28e5-441a-a3a8-a525aa47833c",
-        "assetId": "a9bcad07-e0da-49dc-9bb3-79599369342e",
+        "id": "14bfb1ae-735e-44ce-afd7-4eefc24a1d3e",
+        "assetId": "e5f209e5-070b-4904-99c1-c5b70fdcad93",
         "date": "2025-11-30",
         "value": 16800000,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "6ce121b5-7e77-4e0c-87f6-87c31b7d9e74",
-        "assetId": "9cb562ac-26d3-4ee1-85ed-ee760513def0",
+        "id": "c721fc9d-8817-4069-ac98-0a76af6bb55b",
+        "assetId": "625427a0-8fe5-4eb7-8646-d71ecc8063b1",
         "date": "2026-10-31",
         "value": 25150000,
         "purchaseValue": null,
         "fiscalCost": null
       },
       {
-        "id": "8bce6b56-b325-48ae-ac31-d3ea29e36206",
-        "assetId": "a9bcad07-e0da-49dc-9bb3-79599369342e",
+        "id": "4a6d0711-3898-4c04-94e9-3ce9ee914ae4",
+        "assetId": "e5f209e5-070b-4904-99c1-c5b70fdcad93",
         "date": "2026-10-31",
         "value": 17120000,
         "purchaseValue": null,
@@ -3259,40 +3614,75 @@
     ],
     "portfolios": [
       {
-        "id": "93b20c7a-db90-4369-9f52-daeab1e34f5c",
+        "id": "f6b3b639-a916-4688-8beb-e466151037a1",
         "name": "Patrimonio",
         "parentId": null,
         "assetIds": [
-          "cb375f41-10b7-4832-897c-65e158febf5c",
-          "9cb562ac-26d3-4ee1-85ed-ee760513def0",
-          "a9bcad07-e0da-49dc-9bb3-79599369342e"
+          "7e298276-f9fd-46d6-b266-f79d788786c3",
+          "1ed165c4-a671-49b4-bc81-b688ee08c157",
+          "625427a0-8fe5-4eb7-8646-d71ecc8063b1",
+          "e5f209e5-070b-4904-99c1-c5b70fdcad93"
         ]
       },
       {
-        "id": "91df3de9-7119-4cd4-b763-1c78946cffcc",
+        "id": "5f321468-5f79-4771-bf1d-3df5400a842a",
         "name": "Indexada",
-        "parentId": "93b20c7a-db90-4369-9f52-daeab1e34f5c",
+        "parentId": "f6b3b639-a916-4688-8beb-e466151037a1",
         "assetIds": [
-          "abc4a087-a3c8-4bbf-b368-528f3fe0353d"
+          "5f62e7ae-f601-42b9-8e6e-c7e965da9c52"
         ]
       },
       {
-        "id": "5a41512d-0859-420d-a042-16fb96f81263",
+        "id": "f60ce8b2-25b8-45d4-8455-ab32a84fe5f7",
         "name": "Bogle",
-        "parentId": "91df3de9-7119-4cd4-b763-1c78946cffcc",
+        "parentId": "5f321468-5f79-4771-bf1d-3df5400a842a",
         "assetIds": [
-          "3f61d58a-b19d-4cf6-8717-71b8cff304ea",
-          "113d675f-231e-4375-9484-ee08078e6416"
+          "cbcbf400-d830-4a21-aead-85ec3d6d6775",
+          "3d6645c3-1870-4967-9fc6-363fb2a34b42"
         ]
       },
       {
-        "id": "5f9a5bed-a0f7-443f-a99b-84069ac31d3b",
+        "id": "e832b917-ed2f-45da-bd30-2a2046a3d7cc",
         "name": "Renta variable",
         "parentId": null,
         "assetIds": [
-          "3f61d58a-b19d-4cf6-8717-71b8cff304ea",
-          "abc4a087-a3c8-4bbf-b368-528f3fe0353d"
+          "cbcbf400-d830-4a21-aead-85ec3d6d6775",
+          "5f62e7ae-f601-42b9-8e6e-c7e965da9c52"
         ]
+      }
+    ],
+    "transfers": [
+      {
+        "id": "e19f7d57-494c-46f2-b6f4-077066adc457",
+        "date": "2026-01-10",
+        "amount": 25000,
+        "fromAccountId": "7e298276-f9fd-46d6-b266-f79d788786c3",
+        "toAccountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
+        "concept": "Aportación a los pisos"
+      },
+      {
+        "id": "95cc703d-57e3-40b8-b40e-2934ef3a9d53",
+        "date": "2026-04-10",
+        "amount": 25000,
+        "fromAccountId": "7e298276-f9fd-46d6-b266-f79d788786c3",
+        "toAccountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
+        "concept": "Aportación a los pisos"
+      },
+      {
+        "id": "d8034d53-66f0-4420-85ab-f8d4070fcd5f",
+        "date": "2026-07-10",
+        "amount": 25000,
+        "fromAccountId": "7e298276-f9fd-46d6-b266-f79d788786c3",
+        "toAccountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
+        "concept": "Aportación a los pisos"
+      },
+      {
+        "id": "0e20f94d-b92d-4474-851f-d437c7dab0f5",
+        "date": "2026-10-10",
+        "amount": 25000,
+        "fromAccountId": "7e298276-f9fd-46d6-b266-f79d788786c3",
+        "toAccountId": "1ed165c4-a671-49b4-bc81-b688ee08c157",
+        "concept": "Aportación a los pisos"
       }
     ]
   }

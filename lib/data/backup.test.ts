@@ -35,10 +35,11 @@ describe("backup", () => {
           const old: Record<string, unknown> = { ...p };
           delete old.purchaseCosts;
           delete old.cadastralValue;
+          delete old.accountId;
           return old;
         }),
         categories: data.categories,
-        transactions: data.transactions.map((t) => ({ ...t, recurringId: null })),
+        transactions: data.transactions.map((t) => ({ ...t, recurringId: null, accountId: undefined })),
         recurrings: [],
       },
     };

@@ -10,8 +10,9 @@ import {
   type RecurringInput,
 } from "@/lib/domain/recurring-form";
 import { categoriesFor } from "@/lib/domain/transaction-form";
-import type { Category, Frequency, Property } from "@/lib/domain/types";
+import type { Asset, Category, Frequency, Property } from "@/lib/domain/types";
 import { describeSchedule, formatShortDate } from "@/lib/format";
+import { AccountSelect, sectionAccountLabel } from "./AccountSelect";
 import { CategoryHint, CategorySelect } from "./CategorySelect";
 import { inputClass, labelClass } from "./form-styles";
 import { FieldError } from "./TransactionForm";
@@ -20,6 +21,8 @@ interface Props {
   initial: RecurringFormValues;
   categories: Category[];
   properties: Property[];
+  /** Cash accounts. */
+  accounts: Asset[];
   submitLabel: string;
   /** Last date already generated (editing), so the preview only counts new ones. */
   generatedUntil?: string | null;
@@ -33,7 +36,7 @@ const FREQUENCIES: { value: Frequency; label: string }[] = [
   { value: "anual", label: "Anual" },
 ];
 
-export function RecurringForm({ initial, categories, properties, submitLabel, generatedUntil = null, onSubmit, onDelete }: Props) {
+export function RecurringForm({ initial, categories, properties, accounts, submitLabel, generatedUntil = null, onSubmit, onDelete }: Props) {
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState<RecurringFormErrors>({});
   const [busy, setBusy] = useState(false);
@@ -184,6 +187,15 @@ export function RecurringForm({ initial, categories, properties, submitLabel, ge
           )}
         </div>
       )}
+
+      <AccountSelect
+        id="rc-account"
+        accounts={accounts}
+        value={values.accountId}
+        onChange={(accountId) => set({ accountId })}
+        emptyLabel={sectionAccountLabel(values.propertyId, properties, accounts)}
+        hint="Para los próximos movimientos. Los ya creados no cambian."
+      />
 
       {saveError && <p className="text-sm text-rose-700">No se pudo guardar: {saveError}</p>}
 
