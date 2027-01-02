@@ -540,7 +540,11 @@ export function createSnapshotRepository(store: SnapshotStore, options: Snapshot
         const data = await store.load();
         const linked = new Set(data.assets.map((a) => a.propertyId));
         const missing = data.properties.filter((p) => p.kind === "inmueble" && !linked.has(p.id));
-        if (missing.length === 0) return 0;
+        // App versions without general sections created assets for them too: remove those.
+        const general = new Set(data.properties.filter((p) => p.kind === "general").map((p) => p.id));
+        const stray = new Set(data.assets.filter((a) => a.propertyId !== null && general.has(a.propertyId)).map((a) => a.id));
+        if (missing.length === 0 && stray.size === 0) return 0;
+        removeAssets(data, stray);
         for (const p of missing) {
           data.assets.push({ id: newId(), name: p.name, kind: "inmobiliario", propertyId: p.id, assetTypeId: null, dailyUse: true, active: true });
         }

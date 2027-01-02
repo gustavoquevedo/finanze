@@ -82,7 +82,10 @@ export interface Repository {
   /** Sub-portfolios move up to the deleted portfolio's parent; assets are kept. */
   deletePortfolio(id: Id): Promise<void>;
 
-  /** Creates the real estate asset of every flat that has none. Returns how many were created. */
+  /**
+   * Creates the real estate asset of every flat that has none, and removes those linked to
+   * general sections. Returns how many were created.
+   */
   syncPropertyAssets(): Promise<number>;
 
   /**

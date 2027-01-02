@@ -27,6 +27,24 @@ describe("assets and snapshots", () => {
     await expect(repo.createAsset({ name: "X", kind: "inmobiliario", propertyId: null, assetTypeId: null, dailyUse: true, active: true })).rejects.toBeInstanceOf(ConstraintError);
   });
 
+  it("removes the asset an older version created for a general section, keeping the section and the flats", async () => {
+    const p = await flat();
+    const office = await repo.createProperty({
+      kind: "general", name: "Oficina", address: "", purchaseDate: "2020-01-01", acquisitionPrice: 0, purchaseCosts: 0,
+      cadastralValue: null, constructionPercentage: 0, active: true,
+    });
+    await repo.syncPropertyAssets();
+    const stray = await repo.createAsset({ name: "Oficina", kind: "inmobiliario", propertyId: office.id, assetTypeId: null, dailyUse: true, active: true });
+    await repo.saveAssetSnapshot({ assetId: stray.id, date: "2026-01-01", value: 1, purchaseValue: null, fiscalCost: null });
+    const pf = await repo.createPortfolio({ name: "Todo", parentId: null, assetIds: [stray.id] });
+
+    expect(await repo.syncPropertyAssets()).toBe(0);
+    expect((await repo.listAssets()).map((a) => a.propertyId)).toEqual([p.id]);
+    expect(await repo.listAssetSnapshots()).toEqual([]);
+    expect((await repo.listPortfolios()).find((x) => x.id === pf.id)!.assetIds).toEqual([]);
+    expect(await repo.listProperties()).toHaveLength(2);
+  });
+
   it("deleting a flat removes its asset, snapshots and memberships", async () => {
     const p = await flat();
     await repo.syncPropertyAssets();
