@@ -1,6 +1,7 @@
 import { addMonths, dayInMonth } from "@/lib/domain/dates";
+import { existingToRelink, sectionAccountId } from "@/lib/domain/accounts";
 import { planRecurringGeneration } from "@/lib/domain/recurring";
-import type { Asset, AssetType, Category, Id, Portfolio, Recurring, Snapshot, Transaction } from "@/lib/domain/types";
+import type { Asset, AssetType, Category, Id, Portfolio, Recurring, Snapshot, Transaction, Transfer } from "@/lib/domain/types";
 import { isIconId } from "@/lib/icons/catalog";
 import { newId, stableId } from "./ids";
 import {
@@ -49,7 +50,11 @@ export const emptySnapshot = (): Snapshot => ({
   assets: [],
   assetSnapshots: [],
   portfolios: [],
+  transfers: [],
 });
+
+/** Account for a rule's new movements: its own, or its section's. */
+const accountOf = (d: Snapshot) => (r: Recurring) => r.accountId ?? sectionAccountId(r.propertyId, d.properties, d.assets);
 
 const ASSET_KINDS = ["fondo", "etf", "efectivo", "inmobiliario"];
 
@@ -73,6 +78,7 @@ function matches(t: Transaction, f: TransactionFilter): boolean {
   if (f.to && t.date > f.to) return false;
   if (f.propertyId !== undefined && t.propertyId !== f.propertyId) return false;
   if (f.categoryId && t.categoryId !== f.categoryId) return false;
+  if (f.accountId && t.accountId !== f.accountId) return false;
   if (f.confirmed !== undefined && t.confirmed !== f.confirmed) return false;
   return true;
 }
@@ -83,7 +89,7 @@ function matches(t: Transaction, f: TransactionFilter): boolean {
  * continue from their latest generated transaction (no duplicates).
  */
 export function migrateSnapshot(data: Snapshot): Snapshot {
-  const properties = data.properties.map((p) => ({ ...p, kind: p.kind ?? "inmueble", purchaseCosts: p.purchaseCosts ?? 0, cadastralValue: p.cadastralValue ?? null }));
+  const properties = data.properties.map((p) => ({ ...p, kind: p.kind ?? "inmueble", purchaseCosts: p.purchaseCosts ?? 0, cadastralValue: p.cadastralValue ?? null, accountId: p.accountId ?? null }));
   // Flags added later: infer them for the initial categories, by name.
   const categories = data.categories.map((c) => ({
     ...c,
@@ -91,7 +97,7 @@ export function migrateSnapshot(data: Snapshot): Snapshot {
     limitedDeduction: c.limitedDeduction ?? (c.deductible && /^(intereses hipoteca|reparaciones y conservaci[oó]n)$/i.test(c.name)),
     icon: c.icon ?? null,
   }));
-  const transactions = data.transactions.map((t) => ({ ...t, confirmed: t.confirmed ?? true }));
+  const transactions = data.transactions.map((t) => ({ ...t, confirmed: t.confirmed ?? true, accountId: t.accountId ?? null }));
   const recurrings = data.recurrings.map((old): Recurring => {
     const mortgage = old.mortgage
       ? {
@@ -100,27 +106,45 @@ export function migrateSnapshot(data: Snapshot): Snapshot {
           adjustments: old.mortgage.adjustments.map((a) => ({ date: a.date, balance: a.balance ?? null, payment: a.payment ?? null })),
         }
       : null;
-    const r = { ...old, kind: old.kind ?? "fijo", mortgage, position: old.position ?? 0 };
+    const r = { ...old, kind: old.kind ?? "fijo", mortgage, position: old.position ?? 0, accountId: old.accountId ?? null };
     if (r.generatedUntil !== undefined) return r;
     const dates = transactions.filter((t) => t.recurringId === r.id).map((t) => t.date).sort();
     return { ...r, generatedUntil: dates.at(-1) ?? null };
   });
-  const assets = (data.assets ?? []).map((a) => ({ ...a, assetTypeId: a.assetTypeId ?? null, dailyUse: a.dailyUse ?? true }));
+  const assets = (data.assets ?? []).map((a) => ({ ...a, assetTypeId: a.assetTypeId ?? null, dailyUse: a.dailyUse ?? true, personalDefault: a.personalDefault ?? false }));
   const assetTypes = (data.assetTypes ?? []).map((t) => ({ ...t, icon: t.icon ?? null }));
-  return { ...data, assetTypes, assets, properties, categories, transactions, recurrings };
+  return { ...data, assetTypes, assets, properties, categories, transactions, recurrings, transfers: data.transfers ?? [] };
 }
 
 /** Position after the last recurring of a section. */
 const endOfSection = (d: Snapshot, propertyId: Id | null) =>
   Math.max(-1, ...d.recurrings.filter((r) => r.propertyId === propertyId).map((r) => r.position)) + 1;
 
-/** Removes assets with their snapshots and portfolio memberships. */
+/** Removes assets with their snapshots, transfers and portfolio memberships, and unlinks what used them as account. */
 function removeAssets(d: Snapshot, ids: Set<Id>): void {
   if (ids.size === 0) return;
   d.assets = d.assets.filter((a) => !ids.has(a.id));
   d.assetSnapshots = d.assetSnapshots.filter((s) => !ids.has(s.assetId));
   for (const p of d.portfolios) p.assetIds = p.assetIds.filter((a) => !ids.has(a));
+  d.transfers = d.transfers.filter((t) => !ids.has(t.fromAccountId) && !ids.has(t.toAccountId));
+  for (const x of [...d.properties, ...d.recurrings, ...d.transactions]) if (x.accountId && ids.has(x.accountId)) x.accountId = null;
 }
+
+function assertAccount(d: Snapshot, id: Id | null): void {
+  if (id !== null && !d.assets.some((a) => a.id === id && a.kind === "efectivo")) throw new ConstraintError(`Not a cash account: ${id}`);
+}
+
+function assertTransfer(d: Snapshot, t: Omit<Transfer, "id">): void {
+  assertCents(t.amount);
+  assertIsoDate(t.date);
+  assertAccount(d, t.fromAccountId);
+  assertAccount(d, t.toAccountId);
+  if (t.fromAccountId === t.toAccountId) throw new ConstraintError("A transfer needs two different accounts");
+}
+
+const accountInUse = (d: Snapshot, id: Id) =>
+  [...d.properties, ...d.recurrings, ...d.transactions].some((x) => x.accountId === id) ||
+  d.transfers.some((t) => t.fromAccountId === id || t.toAccountId === id);
 
 function assertIcon(icon: string | null | undefined): void {
   if (icon !== null && icon !== undefined && !isIconId(icon)) throw new ConstraintError(`Unknown icon: ${icon}`);
@@ -141,6 +165,7 @@ function assertAsset(d: Snapshot, a: Omit<Asset, "id">): void {
   if (!a.name.trim()) throw new ConstraintError("Asset name is required");
   if (!ASSET_KINDS.includes(a.kind)) throw new ConstraintError(`Invalid asset kind: ${String(a.kind)}`);
   if ((a.kind === "inmobiliario") !== (a.propertyId !== null)) throw new ConstraintError("Real estate assets come from flats");
+  if (a.personalDefault && a.kind !== "efectivo") throw new ConstraintError("Only cash accounts can be the personal account");
   if (a.propertyId && !d.properties.some((p) => p.id === a.propertyId)) throw new ConstraintError(`Unknown property: ${a.propertyId}`);
 }
 
@@ -266,8 +291,9 @@ export function createSnapshotRepository(store: SnapshotStore, options: Snapshot
 
   function checkRefs(
     data: Snapshot,
-    ref: { categoryId: Id; propertyId: Id | null; recurringId?: Id | null; mortgage?: Recurring["mortgage"] },
+    ref: { categoryId: Id; propertyId: Id | null; accountId: Id | null; recurringId?: Id | null; mortgage?: Recurring["mortgage"] },
   ): void {
+    assertAccount(data, ref.accountId);
     if (ref.mortgage && !data.categories.some((c) => c.id === ref.mortgage!.principalCategoryId)) {
       throw new ConstraintError(`Unknown category: ${ref.mortgage.principalCategoryId}`);
     }
@@ -295,6 +321,7 @@ export function createSnapshotRepository(store: SnapshotStore, options: Snapshot
     createProperty: (input) =>
       mutate((d) => {
         assertIsoDate(input.purchaseDate);
+        assertAccount(d, input.accountId);
         const property = { ...input, id: newId() };
         d.properties.push(property);
         return property;
@@ -302,6 +329,7 @@ export function createSnapshotRepository(store: SnapshotStore, options: Snapshot
     updateProperty: (id, patch) =>
       mutate((d) => {
         if (patch.purchaseDate !== undefined) assertIsoDate(patch.purchaseDate);
+        if (patch.accountId !== undefined) assertAccount(d, patch.accountId);
         return update(d.properties, id, patch, "Property");
       }),
     deleteProperty: (id) =>
@@ -313,6 +341,17 @@ export function createSnapshotRepository(store: SnapshotStore, options: Snapshot
         d.recurrings = d.recurrings.filter((r) => r.propertyId !== id);
         const gone = new Set(d.assets.filter((a) => a.propertyId === id).map((a) => a.id));
         removeAssets(d, gone);
+      }),
+    setSectionAccount: (propertyId, accountId, applyToExisting) =>
+      mutate((d) => {
+        assertAccount(d, accountId);
+        const previous = sectionAccountId(propertyId, d.properties, d.assets);
+        if (propertyId === null) for (const a of d.assets) a.personalDefault = a.id === accountId;
+        else update(d.properties, propertyId, { accountId }, "Property");
+        if (!applyToExisting) return 0;
+        const changed = new Set(existingToRelink(d.transactions, propertyId, previous, accountId).map((t) => t.id));
+        for (const t of d.transactions) if (changed.has(t.id)) t.accountId = accountId;
+        return changed.size;
       }),
 
     listCategories: () => read((d) => [...d.categories].sort((a, b) => a.name.localeCompare(b.name, "es"))),
@@ -377,6 +416,25 @@ export function createSnapshotRepository(store: SnapshotStore, options: Snapshot
         d.transactions = d.transactions.filter((t) => t.id !== id);
       }),
 
+    listTransfers: () => read((d) => [...d.transfers].sort((a, b) => b.date.localeCompare(a.date))),
+    createTransfer: (input) =>
+      mutate((d) => {
+        assertTransfer(d, input);
+        const transfer = { ...input, id: newId() };
+        d.transfers.push(transfer);
+        return transfer;
+      }),
+    updateTransfer: (id, patch) =>
+      mutate((d) => {
+        assertTransfer(d, { ...d.transfers[findIndex(d.transfers, id, "Transfer")], ...patch });
+        return update(d.transfers, id, patch, "Transfer");
+      }),
+    deleteTransfer: (id) =>
+      mutate((d) => {
+        findIndex(d.transfers, id, "Transfer");
+        d.transfers = d.transfers.filter((t) => t.id !== id);
+      }),
+
     listRecurrings: () => read((d) => [...d.recurrings].sort((a, b) => a.concept.localeCompare(b.concept, "es"))),
     createRecurring: (input) =>
       mutate((d) => {
@@ -413,13 +471,13 @@ export function createSnapshotRepository(store: SnapshotStore, options: Snapshot
     generateDueTransactions: (today) =>
       exclusive(async () => {
         let data = await store.load();
-        let plan = planRecurringGeneration(data.recurrings, today);
+        let plan = planRecurringGeneration(data.recurrings, today, accountOf(data));
         if (plan.generatedUntil.size === 0) return 0;
         if (store.invalidate) {
           // Another device may have generated (and the user confirmed or deleted) these already.
           store.invalidate();
           data = await store.load();
-          plan = planRecurringGeneration(data.recurrings, today);
+          plan = planRecurringGeneration(data.recurrings, today, accountOf(data));
           if (plan.generatedUntil.size === 0) return 0;
         }
         // Ids derived from the occurrence: if two devices still coincide, both write the same row.
@@ -466,6 +524,7 @@ export function createSnapshotRepository(store: SnapshotStore, options: Snapshot
     createAsset: (input) =>
       mutate((d) => {
         assertAsset(d, input);
+        if (input.personalDefault) for (const a of d.assets) a.personalDefault = false;
         const asset = { ...input, name: input.name.trim(), id: newId() };
         d.assets.push(asset);
         return asset;
@@ -477,7 +536,11 @@ export function createSnapshotRepository(store: SnapshotStore, options: Snapshot
           throw new ConstraintError("Real estate assets come from flats");
         }
         if (patch.propertyId !== undefined && patch.propertyId !== current.propertyId) throw new ConstraintError("Cannot relink an asset");
-        if (patch.assetTypeId) assertAsset(d, { ...current, ...patch });
+        if (patch.kind !== undefined && patch.kind !== "efectivo" && current.kind === "efectivo") {
+          if (current.personalDefault || accountInUse(d, id)) throw new ConstraintError("Account in use");
+        }
+        if (patch.assetTypeId || patch.personalDefault) assertAsset(d, { ...current, ...patch });
+        if (patch.personalDefault) for (const a of d.assets) a.personalDefault = false;
         return update(d.assets, id, patch, "Asset");
       }),
     deleteAsset: (id) =>
@@ -546,7 +609,7 @@ export function createSnapshotRepository(store: SnapshotStore, options: Snapshot
         if (missing.length === 0 && stray.size === 0) return 0;
         removeAssets(data, stray);
         for (const p of missing) {
-          data.assets.push({ id: newId(), name: p.name, kind: "inmobiliario", propertyId: p.id, assetTypeId: null, dailyUse: true, active: true });
+          data.assets.push({ id: newId(), name: p.name, kind: "inmobiliario", propertyId: p.id, assetTypeId: null, dailyUse: true, personalDefault: false, active: true });
         }
         await store.save(data);
         return missing.length;

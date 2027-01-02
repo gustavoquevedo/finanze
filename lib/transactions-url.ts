@@ -11,6 +11,8 @@ export interface TransactionsQuery {
   /** Property id, or `"personal"`. */
   piso?: string;
   categoria?: string;
+  /** Cash account id. */
+  cuenta?: string;
   /** `"pendientes"` to show only pending transactions. */
   estado?: string;
 }

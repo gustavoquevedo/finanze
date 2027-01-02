@@ -8,6 +8,7 @@ import type {
   Recurring,
   Snapshot,
   Transaction,
+  Transfer,
 } from "@/lib/domain/types";
 
 /** A database row as PostgREST sends and receives it (snake_case columns). */
@@ -17,11 +18,14 @@ export type Row = Record<string, unknown>;
 export const TABLES = [
   "properties",
   "categories",
+  "asset_types",
+  "assets",
+  // After assets: they reference cash accounts.
+  "section_accounts",
   "recurrings",
   "mortgage_adjustments",
   "transactions",
-  "asset_types",
-  "assets",
+  "transfers",
   "asset_snapshots",
   "portfolios",
   "portfolio_assets",
@@ -40,6 +44,8 @@ export const KEYS: Record<Table, string[]> = {
   asset_snapshots: ["id"],
   portfolios: ["id"],
   portfolio_assets: ["portfolio_id", "asset_id"],
+  section_accounts: ["property_id"],
+  transfers: ["id"],
 };
 
 const num = (v: unknown) => (v === null || v === undefined ? null : Number(v));
@@ -83,6 +89,7 @@ export function toRows(d: Snapshot): Record<Table, Row[]> {
       end_date: r.endDate,
       generated_until: r.generatedUntil,
       position: r.position,
+      account_id: r.accountId,
       mortgage_principal: r.mortgage?.principal ?? null,
       mortgage_annual_rate: r.mortgage?.annualRate ?? null,
       mortgage_installments: r.mortgage?.installments ?? null,
@@ -102,6 +109,17 @@ export function toRows(d: Snapshot): Record<Table, Row[]> {
       concept: t.concept,
       recurring_id: t.recurringId,
       confirmed: t.confirmed,
+      account_id: t.accountId,
+    })),
+    // A table of its own: assets reference properties, so properties can't reference assets.
+    section_accounts: d.properties.flatMap((p) => (p.accountId ? [{ property_id: p.id, account_id: p.accountId }] : [])),
+    transfers: d.transfers.map((t) => ({
+      id: t.id,
+      date: t.date,
+      amount: t.amount,
+      from_account_id: t.fromAccountId,
+      to_account_id: t.toAccountId,
+      concept: t.concept,
     })),
     asset_types: d.assetTypes.map((t) => ({ id: t.id, name: t.name, icon: t.icon })),
     assets: d.assets.map((a) => ({
@@ -111,6 +129,7 @@ export function toRows(d: Snapshot): Record<Table, Row[]> {
       property_id: a.propertyId,
       asset_type_id: a.assetTypeId,
       daily_use: a.dailyUse,
+      personal_default: a.personalDefault,
       active: a.active,
     })),
     asset_snapshots: d.assetSnapshots.map((s) => ({
@@ -140,6 +159,7 @@ export function fromRows(rows: Record<Table, Row[]>): Snapshot {
     list.push(m.asset_id as string);
     members.set(m.portfolio_id as string, list);
   }
+  const accounts = new Map(rows.section_accounts.map((s) => [s.property_id as string, s.account_id as string]));
   return {
     properties: rows.properties.map(
       (p): Property => ({
@@ -152,6 +172,7 @@ export function fromRows(rows: Record<Table, Row[]>): Snapshot {
         purchaseCosts: Number(p.purchase_costs),
         cadastralValue: num(p.cadastral_value),
         constructionPercentage: Number(p.construction_percentage),
+        accountId: accounts.get(p.id as string) ?? null,
         active: p.active as boolean,
       }),
     ),
@@ -182,6 +203,7 @@ export function fromRows(rows: Record<Table, Row[]>): Snapshot {
         endDate: (r.end_date as string | null) ?? null,
         generatedUntil: (r.generated_until as string | null) ?? null,
         position: Number(r.position ?? 0),
+        accountId: (r.account_id as string | null) ?? null,
         mortgage:
           r.kind === "hipoteca"
             ? {
@@ -208,6 +230,7 @@ export function fromRows(rows: Record<Table, Row[]>): Snapshot {
         concept: t.concept as string,
         recurringId: (t.recurring_id as string | null) ?? null,
         confirmed: t.confirmed as boolean,
+        accountId: (t.account_id as string | null) ?? null,
       }),
     ),
     assetTypes: rows.asset_types.map((t): AssetType => ({ id: t.id as string, name: t.name as string, icon: (t.icon as string | null) ?? null })),
@@ -219,6 +242,7 @@ export function fromRows(rows: Record<Table, Row[]>): Snapshot {
         propertyId: (a.property_id as string | null) ?? null,
         assetTypeId: (a.asset_type_id as string | null) ?? null,
         dailyUse: (a.daily_use as boolean | null) ?? true,
+        personalDefault: (a.personal_default as boolean | null) ?? false,
         active: a.active as boolean,
       }),
     ),
@@ -238,6 +262,16 @@ export function fromRows(rows: Record<Table, Row[]>): Snapshot {
         name: p.name as string,
         parentId: (p.parent_id as string | null) ?? null,
         assetIds: members.get(p.id as string) ?? [],
+      }),
+    ),
+    transfers: rows.transfers.map(
+      (t): Transfer => ({
+        id: t.id as string,
+        date: t.date as string,
+        amount: Number(t.amount),
+        fromAccountId: t.from_account_id as string,
+        toAccountId: t.to_account_id as string,
+        concept: t.concept as string,
       }),
     ),
   };

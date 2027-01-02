@@ -7,6 +7,8 @@ import type { Category, InterestMethod, MortgageAdjustment } from "./types";
 
 export interface MortgageFormValues {
   propertyId: string;
+  /** Cash account id, or "" = the section's. */
+  accountId: string;
   concept: string;
   principal: string;
   /** TIN, e.g. "2,9". */
@@ -92,6 +94,7 @@ export function validateMortgageForm(
       type: "gasto",
       categoryId: interest.id,
       propertyId: values.propertyId || null,
+      accountId: values.accountId || null,
       frequency: "mensual",
       day,
       startDate: values.firstDate,

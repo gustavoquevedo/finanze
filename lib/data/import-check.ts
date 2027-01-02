@@ -11,6 +11,7 @@ import type {
   Recurring,
   Snapshot,
   Transaction,
+  Transfer,
 } from "@/lib/domain/types";
 import { NO_PURCHASE } from "@/lib/domain/property-form";
 import { isIconId } from "@/lib/icons/catalog";
@@ -39,6 +40,7 @@ const LABEL: Record<keyof Snapshot, string> = {
   assets: "Activo",
   assetSnapshots: "Valor de activo",
   portfolios: "Cartera",
+  transfers: "Transferencia",
 };
 
 export interface CheckResult {
@@ -70,6 +72,7 @@ function normalize(raw: Partial<Record<keyof Snapshot, Raw[]>>): Snapshot {
     purchaseCosts: (p.purchaseCosts ?? 0) as number,
     cadastralValue: nullable<number>(p.cadastralValue),
     constructionPercentage: p.constructionPercentage as number,
+    accountId: nullable<string>(p.accountId),
     active: bool(p.active, true),
     ...(p.kind === "general" ? NO_PURCHASE : {}),
   }));
@@ -84,6 +87,7 @@ function normalize(raw: Partial<Record<keyof Snapshot, Raw[]>>): Snapshot {
     concept: str(t.concept),
     recurringId: nullable<string>(t.recurringId),
     confirmed: bool(t.confirmed, true),
+    accountId: nullable<string>(t.accountId),
   }));
 
   const recurrings: Recurring[] = (raw.recurrings ?? []).map((r) => {
@@ -96,6 +100,7 @@ function normalize(raw: Partial<Record<keyof Snapshot, Raw[]>>): Snapshot {
       concept: str(r.concept),
       categoryId: r.categoryId as string,
       propertyId: nullable<string>(r.propertyId),
+      accountId: nullable<string>(r.accountId),
       startDate,
       // Left undefined when missing so migrateSnapshot infers it from the file's transactions.
       position: typeof r.position === "number" ? r.position : 0,
@@ -145,6 +150,7 @@ function normalize(raw: Partial<Record<keyof Snapshot, Raw[]>>): Snapshot {
     propertyId: nullable<string>(a.propertyId),
     assetTypeId: nullable<string>(a.assetTypeId),
     dailyUse: bool(a.dailyUse, true),
+    personalDefault: bool(a.personalDefault, false),
     active: bool(a.active, true),
   }));
   const assetSnapshots: AssetSnapshot[] = (raw.assetSnapshots ?? []).map((s) => ({
@@ -162,7 +168,16 @@ function normalize(raw: Partial<Record<keyof Snapshot, Raw[]>>): Snapshot {
     assetIds: Array.isArray(p.assetIds) ? (p.assetIds as string[]) : [],
   }));
 
-  return { properties, categories, transactions, recurrings, assetTypes, assets, assetSnapshots, portfolios };
+  const transfers: Transfer[] = (raw.transfers ?? []).map((t) => ({
+    id: t.id as string,
+    date: t.date as string,
+    amount: t.amount as number,
+    fromAccountId: t.fromAccountId as string,
+    toAccountId: t.toAccountId as string,
+    concept: str(t.concept),
+  }));
+
+  return { properties, categories, transactions, recurrings, assetTypes, assets, assetSnapshots, portfolios, transfers };
 }
 
 function validate(d: Snapshot): string[] {
@@ -189,6 +204,10 @@ function validate(d: Snapshot): string[] {
   const assets = new Map(d.assets.map((a) => [a.id, a]));
   const portfolios = new Map(d.portfolios.map((p) => [p.id, p]));
 
+  const checkAccount = (where: string, field: string, id: string | null) => {
+    if (id !== null && assets.get(id)?.kind !== "efectivo") errors.push(`${where}: ${field} «${id}» no es un activo de tipo efectivo.`);
+  };
+
   const checkScope = (where: string, categoryId: string, propertyId: string | null) => {
     const c = categories.get(categoryId);
     if (!c) return errors.push(`${where}: la categoría «${categoryId}» no existe.`);
@@ -204,6 +223,7 @@ function validate(d: Snapshot): string[] {
   d.properties.forEach((p, i) => {
     const w = at("properties", i, p.id);
     if (!p.name.trim()) errors.push(`${w}: falta el nombre.`);
+    checkAccount(w, "accountId", p.accountId);
     if (p.kind === "general") return;
     if (p.kind !== "inmueble") errors.push(`${w}: kind debe ser "inmueble" o "general".`);
     if (!isIso(p.purchaseDate)) errors.push(`${w}: purchaseDate debe ser una fecha AAAA-MM-DD.`);
@@ -231,6 +251,7 @@ function validate(d: Snapshot): string[] {
     if (!isCents(t.amount, 1)) errors.push(`${w}: amount debe ser un entero en céntimos mayor que 0 (950,50 € = 95050).`);
     const c = checkScope(w, t.categoryId, t.propertyId);
     if (typeof c === "object" && t.type !== c.type) errors.push(`${w}: type «${t.type}» no coincide con su categoría («${c.type}»).`);
+    checkAccount(w, "accountId", t.accountId);
     if (t.recurringId !== null && !recurrings.has(t.recurringId)) errors.push(`${w}: el recurrente «${t.recurringId}» no existe.`);
   });
 
@@ -240,6 +261,7 @@ function validate(d: Snapshot): string[] {
     if (!isIso(r.startDate)) errors.push(`${w}: startDate debe ser una fecha AAAA-MM-DD.`);
     if (r.endDate !== null && !isIso(r.endDate)) errors.push(`${w}: endDate debe ser una fecha AAAA-MM-DD o null.`);
     if (r.endDate !== null && isIso(r.endDate) && isIso(r.startDate) && r.endDate < r.startDate) errors.push(`${w}: endDate es anterior a startDate.`);
+    checkAccount(w, "accountId", r.accountId);
     if (!Number.isInteger(r.position)) errors.push(`${w}: position debe ser un número entero.`);
     if (r.generatedUntil !== null && !isIso(r.generatedUntil)) errors.push(`${w}: generatedUntil debe ser una fecha AAAA-MM-DD o null.`);
     const c = checkScope(w, r.categoryId, r.propertyId);
@@ -284,6 +306,7 @@ function validate(d: Snapshot): string[] {
     const w = at("assets", i, a.id);
     if (a.assetTypeId !== null && !assetTypes.has(a.assetTypeId)) errors.push(`${w}: el tipo de activo «${a.assetTypeId}» no existe.`);
     if (!["fondo", "etf", "efectivo", "inmobiliario"].includes(a.kind)) errors.push(`${w}: kind debe ser fondo, etf, efectivo o inmobiliario.`);
+    if (a.personalDefault && a.kind !== "efectivo") errors.push(`${w}: personalDefault solo vale para efectivo.`);
     if (a.kind === "inmobiliario") {
       if (!a.propertyId || properties.get(a.propertyId)?.kind !== "inmueble") errors.push(`${w}: un activo inmobiliario necesita propertyId de un inmueble existente.`);
     } else {
@@ -293,6 +316,17 @@ function validate(d: Snapshot): string[] {
   });
   const linked = d.assets.filter((a) => a.propertyId).map((a) => a.propertyId);
   if (new Set(linked).size !== linked.length) errors.push("Activos: hay dos activos inmobiliarios para el mismo piso.");
+
+  if (d.assets.filter((a) => a.personalDefault).length > 1) errors.push("Activos: solo una cuenta puede llevar personalDefault.");
+
+  d.transfers.forEach((t, i) => {
+    const w = at("transfers", i, t.id);
+    if (!isIso(t.date)) errors.push(`${w}: date debe ser una fecha AAAA-MM-DD.`);
+    if (!isCents(t.amount, 1)) errors.push(`${w}: amount debe ser un entero en céntimos mayor que 0.`);
+    checkAccount(w, "fromAccountId", t.fromAccountId);
+    checkAccount(w, "toAccountId", t.toAccountId);
+    if (t.fromAccountId === t.toAccountId) errors.push(`${w}: las dos cuentas deben ser distintas.`);
+  });
 
   const snapshotKeys = new Set<string>();
   d.assetSnapshots.forEach((s, i) => {

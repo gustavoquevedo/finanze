@@ -68,6 +68,8 @@ export interface Property {
   cadastralValue: Cents | null;
   /** Share (0-100) of the cadastral value that belongs to the building, used for depreciation. */
   constructionPercentage: number;
+  /** Cash account its movements use by default, or `null`. Personal's is `Asset.personalDefault`. */
+  accountId: Id | null;
   active: boolean;
 }
 
@@ -108,6 +110,8 @@ export interface Transaction {
    * Pending transactions already count in totals. Manual transactions are always confirmed.
    */
   confirmed: boolean;
+  /** Cash account the money moved in or out of, or `null`. Fixed when created: later changes to the section's account don't touch it. */
+  accountId: Id | null;
 }
 
 export interface Recurring {
@@ -131,6 +135,8 @@ export interface Recurring {
   generatedUntil: IsoDate | null;
   /** Manual order within its section (ascending; ties by next date). */
   position: number;
+  /** Cash account for its movements, or `null` = the section's when they are generated. */
+  accountId: Id | null;
   /**
    * Only for `hipoteca`: then frequency is monthly, `startDate`/`endDate` are the first and last
    * installments, `categoryId` is the interest category and `amount` is the initial installment.
@@ -163,7 +169,19 @@ export interface Asset {
    * month-end balance. Default true for cash; ignored for other kinds.
    */
   dailyUse: boolean;
+  /** Cash only: default account of personal movements. At most one. */
+  personalDefault: boolean;
   active: boolean;
+}
+
+/** Money moved between two own cash accounts: neither income nor expense. */
+export interface Transfer {
+  id: Id;
+  date: IsoDate;
+  amount: Cents;
+  fromAccountId: Id;
+  toAccountId: Id;
+  concept: string;
 }
 
 /**
@@ -202,4 +220,5 @@ export interface Snapshot {
   assets: Asset[];
   assetSnapshots: AssetSnapshot[];
   portfolios: Portfolio[];
+  transfers: Transfer[];
 }

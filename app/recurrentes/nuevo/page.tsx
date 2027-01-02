@@ -6,6 +6,7 @@ import { BackLink } from "@/components/BackLink";
 import { MortgageForm } from "@/components/MortgageForm";
 import { RecurringForm } from "@/components/RecurringForm";
 import { getRepository, loadRepository } from "@/lib/data";
+import { cashAccounts } from "@/lib/domain/accounts";
 import { todayIso } from "@/lib/domain/dates";
 import { useData } from "@/lib/use-data";
 
@@ -21,8 +22,8 @@ function NewRecurring() {
   const router = useRouter();
   const mortgage = useSearchParams().get("tipo") === "hipoteca";
   const { data, error } = useData(async (repo) => {
-    const [properties, categories] = await Promise.all([repo.listProperties(), repo.listCategories()]);
-    return { properties, categories };
+    const [properties, categories, assets] = await Promise.all([repo.listProperties(), repo.listCategories(), repo.listAssets()]);
+    return { properties, categories, accounts: cashAccounts(assets) };
   });
 
   const done = async () => {
@@ -55,9 +56,10 @@ function NewRecurring() {
       {error && <p className="text-rose-700">Error: {error}</p>}
       {data && !mortgage && (
         <RecurringForm
-          initial={{ propertyId: "", categoryId: "", amount: "", concept: "", frequency: "mensual", startDate: todayIso(), endDate: "" }}
+          initial={{ propertyId: "", accountId: "", categoryId: "", amount: "", concept: "", frequency: "mensual", startDate: todayIso(), endDate: "" }}
           categories={data.categories}
           properties={data.properties}
+          accounts={data.accounts}
           submitLabel="Crear recurrente"
           onSubmit={async (value) => {
             await getRepository().createRecurring({ ...value, generatedUntil: null });
@@ -69,11 +71,12 @@ function NewRecurring() {
         <MortgageForm
           creating
           initial={{
-            propertyId: "", concept: "", principal: "", annualRate: "", firstDate: "", lastDate: "",
+            propertyId: "", accountId: "", concept: "", principal: "", annualRate: "", firstDate: "", lastDate: "",
             interestCategoryId: "", principalCategoryId: "", generateFrom: "", interestMethod: "mensual",
           }}
           categories={data.categories}
           properties={data.properties}
+          accounts={data.accounts}
           submitLabel="Crear hipoteca"
           onSubmit={async (value, generatedUntil) => {
             await getRepository().createRecurring({ ...value, generatedUntil });

@@ -33,13 +33,16 @@ App web personal para controlar mis ingresos y gastos, la rentabilidad de los pi
 - **Recurrente**: id, concepto, importe, categoría, sección (opcional), posición dentro de la sección, frecuencia (mensual | trimestral | anual), día, fecha de inicio y de fin (opcional). Genera los movimientos de cada periodo; los movimientos generados se pueden editar.
 - **Hipoteca**: cada cuota se guarda como dos movimientos, intereses y amortización de capital, porque solo los intereses son gasto deducible. El reparto se puede editar por mes. Es un recurrente de tipo `hipoteca` (sistema francés, TIN fijo) con ajustes según los datos del banco.
 - **Activo**: fondo, ETF, efectivo o inmobiliario (se crea solo desde un inmueble), con tipo de activo opcional definido por mí y **valores por fecha** (valor, valor de compra, coste fiscal).
+- **Cuenta**: un activo de efectivo. Cada sección puede tener una (`accountId`; la de Personal es el activo con `personalDefault`). Un recurrente sin cuenta usa la de su sección al generar; un movimiento guarda la suya y no cambia si luego cambia la de la sección.
+- **Saldo estimado**: último saldo apuntado + ingresos − salidas desde entonces (incluido el capital de hipoteca y las transferencias). Se calcula en `lib/domain/accounts.ts`, no se guarda. Un saldo incluye los movimientos de su mismo día.
+- **Transferencia**: id, fecha, importe, cuenta de origen, cuenta de destino, concepto. No es ingreso ni gasto.
 - **Cartera**: agrupa activos y otras carteras; un activo puede estar en varias y cuenta una vez. Su histórico se calcula, no se guarda.
 
 Categorías iniciales de pisos: Alquiler (ingreso), Intereses hipoteca, Amortización capital hipoteca (no es gasto), IBI, Comunidad, Seguro hogar, Seguro impago, Reparaciones y conservación, Suministros, Tasa de basuras, Gestoría, Otros.
 
 ## Funciones actuales
-- **Finanzas:** Movimientos, Recurrentes (por secciones plegables, con orden y totales), Secciones, Resumen anual, Gasto estimado (ingresos − gastos − ahorro), Renta (orientativa: mostrar siempre que no sustituye a un asesor), Categorías.
-- **Inversiones:** Carteras, Activos, Saldos del mes, Tipos de activo; gráficos de reparto y evolución.
+- **Finanzas:** Movimientos, Recurrentes (por secciones plegables, con orden y totales), Transferencias, Secciones (con su cuenta), Resumen anual, Gasto estimado (ingresos − gastos − ahorro), Renta (orientativa: mostrar siempre que no sustituye a un asesor), Categorías.
+- **Inversiones:** Carteras, Activos (con saldo estimado de las cuentas), Saldos del mes (con lo que no cuadra), Tipos de activo; gráficos de reparto y evolución.
 - **Datos y copia:** exportar, importar (añadir o sustituir) y borrar todo escribiendo BORRAR.
 
 Pendiente: hipotecas a tipo variable y amortizaciones anticipadas, base de datos de pruebas separada.

@@ -17,6 +17,7 @@ export const FINANZAS: NavSection = {
   children: [
     { href: "/movimientos", label: "Movimientos", icon: "📋", description: "Ingresos y gastos, filtros y pendientes" },
     { href: "/recurrentes", label: "Recurrentes", icon: "🔁", description: "Alquileres, recibos e hipotecas" },
+    { href: "/transferencias", label: "Transferencias", icon: "🔀", description: "Dinero que mueves entre tus cuentas" },
     { href: "/pisos", label: "Secciones", icon: "🏢", description: "Pisos, oficina…: fichas y totales del año" },
     { href: "/resumen", label: "Resumen anual", icon: "📊", description: "Por categoría y por mes" },
     { href: "/gasto-estimado", label: "Gasto estimado", icon: "🧮", description: "Lo gastado sin apuntar: ingresos menos ahorro" },

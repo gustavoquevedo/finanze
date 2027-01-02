@@ -10,6 +10,7 @@ import { Gain } from "@/components/Gain";
 import { MoneyInput } from "@/components/MoneyInput";
 import { FieldError } from "@/components/TransactionForm";
 import { getRepository } from "@/lib/data";
+import { isLinked } from "@/lib/domain/accounts";
 import { todayIso } from "@/lib/domain/dates";
 import { ASSET_KINDS, sumValuations } from "@/lib/domain/investments";
 import { historyFor } from "@/lib/history-data";
@@ -17,6 +18,9 @@ import { Evolution } from "@/components/Evolution";
 import { centsToInput, parseEuros } from "@/lib/domain/money";
 import type { Asset, AssetKind, AssetSnapshot, AssetType } from "@/lib/domain/types";
 import { formatCents, formatShortDate } from "@/lib/format";
+import { AccountSummary } from "@/components/AccountSummary";
+import { Reconciliation } from "@/components/Reconciliation";
+import { loadLedger, type Ledger } from "@/lib/accounts-data";
 import { loadInvestments } from "@/lib/investments-data";
 import { useData } from "@/lib/use-data";
 
@@ -39,6 +43,7 @@ function EditAsset() {
       const inv = await loadInvestments(repo);
       return {
         ...inv,
+        ledger: await loadLedger(repo),
         types: await repo.listAssetTypes(),
         asset: inv.assets.find((a) => a.id === id) ?? null,
         own: inv.snapshots.filter((s) => s.assetId === id).reverse(),
@@ -90,9 +95,11 @@ function EditAsset() {
             )}
           </section>
 
+          {asset.kind === "efectivo" && <AccountSummary account={asset} ledger={data.ledger} />}
+
           <AssetEvolution asset={asset} data={data} />
 
-          <SnapshotEditor key={version} asset={asset} snapshots={data.own} onSaved={reload} />
+          <SnapshotEditor key={version} asset={asset} snapshots={data.own} ledger={data.ledger} onSaved={reload} />
 
           {asset.propertyId ? (
             <section className="space-y-3">
@@ -113,6 +120,7 @@ function EditAsset() {
           ) : (
             <AssetDetails
               asset={asset}
+              linked={isLinked(asset, data.ledger)}
               types={data.types}
               onSaved={reload}
               onDelete={async () => {
@@ -149,7 +157,7 @@ function AssetEvolution({ asset, data }: { asset: Asset; data: Awaited<ReturnTyp
   );
 }
 
-function SnapshotEditor({ asset, snapshots, onSaved }: { asset: Asset; snapshots: AssetSnapshot[]; onSaved: () => void }) {
+function SnapshotEditor({ asset, snapshots, ledger, onSaved }: { asset: Asset; snapshots: AssetSnapshot[]; ledger: Ledger; onSaved: () => void }) {
   // Cash has no gains and real estate takes its costs from the flat.
   const withCosts = asset.kind === "fondo" || asset.kind === "etf";
   const [date, setDate] = useState(todayIso());
@@ -193,6 +201,9 @@ function SnapshotEditor({ asset, snapshots, onSaved }: { asset: Asset; snapshots
             <MoneyInput id="sn-value" value={value} onChange={(v) => (setValue(v), setError(undefined))} />
           </div>
         </div>
+        {asset.kind === "efectivo" && value.trim() !== "" && (
+          <Reconciliation accountId={asset.id} ledger={ledger} date={date} value={parseEuros(value)} />
+        )}
         {withCosts && (
           <>
             <div className="grid grid-cols-2 gap-3">
@@ -256,12 +267,13 @@ function SnapshotEditor({ asset, snapshots, onSaved }: { asset: Asset; snapshots
   );
 }
 
-function AssetDetails({ asset, types, onSaved, onDelete }: { asset: Asset; types: AssetType[]; onSaved: () => void; onDelete: () => Promise<void> }) {
+function AssetDetails({ asset, linked, types, onSaved, onDelete }: { asset: Asset; linked: boolean; types: AssetType[]; onSaved: () => void; onDelete: () => Promise<void> }) {
   const [name, setName] = useState(asset.name);
   const [kind, setKind] = useState<AssetKind>(asset.kind);
   const [assetTypeId, setAssetTypeId] = useState(asset.assetTypeId ?? "");
   const [dailyUse, setDailyUse] = useState(asset.dailyUse);
   const [error, setError] = useState<string>();
+  const [kindError, setKindError] = useState<string>();
   return (
     <section className="space-y-3">
       <h2 className="font-semibold">Datos del activo</h2>
@@ -270,6 +282,8 @@ function AssetDetails({ asset, types, onSaved, onDelete }: { asset: Asset; types
         onSubmit={async (e) => {
           e.preventDefault();
           if (!name.trim()) return setError("Indica un nombre.");
+          // A cash account with movements, transfers or sections can't become something else.
+          if (kind !== asset.kind && linked) return setKindError("Esta cuenta tiene movimientos, transferencias o secciones enlazadas: no se puede cambiar el producto.");
           await getRepository().updateAsset(asset.id, { name: name.trim(), kind, assetTypeId: assetTypeId || null, dailyUse });
           onSaved();
         }}
@@ -282,11 +296,12 @@ function AssetDetails({ asset, types, onSaved, onDelete }: { asset: Asset; types
         </div>
         <div>
           <label htmlFor="as-kind" className={labelClass}>Producto</label>
-          <select id="as-kind" className={inputClass} value={kind} onChange={(e) => setKind(e.target.value as AssetKind)}>
+          <select id="as-kind" className={inputClass} value={kind} onChange={(e) => (setKind(e.target.value as AssetKind), setKindError(undefined))}>
             {ASSET_KINDS.filter((k) => k.value !== "inmobiliario").map((k) => (
               <option key={k.value} value={k.value}>{k.label}</option>
             ))}
           </select>
+          <FieldError message={kindError} />
         </div>
         <AssetTypeSelect id="as-type" types={types} value={assetTypeId} onChange={setAssetTypeId} />
         {kind === "efectivo" && (
@@ -306,7 +321,11 @@ function AssetDetails({ asset, types, onSaved, onDelete }: { asset: Asset; types
         </button>
         <button
           type="button"
-          onClick={() => window.confirm("¿Eliminar este activo y todos sus valores? Se quitará de sus carteras.") && void onDelete()}
+          onClick={() => window.confirm(
+              linked
+                ? "¿Eliminar esta cuenta, sus saldos y sus transferencias? Sus movimientos se mantienen, sin cuenta."
+                : "¿Eliminar este activo y todos sus valores? Se quitará de sus carteras.",
+            ) && void onDelete()}
           className="w-full rounded-lg border border-rose-300 px-4 py-2.5 font-medium text-rose-700"
         >
           Eliminar activo

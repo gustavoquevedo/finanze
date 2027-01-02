@@ -15,6 +15,7 @@
         "purchaseCosts": 1428000,
         "cadastralValue": 9640000,
         "constructionPercentage": 62,
+        "accountId": "cuenta-pisos",
         "active": true
       },
       {
@@ -269,8 +270,10 @@
         "_nota": "Sin assetTypeId: aparecerá como «Sin tipo».",
         "id": "cuenta-remunerada",
         "name": "Cuenta remunerada",
-        "kind": "efectivo"
+        "kind": "efectivo",
+        "personalDefault": true
       },
+      { "id": "cuenta-pisos", "name": "Cuenta de los pisos", "kind": "efectivo" },
       {
         "_nota": "Inmueble: kind inmobiliario y propertyId del piso; el nombre, la compra y el coste fiscal salen del piso. Si no incluyes el de un piso (aquí piso-playa), se crea solo al importar.",
         "id": "inm-centro",
@@ -348,6 +351,18 @@
         "id": "cartera-rv",
         "name": "Renta variable",
         "assetIds": ["fondo-rv", "etf-sp500"]
+      }
+    ],
+
+    "transfers": [
+      {
+        "_nota": "Dinero entre dos cuentas de efectivo: no es ingreso ni gasto.",
+        "id": "trans-2026-10",
+        "date": "2026-10-10",
+        "amount": 25000,
+        "fromAccountId": "cuenta-remunerada",
+        "toAccountId": "cuenta-pisos",
+        "concept": "Aportación a los pisos"
       }
     ]
   }

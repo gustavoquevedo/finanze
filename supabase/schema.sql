@@ -137,9 +137,38 @@ create table assets (
   asset_type_id uuid references asset_types (id) on delete set null,
   -- Cash only: everyday account used to estimate unrecorded spending.
   daily_use boolean not null default true,
+  -- Cash only: default account of personal movements (at most one, kept by the app).
+  personal_default boolean not null default false,
   active boolean not null default true,
   created_at timestamptz not null default now(),
   check ((kind = 'inmobiliario') = (property_id is not null))
+);
+
+-- Cash accounts of recurrings, movements and sections. Added here because they reference assets.
+-- null = the section's account when its movements are generated.
+alter table recurrings add column account_id uuid references assets (id) on delete set null;
+alter table transactions add column account_id uuid references assets (id) on delete set null;
+create index recurrings_account_idx on recurrings (account_id);
+create index transactions_account_idx on transactions (account_id);
+
+-- Default account of each section (its own table: assets already reference properties).
+create table section_accounts (
+  property_id uuid primary key references properties (id) on delete cascade,
+  account_id uuid not null references assets (id) on delete cascade,
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade
+);
+
+-- Money moved between two own cash accounts: neither income nor expense.
+create table transfers (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  date date not null,
+  amount bigint not null check (amount > 0),
+  from_account_id uuid not null references assets (id) on delete cascade,
+  to_account_id uuid not null references assets (id) on delete cascade,
+  concept text not null default '',
+  created_at timestamptz not null default now(),
+  check (from_account_id <> to_account_id)
 );
 
 -- Value at a date; purchase value and fiscal cost are kept from the previous snapshot when null.
@@ -183,6 +212,8 @@ alter table assets enable row level security;
 alter table asset_snapshots enable row level security;
 alter table portfolios enable row level security;
 alter table portfolio_assets enable row level security;
+alter table section_accounts enable row level security;
+alter table transfers enable row level security;
 
 create policy "own rows" on properties for all
   using (user_id = auth.uid()) with check (user_id = auth.uid());
@@ -205,6 +236,11 @@ create policy "own rows" on portfolios for all
 create policy "own rows" on portfolio_assets for all
   using (user_id = auth.uid()) with check (user_id = auth.uid());
 
+create policy "own rows" on section_accounts for all
+  using (user_id = auth.uid()) with check (user_id = auth.uid());
+create policy "own rows" on transfers for all
+  using (user_id = auth.uid()) with check (user_id = auth.uid());
+
 -- Índices por usuario (las políticas RLS filtran por user_id).
 create index properties_user_idx on properties (user_id);
 create index categories_user_idx on categories (user_id);
@@ -215,6 +251,11 @@ create index assets_user_idx on assets (user_id);
 create index asset_snapshots_user_idx on asset_snapshots (user_id);
 create index portfolios_user_idx on portfolios (user_id);
 create index portfolio_assets_user_idx on portfolio_assets (user_id);
+create index section_accounts_user_idx on section_accounts (user_id);
+create index section_accounts_account_idx on section_accounts (account_id);
+create index transfers_user_idx on transfers (user_id);
+create index transfers_from_idx on transfers (from_account_id);
+create index transfers_to_idx on transfers (to_account_id);
 
 -- Acceso solo para usuarios con sesión (RLS limita además a sus propias filas).
 revoke all on all tables in schema public from anon;

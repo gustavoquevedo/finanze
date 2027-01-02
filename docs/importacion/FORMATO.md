@@ -30,7 +30,7 @@ Ejemplo completo y válido, con datos ficticios: [`public/importacion/ejemplo-co
   "exportedAt": "2026-11-04T12:00:00.000Z",
   "data": {
     "properties": [], "categories": [], "transactions": [], "recurrings": [],
-    "assetTypes": [], "assets": [], "assetSnapshots": [], "portfolios": []
+    "assetTypes": [], "assets": [], "assetSnapshots": [], "portfolios": [], "transfers": []
   }
 }
 ```
@@ -52,6 +52,7 @@ Una sección `general` solo necesita `id`, `kind` y `name`; los demás campos so
 | `purchaseCosts` | no | `0` | Notaría, registro, ITP/IVA… (céntimos) |
 | `cadastralValue` | no | `null` | Valor catastral total (recibo del IBI) |
 | `constructionPercentage` | sí | | % del valor catastral que es construcción (0-100, admite decimales) |
+| `accountId` | no | `null` | Cuenta (activo `efectivo`) que usan sus movimientos nuevos; también en secciones generales |
 | `active` | no | `true` | |
 
 ## `categories` — categorías
@@ -75,6 +76,7 @@ Una sección `general` solo necesita `id`, `kind` y `name`; los demás campos so
 | `propertyId` | no | `null` | `null` = personal |
 | `concept` | no | `""` | |
 | `recurringId` | no | `null` | Recurrente que lo generó |
+| `accountId` | no | `null` | Cuenta (activo `efectivo`) de la que sale o a la que entra el dinero. No se toma de la sección: si falta, queda sin cuenta |
 | `confirmed` | no | `true` | `false` = automático pendiente de confirmar (marca ⟳); cuenta igualmente en los totales |
 
 Una **cuota de hipoteca** son dos movimientos: uno con la categoría de intereses y otro con la de capital.
@@ -88,6 +90,7 @@ Comunes:
 | `id`, `concept`, `categoryId`, `startDate` | sí | | `startDate` = primer cargo |
 | `kind` | no | `"fijo"` (o `"hipoteca"` si hay `mortgage`) | |
 | `propertyId` | no | `null` | `null` = personal |
+| `accountId` | no | `null` | Cuenta de sus próximos movimientos; `null` = la de su sección |
 | `position` | no | `0` | Orden dentro de su sección (de menor a mayor) |
 | `generatedUntil` | no | fecha del último movimiento del fichero con ese `recurringId`; si no hay, `null` | Hasta qué fecha ya están creados sus movimientos. Lo posterior hasta hoy se crea al importar como **pendiente**. Con `null` se crean todos desde `startDate`. Nunca queda por detrás del último movimiento del fichero de ese recurrente, para no duplicarlo |
 
@@ -129,6 +132,7 @@ Clasificación libre para los gráficos de reparto (renta variable, renta fija, 
 | `kind` | sí | | Producto: `"fondo"`, `"etf"`, `"efectivo"` o `"inmobiliario"` (decide el comportamiento) |
 | `assetTypeId` | no | `null` | Tipo de activo; `null` = «Sin tipo» |
 | `dailyUse` | no | `true` | Solo efectivo: cuenta del día a día, usada para estimar el gasto no registrado |
+| `personalDefault` | no | `false` | Solo efectivo: cuenta de los movimientos personales. Como mucho una |
 | `name` | sí (no en inmobiliario) | | En inmobiliario se muestra el nombre del piso |
 | `propertyId` | solo inmobiliario | `null` | Piso del activo (uno por piso). Los pisos sin activo lo reciben solo al importar |
 | `active` | no | `true` | |
@@ -150,6 +154,16 @@ En efectivo no hay plusvalías (compra = valor). En inmobiliario, compra y coste
 | `id`, `name` | sí | | |
 | `parentId` | no | `null` | Cartera que la contiene; sin ciclos |
 | `assetIds` | no | `[]` | Un activo puede estar en varias carteras |
+
+## `transfers` — transferencias entre cuentas
+
+Dinero que pasa de una cuenta tuya a otra: no es ingreso ni gasto.
+
+| Campo | Obligatorio | Por defecto | Notas |
+|---|---|---|---|
+| `id`, `date`, `amount` | sí | | `amount` > 0 en céntimos |
+| `fromAccountId`, `toAccountId` | sí | | Activos de tipo `efectivo`, distintos |
+| `concept` | no | `""` | |
 
 ## Desde un Excel
 

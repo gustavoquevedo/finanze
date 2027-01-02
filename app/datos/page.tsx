@@ -29,6 +29,7 @@ const LABELS: Record<keyof BackupSummary, string> = {
   assets: "activos",
   assetSnapshots: "valores de activos",
   portfolios: "carteras",
+  transfers: "transferencias",
 };
 
 /** «2 pisos · 207 movimientos…», leaving out empty sections. */

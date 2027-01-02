@@ -8,10 +8,10 @@ const cat = (id: string, type: "ingreso" | "gasto", notExpense = false): Categor
 const categories = [cat("salary", "ingreso"), cat("rent", "ingreso"), cat("food", "gasto"), cat("ibi", "gasto"), cat("capital", "gasto", true)];
 let n = 0;
 const tx = (date: string, categoryId: string, amount: number, propertyId: string | null = null): Transaction => ({
-  id: String(n++), date, amount, categoryId, propertyId, concept: "", recurringId: null, confirmed: true,
+  id: String(n++), date, amount, categoryId, propertyId, concept: "", recurringId: null, accountId: null, confirmed: true,
   type: categoryId === "salary" || categoryId === "rent" ? "ingreso" : "gasto",
 });
-const asset = (id: string, kind: Asset["kind"], dailyUse = true): Asset => ({ id, name: id, kind, propertyId: null, assetTypeId: null, dailyUse, active: true });
+const asset = (id: string, kind: Asset["kind"], dailyUse = true): Asset => ({ id, name: id, kind, propertyId: null, assetTypeId: null, dailyUse, personalDefault: false, active: true });
 const snap = (assetId: string, date: string, value: number, purchaseValue: number | null = null): AssetSnapshot => ({
   id: String(n++), assetId, date, value, purchaseValue, fiscalCost: null,
 });

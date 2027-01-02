@@ -13,6 +13,7 @@ const values = (o: Partial<TransactionFormValues> = {}): TransactionFormValues =
   amount: "950,50",
   categoryId: "rent",
   propertyId: "flat1",
+  accountId: "",
   concept: "  Alquiler noviembre ",
   ...o,
 });
@@ -26,7 +27,7 @@ describe("transaction form", () => {
   it("builds a transaction taking the type from the category", () => {
     expect(validateTransactionForm(values(), categories)).toEqual({
       ok: true,
-      value: { date: "2026-11-04", amount: 95050, type: "ingreso", categoryId: "rent", propertyId: "flat1", concept: "Alquiler noviembre" },
+      value: { accountId: null, date: "2026-11-04", amount: 95050, type: "ingreso", categoryId: "rent", propertyId: "flat1", concept: "Alquiler noviembre" },
     });
     const personal = validateTransactionForm(values({ propertyId: "", categoryId: "food" }), categories);
     expect(personal.ok && personal.value).toMatchObject({ type: "gasto", propertyId: null });

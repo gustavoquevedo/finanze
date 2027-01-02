@@ -19,7 +19,7 @@ describe("example import file", () => {
     if (!r.ok) throw new Error(r.error);
     const { data } = r;
     expect(r.summary).toEqual({
-      properties: 2, categories: 10, transactions: 11, recurrings: 5, assetTypes: 4, assets: 5, assetSnapshots: 8, portfolios: 4,
+      properties: 2, categories: 10, transactions: 11, recurrings: 5, assetTypes: 4, assets: 6, assetSnapshots: 8, portfolios: 4, transfers: 1,
     });
     expect(data.assets.find((a) => a.id === "cuenta-remunerada")!.assetTypeId).toBeNull();
 

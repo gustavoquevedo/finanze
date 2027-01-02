@@ -21,6 +21,7 @@ const COLLECTIONS = [
   "assets",
   "assetSnapshots",
   "portfolios",
+  "transfers",
 ] as const satisfies readonly (keyof Snapshot)[];
 
 export type BackupSummary = Record<(typeof COLLECTIONS)[number], number>;

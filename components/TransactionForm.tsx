@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { AccountSelect } from "./AccountSelect";
 import { CategoryHint, CategorySelect } from "./CategorySelect";
 import { inputClass, labelClass } from "./form-styles";
-import type { Category, Property, Transaction } from "@/lib/domain/types";
+import { sectionAccountId } from "@/lib/domain/accounts";
+import type { Asset, Category, Property, Transaction } from "@/lib/domain/types";
 import {
   categoriesFor,
   validateTransactionForm,
@@ -17,6 +19,8 @@ interface Props {
   initial: TransactionFormValues;
   categories: Category[];
   properties: Property[];
+  /** Cash accounts. */
+  accounts: Asset[];
   submitLabel: string;
   onSubmit: (value: TransactionInput) => Promise<void>;
   onDelete?: () => Promise<void>;
@@ -27,7 +31,7 @@ interface Props {
 }
 
 
-export function TransactionForm({ initial, categories, properties, submitLabel, onSubmit, onDelete, secondary, recurringNote }: Props) {
+export function TransactionForm({ initial, categories, properties, accounts, submitLabel, onSubmit, onDelete, secondary, recurringNote }: Props) {
   const [values, setValues] = useState(initial);
   const [errors, setErrors] = useState<TransactionFormErrors>({});
   const [busy, setBusy] = useState(false);
@@ -48,7 +52,10 @@ export function TransactionForm({ initial, categories, properties, submitLabel, 
   function changeProperty(propertyId: string) {
     // Keep the category only if it still fits the new scope.
     const keep = categoriesFor(categories, propertyId, properties).some((c) => c.id === values.categoryId);
-    set({ propertyId, categoryId: keep ? values.categoryId : "" });
+    // The account follows the section, unless another one was chosen by hand.
+    const accountOf = (id: string) => sectionAccountId(id || null, properties, accounts) ?? "";
+    const accountId = values.accountId === accountOf(values.propertyId) ? accountOf(propertyId) : values.accountId;
+    set({ propertyId, categoryId: keep ? values.categoryId : "", accountId });
   }
 
   async function run(action: () => Promise<void>) {
@@ -143,6 +150,8 @@ export function TransactionForm({ initial, categories, properties, submitLabel, 
           onChange={(e) => set({ concept: e.target.value })}
         />
       </div>
+
+      <AccountSelect id="tx-account" accounts={accounts} value={values.accountId} onChange={(accountId) => set({ accountId })} emptyLabel="Sin cuenta" />
 
       {saveError && <p className="text-sm text-rose-700">No se pudo guardar: {saveError}</p>}
 

@@ -8,6 +8,7 @@ import { Icon } from "@/lib/icons/Icon";
 import { PendingBadge } from "@/components/PendingBadge";
 import { Totals } from "@/components/Totals";
 import { getRepository, type TransactionFilter } from "@/lib/data";
+import { cashAccounts } from "@/lib/domain/accounts";
 import { computeTotals } from "@/lib/domain/totals";
 import { formatMonth, formatShortDate } from "@/lib/format";
 import { PENDING, PERSONAL, transactionsHref } from "@/lib/transactions-url";
@@ -28,23 +29,25 @@ function TransactionsList() {
   const month = params.get("mes") ?? "";
   const property = params.get("piso") ?? "";
   const category = params.get("categoria") ?? "";
+  const account = params.get("cuenta") ?? "";
   const onlyPending = params.get("estado") === PENDING;
   const year = month ? "" : /^\d{4}$/.test(params.get("anio") ?? "") ? params.get("anio")! : "";
 
   // Filters live in the URL so cards can link here and "back" keeps them.
-  const setFilter = (key: "mes" | "anio" | "piso" | "categoria" | "estado", value: string) => {
-    const next = { mes: month, anio: year, piso: property, categoria: category, estado: onlyPending ? PENDING : "", [key]: value };
+  const setFilter = (key: "mes" | "anio" | "piso" | "categoria" | "cuenta" | "estado", value: string) => {
+    const next = { mes: month, anio: year, piso: property, categoria: category, cuenta: account, estado: onlyPending ? PENDING : "", [key]: value };
     router.replace(transactionsHref(next), { scroll: false });
   };
 
   const [version, setVersion] = useState(0);
   const options = useData(async (repo) => {
-    const [properties, categories, all] = await Promise.all([
+    const [properties, categories, all, assets] = await Promise.all([
       repo.listProperties(),
       repo.listCategories(),
       repo.listTransactions(),
+      repo.listAssets(),
     ]);
-    return { properties, categories, months: [...new Set(all.map((t) => t.date.slice(0, 7)))] };
+    return { properties, categories, accounts: cashAccounts(assets), months: [...new Set(all.map((t) => t.date.slice(0, 7)))] };
   });
 
   const filter: TransactionFilter = {
@@ -52,11 +55,12 @@ function TransactionsList() {
     from: year ? `${year}-01-01` : undefined,
     to: year ? `${year}-12-31` : undefined,
     categoryId: category || undefined,
+    accountId: account || undefined,
     propertyId: property === PERSONAL ? null : property || undefined,
     confirmed: onlyPending ? false : undefined,
   };
-  const list = useData((repo) => repo.listTransactions(filter), [month, year, property, category, version]);
-  const pending = useData((repo) => repo.listTransactions({ ...filter, confirmed: false }), [month, year, property, category, version]);
+  const list = useData((repo) => repo.listTransactions(filter), [month, year, property, category, account, version]);
+  const pending = useData((repo) => repo.listTransactions({ ...filter, confirmed: false }), [month, year, property, category, account, version]);
 
   async function confirm(ids: string[]) {
     const repo = getRepository();
@@ -79,7 +83,7 @@ function TransactionsList() {
         +
       </Link>
 
-      <div className="grid grid-cols-3 gap-2">
+      <div className={`grid gap-2 ${options.data?.accounts.length ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"}`}>
         <select aria-label="Mes" className={selectClass} value={month} onChange={(e) => setFilter("mes", e.target.value)}>
           <option value="">Mes</option>
           {options.data?.months.map((m) => <option key={m} value={m}>{formatMonth(m)}</option>)}
@@ -93,6 +97,12 @@ function TransactionsList() {
           <option value="">Categorías</option>
           {options.data?.categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
         </select>
+        {!!options.data?.accounts.length && (
+          <select aria-label="Cuenta" className={selectClass} value={account} onChange={(e) => setFilter("cuenta", e.target.value)}>
+            <option value="">Cuentas</option>
+            {options.data.accounts.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+          </select>
+        )}
       </div>
 
       {year && (

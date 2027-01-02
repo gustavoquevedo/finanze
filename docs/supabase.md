@@ -67,3 +67,4 @@ SQL Editor **antes** (o justo después) de fusionar el PR, en orden de número.
 | `003_icons.sql` | Iconos: columna `icon` en `categories` y `asset_types` |
 | `004_daily_use.sql` | Cuentas del día a día: columna `assets.daily_use` |
 | `005_sections_and_order.sql` | Secciones generales: columna `properties.kind`; orden manual: columna `recurrings.position` |
+| `006_accounts_and_transfers.sql` | Cuentas: `section_accounts`, `recurrings.account_id`, `transactions.account_id` y `assets.personal_default`; transferencias: tabla `transfers` |

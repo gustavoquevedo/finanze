@@ -4,7 +4,7 @@ import type { Category, Property, Transaction } from "./types";
 
 const property: Property = {
   id: "a", kind: "inmueble", name: "Piso", address: "", purchaseDate: "2019-03-15", acquisitionPrice: 16800000, purchaseCosts: 1200000,
-  cadastralValue: 9640000, constructionPercentage: 60, active: true,
+  cadastralValue: 9640000, constructionPercentage: 60, accountId: null, active: true,
 };
 
 const cat = (id: string, o: Partial<Category> = {}): Category => ({
@@ -20,7 +20,7 @@ const categories = [
 ];
 let n = 0;
 const tx = (categoryId: string, amount: number, o: Partial<Transaction> = {}): Transaction => ({
-  id: String(n++), date: "2026-05-01", amount, categoryId, propertyId: "a", concept: "", recurringId: null, confirmed: true,
+  id: String(n++), date: "2026-05-01", amount, categoryId, propertyId: "a", concept: "", recurringId: null, accountId: null, confirmed: true,
   type: categoryId === "rent" ? "ingreso" : "gasto", ...o,
 });
 

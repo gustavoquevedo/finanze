@@ -9,6 +9,7 @@ const categories: Category[] = [
 
 const values = (o: Partial<RecurringFormValues> = {}): RecurringFormValues => ({
   propertyId: "flat1",
+  accountId: "",
   categoryId: "ibi",
   amount: "150",
   concept: " IBI 1er plazo ",
@@ -23,6 +24,7 @@ describe("recurring form", () => {
     expect(validateRecurringForm(values(), categories)).toEqual({
       ok: true,
       value: {
+        accountId: null,
         kind: "fijo", mortgage: null,
         concept: "IBI 1er plazo", amount: 15000, type: "gasto", categoryId: "ibi", propertyId: "flat1",
         frequency: "anual", day: 1, startDate: "2027-03-01", endDate: null,

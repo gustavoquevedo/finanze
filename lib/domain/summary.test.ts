@@ -13,6 +13,7 @@ let n = 0;
 const tx = (date: string, categoryId: string, amount: number, propertyId: string | null = "a", confirmed = true): Transaction => ({
   id: String(n++),
   date,
+  accountId: null,
   amount,
   categoryId,
   propertyId,

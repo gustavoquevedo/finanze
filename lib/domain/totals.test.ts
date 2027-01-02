@@ -7,7 +7,7 @@ const cat = (id: string, type: "ingreso" | "gasto", notExpense = false): Categor
 });
 const categories = [cat("rent", "ingreso"), cat("ibi", "gasto"), cat("capital", "gasto", true)];
 const tx = (categoryId: string, amount: number): Transaction => ({
-  id: categoryId + amount, date: "2026-01-01", amount, categoryId, propertyId: "a", concept: "", recurringId: null, confirmed: true,
+  id: categoryId + amount, date: "2026-01-01", amount, categoryId, propertyId: "a", concept: "", recurringId: null, accountId: null, confirmed: true,
   type: categoryId === "rent" ? "ingreso" : "gasto",
 });
 
