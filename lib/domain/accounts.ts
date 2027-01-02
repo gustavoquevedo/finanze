@@ -10,6 +10,10 @@ export function sectionAccountId(propertyId: Id | null, properties: Property[], 
   return properties.find((p) => p.id === propertyId)?.accountId ?? null;
 }
 
+/** Account for a recurring's new movements: its own, or its section's. */
+export const recurringAccountId = (r: Recurring, properties: Property[], assets: Asset[]): Id | null =>
+  r.accountId ?? sectionAccountId(r.propertyId, properties, assets);
+
 /**
  * Movements of a section that follow it to a new account: those without account or in the previous
  * one. Movements put in another account by hand are left alone.

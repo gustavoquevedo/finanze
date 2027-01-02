@@ -95,6 +95,31 @@ export function planRecurringGeneration(
   return plan;
 }
 
+/** A movement a rule will create later: it has no id yet. */
+export type ExpectedTransaction = NewTransaction & { recurringId: Id };
+
+/**
+ * What the rules will still create after `today` and up to `until`, newest first. Starts where
+ * generation ends, so nothing here exists already as a movement.
+ */
+export function expectedTransactions(
+  recurrings: Recurring[],
+  today: IsoDate,
+  until: IsoDate,
+  accountOf: (r: Recurring) => Id | null = (r) => r.accountId,
+): ExpectedTransaction[] {
+  const result: ExpectedTransaction[] = [];
+  for (const r of recurrings) {
+    const after = r.generatedUntil && r.generatedUntil > today ? r.generatedUntil : today;
+    const dates = occurrencesBetween(r, after, until);
+    const plan = dates.length > 0 ? planOf(r) : [];
+    for (const date of dates) {
+      for (const t of occurrenceTransactions(r, date, false, plan, accountOf(r))) result.push({ ...t, recurringId: r.id });
+    }
+  }
+  return result.sort((a, b) => b.date.localeCompare(a.date));
+}
+
 function monthDiff(from: string, to: string): number {
   const [fy, fm] = from.split("-").map(Number);
   const [ty, tm] = to.split("-").map(Number);

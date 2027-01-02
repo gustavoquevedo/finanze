@@ -7,12 +7,18 @@ import { Amount } from "@/components/Amount";
 import { Icon } from "@/lib/icons/Icon";
 import { PendingBadge } from "@/components/PendingBadge";
 import { Totals } from "@/components/Totals";
-import { getRepository, type TransactionFilter } from "@/lib/data";
-import { cashAccounts } from "@/lib/domain/accounts";
+import { ExpectedBlock } from "@/components/ExpectedBlock";
+import { getRepository, matchesFilter, type TransactionFilter } from "@/lib/data";
+import { cashAccounts, recurringAccountId } from "@/lib/domain/accounts";
+import { addMonths, dayInMonth, todayIso } from "@/lib/domain/dates";
+import { expectedTransactions } from "@/lib/domain/recurring";
 import { computeTotals } from "@/lib/domain/totals";
 import { formatMonth, formatShortDate } from "@/lib/format";
 import { PENDING, PERSONAL, transactionsHref } from "@/lib/transactions-url";
 import { useData } from "@/lib/use-data";
+
+/** Months ahead that can be chosen, to see what is expected. */
+const MONTHS_AHEAD = 12;
 
 export default function TransactionsPage() {
   // useSearchParams needs a Suspense boundary for static rendering.
@@ -39,6 +45,9 @@ function TransactionsList() {
     router.replace(transactionsHref(next), { scroll: false });
   };
 
+  const thisMonth = todayIso().slice(0, 7);
+  const isFuture = month > thisMonth;
+
   const [version, setVersion] = useState(0);
   const options = useData(async (repo) => {
     const [properties, categories, all, assets] = await Promise.all([
@@ -61,6 +70,24 @@ function TransactionsList() {
   };
   const list = useData((repo) => repo.listTransactions(filter), [month, year, property, category, account, version]);
   const pending = useData((repo) => repo.listTransactions({ ...filter, confirmed: false }), [month, year, property, category, account, version]);
+
+  const months = [...new Set([thisMonth, ...(month ? [month] : []), ...(options.data?.months ?? [])])].sort().reverse();
+  const ahead = [
+    ...new Set([...Array.from({ length: MONTHS_AHEAD }, (_, i) => addMonths(thisMonth, i + 1)), ...months.filter((m) => m > thisMonth)]),
+  ].sort();
+
+  // What is still to come this month (or in the future month chosen), with the same filters. Apart from the real movements and their totals.
+  const expected = useData(async (repo) => {
+    const target = isFuture ? month : thisMonth;
+    const [recurrings, sections, assets, real] = await Promise.all([
+      repo.listRecurrings(),
+      repo.listProperties(),
+      repo.listAssets(),
+      repo.listTransactions({ ...filter, confirmed: undefined, month: target }),
+    ]);
+    const entries = expectedTransactions(recurrings, todayIso(), dayInMonth(target, 31), (r) => recurringAccountId(r, sections, assets));
+    return { entries: entries.filter((t) => matchesFilter(t, { ...filter, confirmed: undefined })), real, month: target };
+  }, [month, year, property, category, account]);
 
   async function confirm(ids: string[]) {
     const repo = getRepository();
@@ -86,7 +113,12 @@ function TransactionsList() {
       <div className={`grid gap-2 ${options.data?.accounts.length ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"}`}>
         <select aria-label="Mes" className={selectClass} value={month} onChange={(e) => setFilter("mes", e.target.value)}>
           <option value="">Mes</option>
-          {options.data?.months.map((m) => <option key={m} value={m}>{formatMonth(m)}</option>)}
+          <optgroup label="Hasta hoy">
+            {months.filter((m) => m <= thisMonth).map((m) => <option key={m} value={m}>{formatMonth(m)}</option>)}
+          </optgroup>
+          <optgroup label="Próximos meses (previstos)">
+            {ahead.map((m) => <option key={m} value={m}>{formatMonth(m)}</option>)}
+          </optgroup>
         </select>
         <select aria-label="Sección" className={selectClass} value={property} onChange={(e) => setFilter("piso", e.target.value)}>
           <option value="">Todo</option>
@@ -131,13 +163,20 @@ function TransactionsList() {
         </button>
       ) : null}
 
+      {expected.error && <p className="text-rose-700">Error: {expected.error}</p>}
       {list.error && <p className="text-rose-700">Error: {list.error}</p>}
       {list.data && (
         <>
-          <div className="rounded-xl bg-white p-4 shadow-sm"><Totals totals={computeTotals(list.data, categories)} /></div>
+          {/* A future month usually has nothing real yet: its totals are in the expected block. */}
+          {(!isFuture || list.data.length > 0) && (
+            <div className="rounded-xl bg-white p-4 shadow-sm"><Totals totals={computeTotals(list.data, categories)} /></div>
+          )}
+          {!onlyPending && expected.data && expected.data.entries.length > 0 && (
+            <ExpectedBlock key={expected.data.month} {...expected.data} future={expected.data.month > thisMonth} categories={categories} properties={properties} />
+          )}
           {list.data.length === 0 ? (
             <p className="text-center text-slate-500">
-              {onlyPending ? "No hay movimientos pendientes de confirmar." : "No hay movimientos."}
+              {onlyPending ? "No hay movimientos pendientes de confirmar." : isFuture ? "Todavía no hay movimientos registrados en este mes." : "No hay movimientos."}
             </p>
           ) : (
             <>
