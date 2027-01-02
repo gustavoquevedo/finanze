@@ -13,7 +13,7 @@ export interface Totals {
 }
 
 /** Totals for a list of transactions. Unknown categories count as normal expenses. */
-export function computeTotals(transactions: Transaction[], categories: Category[] | Map<Id, Category>): Totals {
+export function computeTotals(transactions: Pick<Transaction, "type" | "amount" | "categoryId">[], categories: Category[] | Map<Id, Category>): Totals {
   const byId = categories instanceof Map ? categories : new Map(categories.map((c) => [c.id, c]));
   let income = 0;
   let expense = 0;

@@ -30,6 +30,18 @@ export interface TransactionFilter {
   confirmed?: boolean;
 }
 
+/** Whether a movement (stored or only expected) passes the filter. */
+export function matchesFilter(t: Omit<Transaction, "id">, f: TransactionFilter): boolean {
+  if (f.month && !t.date.startsWith(f.month + "-")) return false;
+  if (f.from && t.date < f.from) return false;
+  if (f.to && t.date > f.to) return false;
+  if (f.propertyId !== undefined && t.propertyId !== f.propertyId) return false;
+  if (f.categoryId && t.categoryId !== f.categoryId) return false;
+  if (f.accountId && t.accountId !== f.accountId) return false;
+  if (f.confirmed !== undefined && t.confirmed !== f.confirmed) return false;
+  return true;
+}
+
 /**
  * Single entry point for reading and writing data.
  * Components must use this interface and never touch storage directly.

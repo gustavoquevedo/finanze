@@ -1,5 +1,5 @@
 import { addMonths, dayInMonth } from "@/lib/domain/dates";
-import { existingToRelink, sectionAccountId } from "@/lib/domain/accounts";
+import { existingToRelink, recurringAccountId, sectionAccountId } from "@/lib/domain/accounts";
 import { planRecurringGeneration } from "@/lib/domain/recurring";
 import type { Asset, AssetType, Category, Id, Portfolio, Recurring, Snapshot, Transaction, Transfer } from "@/lib/domain/types";
 import { isIconId } from "@/lib/icons/catalog";
@@ -7,10 +7,10 @@ import { newId, stableId } from "./ids";
 import {
   ConstraintError,
   NotFoundError,
+  matchesFilter,
   type New,
   type Patch,
   type Repository,
-  type TransactionFilter,
 } from "./repository";
 
 /** Minimal subset of the Web Storage API, so tests can pass an in-memory store. */
@@ -54,7 +54,7 @@ export const emptySnapshot = (): Snapshot => ({
 });
 
 /** Account for a rule's new movements: its own, or its section's. */
-const accountOf = (d: Snapshot) => (r: Recurring) => r.accountId ?? sectionAccountId(r.propertyId, d.properties, d.assets);
+const accountOf = (d: Snapshot) => (r: Recurring) => recurringAccountId(r, d.properties, d.assets);
 
 const ASSET_KINDS = ["fondo", "etf", "efectivo", "inmobiliario"];
 
@@ -70,17 +70,6 @@ function assertIsoDate(date: unknown): void {
   if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     throw new ConstraintError(`Invalid ISO date: ${String(date)}`);
   }
-}
-
-function matches(t: Transaction, f: TransactionFilter): boolean {
-  if (f.month && !t.date.startsWith(f.month + "-")) return false;
-  if (f.from && t.date < f.from) return false;
-  if (f.to && t.date > f.to) return false;
-  if (f.propertyId !== undefined && t.propertyId !== f.propertyId) return false;
-  if (f.categoryId && t.categoryId !== f.categoryId) return false;
-  if (f.accountId && t.accountId !== f.accountId) return false;
-  if (f.confirmed !== undefined && t.confirmed !== f.confirmed) return false;
-  return true;
 }
 
 /**
@@ -389,7 +378,7 @@ export function createSnapshotRepository(store: SnapshotStore, options: Snapshot
     listTransactions: (filter = {}) =>
       read((d) =>
         d.transactions
-          .filter((t) => matches(t, filter))
+          .filter((t) => matchesFilter(t, filter))
           .sort((a, b) => (a.date === b.date ? 0 : a.date < b.date ? 1 : -1)),
       ),
     getTransaction: (id) => read((d) => d.transactions.find((t) => t.id === id) ?? null),

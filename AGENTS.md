@@ -41,7 +41,7 @@ App web personal para controlar mis ingresos y gastos, la rentabilidad de los pi
 Categorías iniciales de pisos: Alquiler (ingreso), Intereses hipoteca, Amortización capital hipoteca (no es gasto), IBI, Comunidad, Seguro hogar, Seguro impago, Reparaciones y conservación, Suministros, Tasa de basuras, Gestoría, Otros.
 
 ## Funciones actuales
-- **Finanzas:** Movimientos, Recurrentes (por secciones plegables, con orden y totales), Transferencias, Secciones (con su cuenta), Resumen anual, Gasto estimado (ingresos − gastos − ahorro), Renta (orientativa: mostrar siempre que no sustituye a un asesor), Categorías.
+- **Finanzas:** Movimientos (con los previstos del mes en curso o de un mes futuro, calculados de los recurrentes y fuera de los totales reales), Recurrentes (por secciones plegables, con orden y totales), Transferencias, Secciones (con su cuenta), Resumen anual, Gasto estimado (ingresos − gastos − ahorro), Renta (orientativa: mostrar siempre que no sustituye a un asesor), Categorías.
 - **Inversiones:** Carteras, Activos (con saldo estimado de las cuentas), Saldos del mes (con lo que no cuadra), Tipos de activo; gráficos de reparto y evolución.
 - **Datos y copia:** exportar, importar (añadir o sustituir) y borrar todo escribiendo BORRAR.
 

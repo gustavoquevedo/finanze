@@ -11,7 +11,7 @@ import { createSupabaseDb } from "./supabase-db";
 import { createSupabaseStore, type SupabaseStore } from "./supabase-store";
 
 export { parseBackup, type BackupSummary, type ParsedBackup } from "./backup";
-export type { Repository, TransactionFilter } from "./repository";
+export { matchesFilter, type Repository, type TransactionFilter } from "./repository";
 
 /** Where data lives, from the configuration: Supabase when its variables are set. */
 export const dataMode: "supabase" | "local" = isSupabaseConfigured ? "supabase" : "local";
